@@ -50,7 +50,7 @@ footer .wrap{padding:24px 18px}
 <body>
 <header><div class="wrap top">
 <h1>Oz-<span>Vitrine</span></h1>
-<p>Des applications Android simples et utiles, et quelques jeux, conçus à Paris par Christophe VIDAL. Chaque projet a son site (présentation, notice, confidentialité) et son dépôt GitHub.</p>
+<p>Des applications Android simples et utiles, et quelques jeux, conçus à Paris par Christophe VIDAL. Chaque projet a son site : présentation, notice et confidentialité.</p>
 </div></header>
 
 <main class="wrap">
@@ -63,7 +63,6 @@ footer .wrap{padding:24px 18px}
 <footer><div class="wrap">
 © <span id="year">2026</span> Oz-Vitrine — Christophe VIDAL ·
 <a href="mailto:ozvitrine@gmail.com">ozvitrine@gmail.com</a> ·
-<a href="https://github.com/ozvitrine">github.com/ozvitrine</a> ·
 <a href="http://ozbow75.free.fr/Oz-Vitrine/">Site Oz-Vitrine</a>
 </div></footer>
 
@@ -72,7 +71,7 @@ footer .wrap{padding:24px 18px}
    LISTE DES PROJETS — pour en ajouter un, copiez un bloc { ... },
    et modifiez-le. Le reste de la page se met à jour tout seul.
 
-   repo   : nom du dépôt sur github.com/ozvitrine
+   repo   : nom du dossier du site (= nom du dépôt GitHub)
    site   : true si le dépôt a un site GitHub Pages
             (https://ozvitrine.github.io/<repo>/), false sinon
    icone  : (facultatif) chemin d'une image dans le dépôt, ex. "icone.png"
@@ -119,7 +118,6 @@ const LIB_STATUT = { prod: "Publiée", test: "En test", dev: "En développement"
 let filtre = "Tous", recherche = "";
 
 function urlSite(p) { return `./${p.repo}/`; }
-function urlRepo(p) { return `https://github.com/${COMPTE}/${p.repo}`; }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
 function dessinerFiltres() {
@@ -154,7 +152,6 @@ function dessinerCartes() {
       <p>${esc(p.desc)}</p>
       <div class="links">
         ${p.site ? `<a class="site" href="${urlSite(p)}">Voir le site</a>` : ""}
-        <a class="repo" href="${urlRepo(p)}">Dépôt GitHub</a>
       </div>
     </article>`).join("");
   document.getElementById("count").textContent =
