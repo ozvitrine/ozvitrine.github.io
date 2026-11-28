@@ -1,47 +1,170 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oz-WEB — applications de Christophe VIDAL</title>
-  <meta name="description" content="Les applications Android d'Oz-WEB : Oz Podcast, Oz Carte2Visite, Oz Filigrane, Oz-Alerte.">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oz-Vitrine — applications de Christophe VIDAL</title>
+<meta name="description" content="Les applications et développements Oz-Vitrine : Oz Podcast, Oz Carte2Visite, Oz Filigrane, Oz-Alerte, Oz Capture, Oz Audit Wifi Bluetooth et des jeux.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--bg:#0F172A;--surface:#1E293B;--line:#2b3a55;--green:#00FF66;--text:#E2E8F0;--muted:#94A3B8;--blue:#60A5FA;--orange:#FFB020}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--green)}
+header{background:linear-gradient(135deg,#1E293B 0%,#0F172A 70%);border-bottom:1px solid var(--line)}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+.top{padding:46px 0 34px}
+.top h1{margin:0;font-size:2.3rem;letter-spacing:.5px}
+.top h1 span{color:var(--green)}
+.top p{color:var(--muted);font-size:1.1rem;max-width:720px;margin:.6em 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 8px}
+.chip{background:var(--surface);border:1px solid var(--line);color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:.95rem}
+.chip.on{background:var(--green);color:var(--bg);border-color:var(--green);font-weight:700}
+#q{margin-left:auto;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:10px;min-width:220px;font-size:.95rem}
+.count{color:var(--muted);font-size:.9rem;margin:4px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;padding-bottom:40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--green);transform:translateY(-2px)}
+.head{display:flex;gap:14px;align-items:center}
+.ico{width:56px;height:56px;border-radius:14px;background:#0F2236;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex:none;overflow:hidden}
+.ico img{width:100%;height:100%;object-fit:cover}
+.card h2{font-size:1.15rem;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.tag{font-size:.75rem;padding:2px 8px;border-radius:6px;background:#0F2236;color:var(--blue);border:1px solid #1d3a5c}
+.status{font-size:.75rem;padding:2px 8px;border-radius:6px;font-weight:600}
+.s-prod{background:rgba(0,255,102,.15);color:var(--green)}
+.s-test{background:rgba(96,165,250,.15);color:var(--blue)}
+.s-dev{background:rgba(255,176,32,.15);color:var(--orange)}
+.card p{color:var(--muted);margin:12px 0 16px;flex:1}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 14px;border-radius:9px}
+.links a.site{background:var(--green);color:var(--bg)}
+.links a.repo{border:1px solid var(--line);color:var(--text)}
+.links a.repo:hover{border-color:var(--text)}
+.empty{color:var(--muted);text-align:center;padding:40px 0;display:none}
+footer{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.9rem}
+footer .wrap{padding:24px 18px}
+@media(max-width:600px){.top h1{font-size:1.8rem}#q{margin-left:0;width:100%}}
+</style>
 </head>
 <body>
-  <header class="site">
-    <div class="conteneur">
-      <a class="marque" href="./">Oz-<span>WEB</span></a>
-    </div>
-  </header>
-  <main>
-    <div class="conteneur">
-      <h1>Les applications Oz-WEB</h1>
-      <p class="accroche">Des applications Android simples et utiles, conçues à Paris par Christophe VIDAL.</p>
-      <div class="grille">
-        <a class="carte" href="oz_podcast/" style="text-decoration: none">
-          <h3>Oz Podcast</h3>
-          <p>Vos podcasts et vos radios, rangés en classeurs, écoute hors ligne et file « À suivre ».</p>
-        </a>
-        <a class="carte" href="oz_carte2visite/" style="text-decoration: none">
-          <h3>Oz Carte2Visite</h3>
-          <p>Vos cartes de visite, d'abonnement et de fidélité, toujours dans votre poche.</p>
-        </a>
-        <a class="carte" href="oz_filigrane/" style="text-decoration: none">
-          <h3>Oz Filigrane</h3>
-          <p>Filigranez vos documents avant de les envoyer, pour qu'ils ne servent qu'à l'usage prévu.</p>
-        </a>
-        <a class="carte" href="Oz-Alerte/" style="text-decoration: none">
-          <h3>Oz-Alerte</h3>
-          <p>Un bouton d'alerte pour prévenir un proche en cas de chute ou de danger, avec votre position et votre batterie.</p>
-        </a>
+<header><div class="wrap top">
+<h1>Oz-<span>Vitrine</span></h1>
+<p>Des applications Android simples et utiles, et quelques jeux, conçus à Paris par Christophe VIDAL. Chaque projet a son site (présentation, notice, confidentialité) et son dépôt GitHub.</p>
+</div></header>
+
+<main class="wrap">
+<div class="tools" id="filters"></div>
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty">Aucun projet ne correspond à votre recherche.</div>
+</main>
+
+<footer><div class="wrap">
+© <span id="year">2026</span> Oz-Vitrine — Christophe VIDAL ·
+<a href="mailto:ozvitrine@gmail.com">ozvitrine@gmail.com</a> ·
+<a href="https://github.com/ozvitrine">github.com/ozvitrine</a> ·
+<a href="http://ozbow75.free.fr/Oz-Vitrine/">Site Oz-Vitrine</a>
+</div></footer>
+
+<script>
+/* ================================================================
+   LISTE DES PROJETS — pour en ajouter un, copiez un bloc { ... },
+   et modifiez-le. Le reste de la page se met à jour tout seul.
+
+   repo   : nom du dépôt sur github.com/ozvitrine
+   site   : true si le dépôt a un site GitHub Pages
+            (https://ozvitrine.github.io/<repo>/), false sinon
+   icone  : (facultatif) chemin d'une image dans le dépôt, ex. "icone.png"
+   emoji  : affiché si pas d'icône (ou si l'image ne se charge pas)
+   cat    : catégorie (sert aux filtres)
+   statut : "prod" = publiée, "test" = en test, "dev" = en développement
+   ================================================================ */
+const PROJETS = [
+  { nom: "Oz Carte2Visite", repo: "oz_carte2visite", site: true, emoji: "💳",
+    cat: "Applications Android", tags: ["Android", "Flutter"], statut: "test",
+    desc: "Vos cartes de visite, d'abonnement et de fidélité, toujours dans votre poche." },
+
+  { nom: "Oz-Alerte", repo: "Oz-Alerte", site: true, emoji: "🚨",
+    cat: "Applications Android", tags: ["Android", "Montre connectée"], statut: "test",
+    desc: "Un bouton d'alerte pour prévenir un proche en cas de chute ou de danger, avec votre position et votre batterie." },
+
+  { nom: "Oz Filigrane", repo: "oz_filigrane", site: true, emoji: "🔏",
+    cat: "Applications Android", tags: ["Android", "PC", "Serveur PHP"], statut: "dev",
+    desc: "Filigranez vos documents avant de les envoyer, pour qu'ils ne servent qu'à l'usage prévu." },
+
+  { nom: "Oz Podcast", repo: "oz_podcast", site: true, emoji: "🎧",
+    cat: "Applications Android", tags: ["Android", "Flutter"], statut: "dev",
+    desc: "Vos podcasts et vos radios, rangés en classeurs, écoute hors ligne et file « À suivre »." },
+
+  { nom: "Oz Capture", repo: "oz_capture", site: true, emoji: "🎬",
+    cat: "Applications Android", tags: ["Android", "Flutter"], statut: "dev",
+    desc: "Capture d'écran photo et vidéo avec son, annotations, raccourcis et suivi de l'espace de stockage restant." },
+
+  { nom: "Oz Audit Wifi Bluetooth", repo: "oz_audit_scanner", site: true, emoji: "📡",
+    cat: "Applications Android", tags: ["Android", "Flutter", "Sécurité"], statut: "dev",
+    desc: "Scanner Wi-Fi et Bluetooth : détection des trackers et caméras, radar des distances, suivi au son et rapports par e-mail." },
+
+  { nom: "Invasion Invaders Pixel", repo: "oz_invasion_invader_pixel", site: true, emoji: "👾",
+    cat: "Jeux", tags: ["Web", "Android"], statut: "dev",
+    desc: "Jeu de cartes façon « Défis Nature » sur l'univers des Space Invaders et du street art, avec un mode rétro façon arcade." },
+
+  { nom: "Maquettes de jeux", repo: "Oz-Space-Invaders-Defis-Nature", site: true, emoji: "🕹️",
+    cat: "Jeux", tags: ["Web", "PWA"], statut: "dev",
+    desc: "Maquettes et premières versions de jeux, jouables directement dans le navigateur." },
+];
+
+const COMPTE = "ozvitrine";
+const LIB_STATUT = { prod: "Publiée", test: "En test", dev: "En développement" };
+let filtre = "Tous", recherche = "";
+
+function urlSite(p) { return `./${p.repo}/`; }
+function urlRepo(p) { return `https://github.com/${COMPTE}/${p.repo}`; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function dessinerFiltres() {
+  const cats = ["Tous", ...new Set(PROJETS.map(p => p.cat))];
+  document.getElementById("filters").innerHTML =
+    cats.map(c => `<button class="chip${c === filtre ? " on" : ""}" data-c="${esc(c)}">${esc(c)}</button>`).join("") +
+    `<input id="q" type="search" placeholder="Rechercher…" value="${esc(recherche)}">`;
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { filtre = b.dataset.c; dessiner(); });
+  const q = document.getElementById("q");
+  q.oninput = () => { recherche = q.value; dessinerCartes(); };
+}
+
+function dessinerCartes() {
+  const r = recherche.trim().toLowerCase();
+  const liste = PROJETS.filter(p =>
+    (filtre === "Tous" || p.cat === filtre) &&
+    (!r || (p.nom + " " + p.desc + " " + p.tags.join(" ")).toLowerCase().includes(r)));
+  document.getElementById("grid").innerHTML = liste.map(p => `
+    <article class="card">
+      <div class="head">
+        <div class="ico">${p.icone
+          ? `<img src="${esc(urlSite(p) + p.icone)}" alt="" onerror="this.parentNode.textContent='${p.emoji}'">`
+          : p.emoji}</div>
+        <div>
+          <h2>${esc(p.nom)}</h2>
+          <div class="tags">
+            <span class="status s-${p.statut}">${LIB_STATUT[p.statut] || ""}</span>
+            ${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}
+          </div>
+        </div>
       </div>
-    </div>
-  </main>
-  <footer class="site">
-    <div class="conteneur">
-      <p>© 2026 Oz-WEB — Christophe VIDAL · <a href="mailto:ozvitrine@gmail.com">ozvitrine@gmail.com</a></p>
-    </div>
-  </footer>
+      <p>${esc(p.desc)}</p>
+      <div class="links">
+        ${p.site ? `<a class="site" href="${urlSite(p)}">Voir le site</a>` : ""}
+        <a class="repo" href="${urlRepo(p)}">Dépôt GitHub</a>
+      </div>
+    </article>`).join("");
+  document.getElementById("count").textContent =
+    `${liste.length} projet${liste.length > 1 ? "s" : ""}`;
+  document.getElementById("empty").style.display = liste.length ? "none" : "block";
+}
+
+function dessiner() { dessinerFiltres(); dessinerCartes(); }
+document.getElementById("year").textContent = new Date().getFullYear();
+dessiner();
+</script>
 </body>
 </html>
