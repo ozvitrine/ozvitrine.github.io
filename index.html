@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oz-Vitrine — applications de Christophe VIDAL</title>
-<meta name="description" content="Les applications et développements Oz-Vitrine : Oz Podcast, Oz Carte2Visite, Oz Filigrane, Oz-Alerte, Oz Capture, Oz Audit Wifi Bluetooth et des jeux.">
+<meta name="description" content="Les applications et développements Oz-Vitrine : Oz Podcast, Oz Carte2Visite, Oz Filigrane, Oz-Alerte, Oz Capture, Oz Audit Wifi Bluetooth, Oz Loup-Garou, Oz Invasion Invaders Pixel et Oz Les Défis des Héros.">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
 :root{--bg:#0F172A;--surface:#1E293B;--line:#2b3a55;--green:#00FF66;--text:#E2E8F0;--muted:#94A3B8;--blue:#60A5FA;--orange:#FFB020}
@@ -35,10 +35,14 @@ header{background:linear-gradient(135deg,#1E293B 0%,#0F172A 70%);border-bottom:1
 .s-prod{background:rgba(0,255,102,.15);color:var(--green)}
 .s-test{background:rgba(96,165,250,.15);color:var(--blue)}
 .s-dev{background:rgba(255,176,32,.15);color:var(--orange)}
+.s-prep{background:rgba(192,132,252,.15);color:#C084FC}
+.s-projet{background:rgba(148,163,184,.15);color:var(--muted)}
 .card p{color:var(--muted);margin:12px 0 16px;flex:1}
 .links{display:flex;gap:8px;flex-wrap:wrap}
 .links a{text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 14px;border-radius:9px}
 .links a.site{background:var(--green);color:var(--bg)}
+.links a.play{border:1px solid var(--green);color:var(--green)}
+.links a.play:hover{background:rgba(0,255,102,.1)}
 .links a.repo{border:1px solid var(--line);color:var(--text)}
 .links a.repo:hover{border-color:var(--text)}
 .empty{color:var(--muted);text-align:center;padding:40px 0;display:none}
@@ -77,24 +81,28 @@ footer .wrap{padding:24px 18px}
    icone  : (facultatif) chemin d'une image dans le dépôt, ex. "icone.png"
    emoji  : affiché si pas d'icône (ou si l'image ne se charge pas)
    cat    : catégorie (sert aux filtres)
-   statut : "prod" = publiée, "test" = en test, "dev" = en développement
+   play   : (facultatif) identifiant Google Play, ex. "fr.oz_vitrine.ozcarte2visite"
+   statut : "prod" = sur Google Play, "test" = en test,
+            "prep" = bientôt en test, "dev" = en développement,
+            "projet" = en projet (pas encore de site)
    ================================================================ */
 const PROJETS = [
   { nom: "Oz Carte2Visite", repo: "oz_carte2visite", site: true, emoji: "💳",
-    cat: "Applications Android", tags: ["Android", "Flutter"], statut: "test",
-    desc: "Vos cartes de visite, d'abonnement et de fidélité, toujours dans votre poche." },
-
-  { nom: "Oz-Alerte", repo: "Oz-Alerte", site: true, emoji: "🚨",
-    cat: "Applications Android", tags: ["Android", "Montre connectée"], statut: "test",
-    desc: "Un bouton d'alerte pour prévenir un proche en cas de chute ou de danger, avec votre position et votre batterie." },
+    play: "fr.oz_vitrine.ozcarte2visite",
+    cat: "Applications Android", tags: ["Android", "Flutter"], statut: "prod",
+    desc: "Vos cartes de visite, d'abonnement et de fidélité, toujours dans votre poche. Disponible sur Google Play." },
 
   { nom: "Oz Filigrane", repo: "oz_filigrane", site: true, emoji: "🔏",
-    cat: "Applications Android", tags: ["Android", "PC", "Serveur PHP"], statut: "dev",
-    desc: "Filigranez vos documents avant de les envoyer, pour qu'ils ne servent qu'à l'usage prévu." },
+    cat: "Applications Android", tags: ["Android", "PC", "Serveur PHP"], statut: "test",
+    desc: "Filigranez vos documents avant de les envoyer, pour qu'ils ne servent qu'à l'usage prévu. En test jusqu'au 3 décembre, publication peu après." },
 
   { nom: "Oz Podcast", repo: "oz_podcast", site: true, emoji: "🎧",
-    cat: "Applications Android", tags: ["Android", "Flutter"], statut: "dev",
-    desc: "Vos podcasts et vos radios, rangés en classeurs, écoute hors ligne et file « À suivre »." },
+    cat: "Applications Android", tags: ["Android", "Flutter"], statut: "test",
+    desc: "Vos podcasts et vos radios, rangés en classeurs, écoute hors ligne et file « À suivre ». Proposée en test." },
+
+  { nom: "Oz-Alerte", repo: "Oz-Alerte", site: true, emoji: "🚨",
+    cat: "Applications Android", tags: ["Android"], statut: "dev",
+    desc: "Un bouton d'alerte pour prévenir un proche en cas de chute ou de danger, avec votre position et votre batterie. Une version pour montre connectée est prévue dans un futur projet." },
 
   { nom: "Oz Capture", repo: "oz_capture", site: true, emoji: "🎬",
     cat: "Applications Android", tags: ["Android", "Flutter"], statut: "dev",
@@ -104,17 +112,21 @@ const PROJETS = [
     cat: "Applications Android", tags: ["Android", "Flutter", "Sécurité"], statut: "dev",
     desc: "Scanner Wi-Fi et Bluetooth : détection des trackers et caméras, radar des distances, suivi au son et rapports par e-mail." },
 
-  { nom: "Invasion Invaders Pixel", repo: "oz_invasion_invader_pixel", site: true, emoji: "👾",
-    cat: "Jeux", tags: ["Web", "Android"], statut: "dev",
-    desc: "Jeu de cartes façon « Défis Nature » sur l'univers des Space Invaders et du street art, avec un mode rétro façon arcade." },
+  { nom: "Oz Loup-Garou", repo: "oz_loupgarou", site: true, icone: "icone.png", emoji: "🐺",
+    cat: "Jeux", tags: ["Android", "Flutter", "Web"], statut: "dev",
+    desc: "Le meneur de jeu du Loup-Garou : distribution des rôles, appels de nuit à voix haute, ambiances sonores et narration avec les prénoms des joueurs." },
 
-  { nom: "Maquettes de jeux", repo: "Oz-Space-Invaders-Defis-Nature", site: true, emoji: "🕹️",
-    cat: "Jeux", tags: ["Web", "PWA"], statut: "dev",
-    desc: "Maquettes et premières versions de jeux, jouables directement dans le navigateur." },
+  { nom: "Oz Invasion Invaders Pixel", repo: "oz_invasion_invader_pixel", site: true, emoji: "👾",
+    cat: "Jeux", tags: ["Web", "Android"], statut: "prep",
+    desc: "Jeu de cartes façon « Défis Nature » sur l'univers des Space Invaders et du street art, avec un mode rétro façon arcade. Bientôt proposé en test." },
+
+  { nom: "Oz Les Défis des Héros", repo: "oz_defis_des_heros", site: false, emoji: "🦸",
+    cat: "Jeux", tags: ["Éducatif", "Enfants"], statut: "projet",
+    desc: "Un jeu pour apprendre en s'amusant : grilles de calculs croisés et mots mêlés sur 10 niveaux, pour dévoiler pièce par pièce l'image de son héros." },
 ];
 
 const COMPTE = "ozvitrine";
-const LIB_STATUT = { prod: "Publiée", test: "En test", dev: "En développement" };
+const LIB_STATUT = { prod: "Sur Google Play", test: "En test", prep: "Bientôt en test", dev: "En développement", projet: "En projet" };
 let filtre = "Tous", recherche = "";
 
 function urlSite(p) { return `./${p.repo}/`; }
@@ -152,6 +164,7 @@ function dessinerCartes() {
       <p>${esc(p.desc)}</p>
       <div class="links">
         ${p.site ? `<a class="site" href="${urlSite(p)}">Voir le site</a>` : ""}
+        ${p.play ? `<a class="play" href="https://play.google.com/store/apps/details?id=${esc(p.play)}" target="_blank" rel="noopener">Google Play</a>` : ""}
       </div>
     </article>`).join("");
   document.getElementById("count").textContent =
