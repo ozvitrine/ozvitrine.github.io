@@ -63,7 +63,7 @@ footer a{margin:0 8px}
       <button class="amt" data-v="5" aria-pressed="true"><b>5 €</b><small>un café et un croissant</small></button>
       <button class="amt" data-v="10" aria-pressed="false"><b>10 €</b><small>la tournée</small></button>
     </div>
-    <a class="pay" id="pay" href="https://paypal.me/ozvitrine/5EUR" target="_blank" rel="noopener">
+    <a class="pay" id="pay" href="https://www.paypal.com/paypalme/ozvitrine/5EUR" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#003087" d="M7.1 21.5H3.6L6.6 2.5h7.2c3.9 0 5.9 2 5.3 5.4-.7 4-3.5 5.8-7.3 5.8H9.6z"/><path fill="#0070E0" d="M9.4 22.5H6.8l2.5-15.3h5.6c3 0 4.5 1.5 4 4.2-.6 3.2-2.8 4.6-5.8 4.6h-2.3z"/></svg>
       Offrir <span id="amt">5 €</span> avec PayPal
     </a>
@@ -84,12 +84,12 @@ footer a{margin:0 8px}
   Merci ! — Christophe VIDAL, Oz-Vitrine<br>
   <a href="../">Toutes les applications</a><a href="https://ozvitrine.github.io/Oz-Vitrine/">Site Oz-Vitrine</a><a href="mailto:ozvitrine@gmail.com">ozvitrine@gmail.com</a>
 <!-- Bouton chaîne YouTube Oz-Vitrine -->
-<div class="oz-yt" style="display:block;width:100%;flex-basis:100%;text-align:center;margin:16px 0 6px"><a href="https://www.youtube.com/@OzVitrine" target="_blank" rel="noopener" title="Démonstrations, tutoriels et nouveautés des applis Oz-Vitrine" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:700 15px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:9px 16px;border-radius:10px;background:#FF0033;color:#fff;border:0"><svg viewBox="0 0 28 20" width="22" height="16" aria-hidden="true" style="flex:none"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11 5.5v9l8-4.5z" fill="#FF0033"/></svg>Notre chaîne YouTube <span style="font-weight:500;opacity:.85">@OzVitrine</span></a><a href="https://paypal.me/ozvitrine" target="_blank" rel="noopener" title="Les applis Oz-Vitrine sont gratuites et sans publicité : offrez un café pour soutenir leur développement" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:700 15px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:9px 16px;border-radius:10px;background:#FFC439;color:#111;border:0;margin-left:10px">☕ Offrir un café <span style="font-weight:500;opacity:.8">PayPal</span></a></div>
+<div class="oz-yt" style="display:block;width:100%;flex-basis:100%;text-align:center;margin:16px 0 6px"><a href="https://www.youtube.com/@OzVitrine" target="_blank" rel="noopener" title="Démonstrations, tutoriels et nouveautés des applis Oz-Vitrine" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:700 15px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:9px 16px;border-radius:10px;background:#FF0033;color:#fff;border:0"><svg viewBox="0 0 28 20" width="22" height="16" aria-hidden="true" style="flex:none"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11 5.5v9l8-4.5z" fill="#FF0033"/></svg>Notre chaîne YouTube <span style="font-weight:500;opacity:.85">@OzVitrine</span></a></div>
 </footer>
 
 <script>
 {
-  const PAYPAL_ME = 'https://paypal.me/ozvitrine/';
+  const PAYPAL_ME = 'https://www.paypal.com/paypalme/ozvitrine/';
   const pay = document.getElementById('pay'), lab = document.getElementById('amt');
   document.querySelectorAll('.amt').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.amt').forEach(o => o.setAttribute('aria-pressed', o === b));
