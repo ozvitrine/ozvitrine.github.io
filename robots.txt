@@ -3,4 +3,4 @@ Allow: /
 
 Sitemap: https://ozvitrine.github.io/sitemap.xml
 Sitemap: https://ozvitrine.github.io/Oz_Filigrane_Pro/sitemap.xml
-Sitemap: https://ozvitrine.github.io/Oz-Vitrine-SiteWeb/sitemap.xml
+Sitemap: https://ozvitrine.github.io/Oz-Vitrine-Pro/sitemap.xml
