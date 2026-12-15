@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'none'; form-action https://formspree.io; base-uri 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Oz-Vitrine | Attirez plus de clients dans votre commerce</title>
 <style>
@@ -505,6 +506,8 @@ footer a { color: var(--text-muted); }
 </div>
 </header>
 
+<main id="contenu">
+
 <!-- NOS TROIS OFFRES -->
 <section id="offres">
 <div class="section-title">
@@ -548,7 +551,7 @@ footer a { color: var(--text-muted); }
 <div class="card">
 <div class="card-icon">📱</div>
 <h3>Site Mobile & Ultra-Rapide</h3>
-<p>Plus de 70% de vos clients cherchent sur smartphone. Votre site s'affiche parfaitement sur tous les écrans en moins de 2 secondes.</p>
+<p>La plupart de vos clients vous cherchent depuis leur smartphone. Votre site est conçu léger et s'affiche parfaitement sur tous les écrans : cette page se charge en environ une seconde.</p>
 </div>
 <div class="card">
 <div class="card-icon">📅</div>
@@ -621,7 +624,7 @@ footer a { color: var(--text-muted); }
 <div class="card"><div class="card-icon">🤝</div><h3>Un seul interlocuteur</h3><p>Vous échangez directement avec la personne qui conçoit votre site, du devis à la mise en ligne.</p></div>
 <div class="card"><div class="card-icon">📍</div><h3>Ancré à Paris 14e</h3><p>Un prestataire de proximité qui connaît les commerces de quartier et la recherche locale sur Google Maps.</p></div>
 <div class="card"><div class="card-icon">🔒</div><h3>La sécurité en plus</h3><p>Un RSSI de métier : votre site et vos données sont protégés dès la conception. <a class="lien" href="#apropos">En savoir plus</a>.</p></div>
-<div class="card"><div class="card-icon">⚡</div><h3>Rapide et mobile</h3><p>Des pages légères pensées pour le smartphone, qui s'affichent en moins de 2 secondes.</p></div>
+<div class="card"><div class="card-icon">⚡</div><h3>Rapide et mobile</h3><p>Des pages légères pensées pour le smartphone, qui s'affichent vite : cette page se charge en environ une seconde.</p></div>
 <div class="card"><div class="card-icon">💶</div><h3>Prix clairs</h3><p>Trois offres affichées en euros HT : vous savez à l'avance ce que vous payez.</p></div>
 <div class="card"><div class="card-icon">🛠️</div><h3>Aussi développeur d'applications</h3><p>Oz-Vitrine conçoit aussi des applications mobiles et des logiciels sécurisés pour les entreprises. <a class="lien" href="#offres">Voir nos trois offres</a>.</p></div>
 </div>
@@ -737,6 +740,10 @@ footer a { color: var(--text-muted); }
 </div>
 </div>
 <div class="form-group" style="margin-bottom: 1.2rem;">
+<label for="champ-email">E-mail (facultatif, pour recevoir le devis par écrit)</label>
+<input type="email" id="champ-email" name="email" placeholder="vous@exemple.fr" autocomplete="email">
+</div>
+<div class="form-group" style="margin-bottom: 1.2rem;">
 <label for="champ-offre">Offre souhaitée</label>
 <select id="champ-offre" name="offre">
 <option value="Pack Fiche Google">Pack Fiche Google (290 €)</option>
@@ -754,6 +761,8 @@ footer a { color: var(--text-muted); }
 </form>
 </div>
 </section>
+
+</main>
 
 <!-- FOOTER -->
 <footer>
