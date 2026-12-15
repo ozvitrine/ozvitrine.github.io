@@ -62,6 +62,7 @@ color: #fff;
 display: flex;
 list-style: none;
 gap: 2rem;
+align-items: center;
 }
 
 .nav-links a {
@@ -72,6 +73,15 @@ transition: color 0.3s;
 }
 
 .nav-links a:hover { color: #fff; }
+
+.nav-tel {
+color: #fff !important;
+background: var(--accent-color);
+padding: 0.45rem 0.9rem;
+border-radius: 8px;
+font-weight: 600;
+white-space: nowrap;
+}
 
 /* ==========================================
 HERO SECTION
@@ -115,6 +125,13 @@ max-width: 700px;
 margin: 0 auto 2.5rem auto;
 }
 
+.hero-actions {
+display: flex;
+flex-wrap: wrap;
+gap: 1rem;
+justify-content: center;
+}
+
 .btn {
 display: inline-block;
 padding: 0.9rem 2rem;
@@ -130,6 +147,10 @@ transition: all 0.3s ease;
 background: var(--accent-hover);
 transform: translateY(-2px);
 box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+}
+
+.btn-ghost {
+background: rgba(255, 255, 255, 0.08);
 }
 
 /* ==========================================
@@ -188,6 +209,8 @@ color: var(--text-muted);
 font-size: 0.95rem;
 }
 
+a.lien { color: var(--highlight); }
+
 /* ==========================================
 NOS TROIS OFFRES
 ========================================== */
@@ -212,6 +235,39 @@ margin-top: 1.2rem;
 color: #60a5fa;
 font-weight: 600;
 font-size: 0.95rem;
+}
+
+/* ==========================================
+QUI SUIS-JE
+========================================== */
+.apropos {
+display: grid;
+grid-template-columns: 1.2fr 1fr;
+gap: 2rem;
+align-items: start;
+}
+
+.apropos-texte p {
+color: var(--text-muted);
+margin-bottom: 1rem;
+}
+
+.apropos-texte strong { color: #fff; }
+
+.apropos-liste {
+list-style: none;
+}
+
+.apropos-liste li {
+margin-bottom: 0.8rem;
+color: var(--text-muted);
+font-size: 0.95rem;
+}
+
+.apropos-liste li::before {
+content: "✓ ";
+color: var(--highlight);
+font-weight: bold;
 }
 
 /* ==========================================
@@ -279,6 +335,29 @@ font-weight: bold;
 /* ==========================================
 FORMULAIRE DE CONTACT
 ========================================== */
+.contact-direct {
+display: flex;
+flex-wrap: wrap;
+gap: 1rem;
+justify-content: center;
+margin-bottom: 2rem;
+}
+
+.contact-direct a {
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+padding: 0.8rem 1.4rem;
+background: var(--card-bg);
+border: 1px solid rgba(255, 255, 255, 0.12);
+border-radius: 10px;
+color: #fff;
+text-decoration: none;
+font-weight: 600;
+}
+
+.contact-direct a:hover { border-color: var(--accent-color); }
+
 .contact-container {
 background: var(--card-bg);
 border-radius: 16px;
@@ -320,8 +399,25 @@ font-size: 0.95rem;
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-outline: none;
+outline: 2px solid var(--accent-color);
+outline-offset: 1px;
 border-color: var(--accent-color);
+}
+
+/* Champ piège anti-spam : invisible pour les humains, rempli par les robots */
+.oz-piege {
+position: absolute !important;
+left: -9999px !important;
+width: 1px;
+height: 1px;
+overflow: hidden;
+}
+
+.form-note {
+font-size: 0.8rem;
+color: var(--text-muted);
+margin-top: 0.8rem;
+text-align: center;
 }
 
 .submit-btn {
@@ -348,48 +444,53 @@ border-top: 1px solid rgba(255, 255, 255, 0.05);
 font-size: 0.9rem;
 }
 
+footer a { color: var(--text-muted); }
+
 @media (max-width: 768px) {
 .nav-links { display: none; }
 .form-grid { grid-template-columns: 1fr; }
 .contact-container { padding: 1.5rem; }
+.apropos { grid-template-columns: 1fr; }
 }
 </style>
 
-<meta name="description" content="OzVitrine, création de sites vitrines rapides et référencement local Google Maps pour commerces et artisans à Paris 14e. Offres dès 290 € HT. Devis gratuit.">
+<meta name="description" content="Oz-Vitrine, création de sites vitrines rapides et référencement local Google Maps pour commerces et artisans à Paris 14e, par un expert en sécurité informatique. Offres dès 290 € HT. Devis gratuit.">
 <meta name="robots" content="index, follow">
-<meta name="author" content="Christophe Vidal - OzVitrine">
+<meta name="author" content="Christophe Vidal - Oz-Vitrine">
 <meta name="theme-color" content="#0f172a">
 <link rel="canonical" href="https://ozvitrine.github.io/Oz-Vitrine/">
 <link rel="icon" type="image/png" href="../favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:site_name" content="OzVitrine">
-<meta property="og:title" content="OzVitrine | Sites vitrines et référencement local à Paris">
-<meta property="og:description" content="OzVitrine, création de sites vitrines rapides et référencement local Google Maps pour commerces et artisans à Paris 14e. Offres dès 290 € HT. Devis gratuit.">
+<meta property="og:site_name" content="Oz-Vitrine">
+<meta property="og:title" content="Oz-Vitrine | Sites vitrines et référencement local à Paris">
+<meta property="og:description" content="Oz-Vitrine, création de sites vitrines rapides et référencement local Google Maps pour commerces et artisans à Paris 14e. Offres dès 290 € HT. Devis gratuit.">
 <meta property="og:url" content="https://ozvitrine.github.io/Oz-Vitrine/">
 <meta property="og:image" content="https://ozvitrine.github.io/Oz-Vitrine/og-image.png">
 <meta property="og:image:width" content="1640">
 <meta property="og:image:height" content="624">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OzVitrine | Sites vitrines et référencement local à Paris">
-<meta name="twitter:description" content="OzVitrine, création de sites vitrines rapides et référencement local Google Maps pour commerces et artisans à Paris 14e. Offres dès 290 € HT. Devis gratuit.">
+<meta name="twitter:title" content="Oz-Vitrine | Sites vitrines et référencement local à Paris">
+<meta name="twitter:description" content="Oz-Vitrine, création de sites vitrines rapides et référencement local Google Maps pour commerces et artisans à Paris 14e. Offres dès 290 € HT. Devis gratuit.">
 <meta name="twitter:image" content="https://ozvitrine.github.io/Oz-Vitrine/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://ozvitrine.github.io/Oz-Vitrine/#entreprise","name":"OzVitrine","description":"OzVitrine, création de sites vitrines rapides et référencement local Google Maps pour commerces et artisans à Paris 14e. Offres dès 290 € HT. Devis gratuit.","url":"https://ozvitrine.github.io/Oz-Vitrine/","image":"https://ozvitrine.github.io/Oz-Vitrine/og-image.png","logo":"https://ozvitrine.github.io/favicon.png","telephone":"+33603809323","email":"ozvitrine@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Paris","postalCode":"75014","addressCountry":"FR"},"areaServed":{"@type":"City","name":"Paris"},"priceRange":"290 € - 1290 € HT","founder":{"@type":"Person","name":"Christophe Vidal"},"sameAs":["https://www.facebook.com/profile.php?id=61597072895518","https://ozvitrine.github.io/","https://ozvitrine.github.io/Oz-Vitrine-Pro/"],"makesOffer":[{"@type":"Offer","name":"Pack Fiche Google","price":290,"priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":290,"priceCurrency":"EUR","valueAddedTaxIncluded":false}},{"@type":"Offer","name":"Pack Vitrine + Maps","price":790,"priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":790,"priceCurrency":"EUR","valueAddedTaxIncluded":false}},{"@type":"Offer","name":"Pack Premium & Sur-mesure","price":1290,"priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":1290,"priceCurrency":"EUR","valueAddedTaxIncluded":false}}]},{"@type":"WebSite","name":"OzVitrine","url":"https://ozvitrine.github.io/Oz-Vitrine/","inLanguage":"fr-FR"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Combien coûte un site vitrine ?","acceptedAnswer":{"@type":"Answer","text":"Trois offres : Pack Fiche Google à 290 € HT, Pack Vitrine + Maps à 790 € HT et Pack Premium & Sur-mesure à 1290 € HT. Le devis est gratuit."}},{"@type":"Question","name":"Mon site sera-t-il visible sur Google Maps ?","acceptedAnswer":{"@type":"Answer","text":"Oui. La création et l'optimisation de votre fiche Google Business Profile font partie de nos services, pour apparaître quand les clients cherchent un commerce près de chez eux."}},{"@type":"Question","name":"Mon site fonctionnera-t-il sur smartphone ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Chaque site est conçu d'abord pour le mobile et s'affiche sur tous les écrans."}},{"@type":"Question","name":"Comment demander un devis ?","acceptedAnswer":{"@type":"Answer","text":"Remplissez le formulaire de contact de cette page, écrivez à ozvitrine@gmail.com ou appelez le 06 03 80 93 23."}},{"@type":"Question","name":"Où intervenez-vous ?","acceptedAnswer":{"@type":"Answer","text":"OzVitrine est basé à Paris 14e et accompagne les commerces et artisans de Paris."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://ozvitrine.github.io/Oz-Vitrine/#entreprise","name":"Oz-Vitrine","description":"Oz-Vitrine, création de sites vitrines rapides et référencement local Google Maps pour commerces et artisans à Paris 14e. Offres dès 290 € HT. Devis gratuit.","url":"https://ozvitrine.github.io/Oz-Vitrine/","image":"https://ozvitrine.github.io/Oz-Vitrine/og-image.png","logo":"https://ozvitrine.github.io/favicon.png","telephone":"+33603809323","email":"ozvitrine@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Paris","postalCode":"75014","addressCountry":"FR"},"areaServed":{"@type":"City","name":"Paris"},"priceRange":"290 € - 1290 € HT","founder":{"@id":"https://ozvitrine.github.io/Oz-Vitrine/#fondateur"},"sameAs":["https://www.facebook.com/profile.php?id=61597072895518","https://www.youtube.com/@OzVitrine","https://ozvitrine.github.io/","https://ozvitrine.github.io/Oz-Vitrine-Pro/"],"makesOffer":[{"@type":"Offer","name":"Pack Fiche Google","price":290,"priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":290,"priceCurrency":"EUR","valueAddedTaxIncluded":false}},{"@type":"Offer","name":"Pack Vitrine + Maps","price":790,"priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":790,"priceCurrency":"EUR","valueAddedTaxIncluded":false}},{"@type":"Offer","name":"Pack Premium & Sur-mesure","price":1290,"priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":1290,"priceCurrency":"EUR","valueAddedTaxIncluded":false}}]},{"@type":"Person","@id":"https://ozvitrine.github.io/Oz-Vitrine/#fondateur","name":"Christophe Vidal","jobTitle":"Créateur de sites web et développeur d'applications, RSSI","knowsAbout":["Création de sites web","Référencement local","Google Business Profile","Sécurité des systèmes d'information","EBIOS Risk Manager","ISO 27005"]},{"@type":"WebSite","name":"Oz-Vitrine","url":"https://ozvitrine.github.io/Oz-Vitrine/","inLanguage":"fr-FR"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Combien coûte un site vitrine ?","acceptedAnswer":{"@type":"Answer","text":"Trois offres : Pack Fiche Google à 290 € HT, Pack Vitrine + Maps à 790 € HT et Pack Premium & Sur-mesure à 1290 € HT. Le devis est gratuit."}},{"@type":"Question","name":"Mon site sera-t-il visible sur Google Maps ?","acceptedAnswer":{"@type":"Answer","text":"Oui. La création et l'optimisation de votre fiche Google Business Profile font partie de nos services, pour apparaître quand les clients cherchent un commerce près de chez eux."}},{"@type":"Question","name":"Mon site fonctionnera-t-il sur smartphone ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Chaque site est conçu d'abord pour le mobile et s'affiche sur tous les écrans."}},{"@type":"Question","name":"Mon site sera-t-il sécurisé ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Oz-Vitrine est dirigé par un responsable de la sécurité des systèmes d'information (RSSI) : chaque site est servi en HTTPS, sans extension superflue, et vos données et celles de vos clients sont traitées avec soin."}},{"@type":"Question","name":"Comment demander un devis ?","acceptedAnswer":{"@type":"Answer","text":"Remplissez le formulaire de contact de cette page, écrivez à ozvitrine@gmail.com ou appelez le 06 03 80 93 23."}},{"@type":"Question","name":"Où intervenez-vous ?","acceptedAnswer":{"@type":"Answer","text":"Oz-Vitrine est basé à Paris 14e et accompagne les commerces et artisans de Paris."}}]}</script>
 <style>.faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:12px}.faq-list details{background:var(--card-bg);border-radius:12px;padding:18px 22px;border:1px solid rgba(255,255,255,.08)}.faq-list summary{cursor:pointer;font-weight:600;font-size:1.05rem}.faq-list details p{margin-top:10px;color:var(--text-muted)}</style>
 </head>
 <body>
 
 <!-- NAVIGATION -->
 <nav>
-<div class="logo">Oz<span>Vitrine</span></div>
+<div class="logo">Oz-<span>Vitrine</span></div>
 <ul class="nav-links">
 <li><a href="#offres">Nos offres</a></li>
 <li><a href="#services">Services</a></li>
-<li><a href="#avantages">Pourquoi nous</a></li>
+<li><a href="#apropos">Qui suis-je</a></li>
+<li><a href="#realisations">Réalisations</a></li>
 <li><a href="#tarifs">Tarifs</a></li>
 <li><a href="#faq">FAQ</a></li>
 <li><a href="#contact">Contact</a></li>
+<li><a class="nav-tel" href="tel:+33603809323">📞 06 03 80 93 23</a></li>
 </ul>
 </nav>
 
@@ -398,7 +499,10 @@ font-size: 0.9rem;
 <span class="hero-badge">Création de sites web pour commerçants & artisans</span>
 <h1>Soyez <span>géolocalisé physiquement et visible sur la toile </span> pour faire venir plus de clients en magasin.</h1>
 <p>Nous créons des sites web vitrines modernes, optimisés pour Google et Google Maps, spécialement conçus pour les boulangeries, coiffeurs, restaurants et boutiques de proximité.</p>
+<div class="hero-actions">
 <a href="#contact" class="btn">Demander mon étude gratuite</a>
+<a href="tel:+33603809323" class="btn btn-ghost">📞 Appeler le 06 03 80 93 23</a>
+</div>
 </header>
 
 <!-- NOS TROIS OFFRES -->
@@ -454,19 +558,72 @@ font-size: 0.9rem;
 </div>
 </section>
 
-<!-- POURQUOI NOUS -->
+<!-- QUI SUIS-JE -->
+<section id="apropos">
+<div class="section-title">
+<h2>Qui se cache derrière Oz-Vitrine ?</h2>
+<p>Un créateur de sites qui vient de la sécurité informatique.</p>
+</div>
+<div class="apropos">
+<div class="card apropos-texte">
+<p>Je m'appelle <strong>Christophe Vidal</strong>. J'ai près de <strong>30 ans d'expérience dans les systèmes d'information</strong> et j'exerce le métier de <strong>RSSI</strong> (responsable de la sécurité des systèmes d'information) dans le secteur public.</p>
+<p>Concrètement, c'est mon travail d'évaluer les risques numériques et de protéger les données. J'applique la même rigueur aux sites de mes clients : un site rapide et bien référencé, mais aussi un site propre, à jour et qui ne met pas en danger vos données ni celles de vos clients.</p>
+<p>Basé à Paris 14e, je travaille en direct avec vous, du devis à la mise en ligne.</p>
+</div>
+<div class="card">
+<h3>Ce que ça change pour vous</h3>
+<ul class="apropos-liste">
+<li>Site en HTTPS, sans extensions inutiles ni failles connues</li>
+<li>Formulaires protégés contre le spam et les robots</li>
+<li>Données clients traitées dans le respect du RGPD</li>
+<li>Méthodes d'analyse de risque reconnues (EBIOS RM, ISO 27005)</li>
+<li>Un interlocuteur qui sait aussi développer des applications</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- REALISATIONS -->
+<section id="realisations">
+<div class="section-title">
+<h2>Nos réalisations</h2>
+<p>Des sites et des applications conçus, publiés et maintenus par Oz-Vitrine.</p>
+</div>
+<div class="grid-3">
+<a class="card offre" href="../">
+<div class="card-icon">📱</div>
+<h3>Le catalogue des applis Oz-Vitrine</h3>
+<p>Le site qui présente nos applications Android : podcasts, cartes de visite, filigrane de documents, bouton d'alerte…</p>
+<span class="offre-lien">Voir le site →</span>
+</a>
+<a class="card offre" href="../Oz-Vitrine-Pro/">
+<div class="card-icon">🛡️</div>
+<h3>Oz-Vitrine Pro</h3>
+<p>Le site de nos logiciels professionnels sécurisés, installés chez les entreprises.</p>
+<span class="offre-lien">Voir le site →</span>
+</a>
+<a class="card offre" href="https://www.youtube.com/@OzVitrine" target="_blank" rel="noopener">
+<div class="card-icon">🎬</div>
+<h3>Démonstrations en vidéo</h3>
+<p>Nos applications en action sur la chaîne YouTube Oz-Vitrine : démos et tutoriels.</p>
+<span class="offre-lien">Voir la chaîne →</span>
+</a>
+</div>
+</section>
+
+<!-- AVANTAGES -->
 <section id="avantages">
 <div class="section-title">
-<h2>Pourquoi choisir OzVitrine ?</h2>
+<h2>Pourquoi choisir Oz-Vitrine ?</h2>
 <p>Un interlocuteur unique, basé à Paris 14e, pour votre présence en ligne.</p>
 </div>
 <div class="grid-3">
 <div class="card"><div class="card-icon">🤝</div><h3>Un seul interlocuteur</h3><p>Vous échangez directement avec la personne qui conçoit votre site, du devis à la mise en ligne.</p></div>
 <div class="card"><div class="card-icon">📍</div><h3>Ancré à Paris 14e</h3><p>Un prestataire de proximité qui connaît les commerces de quartier et la recherche locale sur Google Maps.</p></div>
+<div class="card"><div class="card-icon">🔒</div><h3>La sécurité en plus</h3><p>Un RSSI de métier : votre site et vos données sont protégés dès la conception. <a class="lien" href="#apropos">En savoir plus</a>.</p></div>
 <div class="card"><div class="card-icon">⚡</div><h3>Rapide et mobile</h3><p>Des pages légères pensées pour le smartphone, qui s'affichent en moins de 2 secondes.</p></div>
 <div class="card"><div class="card-icon">💶</div><h3>Prix clairs</h3><p>Trois offres affichées en euros HT : vous savez à l'avance ce que vous payez.</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>Aussi développeur d'applications</h3><p>OzVitrine conçoit aussi des applications mobiles et des logiciels sécurisés pour les entreprises. <a href="#offres" style="color: var(--highlight);">Voir nos trois offres</a>.</p></div>
-<div class="card"><div class="card-icon">✉️</div><h3>Devis gratuit</h3><p>Décrivez votre projet via le formulaire : réponse rapide et sans engagement.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>Aussi développeur d'applications</h3><p>Oz-Vitrine conçoit aussi des applications mobiles et des logiciels sécurisés pour les entreprises. <a class="lien" href="#offres">Voir nos trois offres</a>.</p></div>
 </div>
 </section>
 
@@ -488,7 +645,7 @@ font-size: 0.9rem;
 <li>Ajout de vos photos de produits/boutique</li>
 <li>Lien de collecte d'avis clients automatisé</li>
 </ul>
-<a href="#contact" class="btn" style="background: rgba(255,255,255,0.08); text-align: center;">Choisir cette offre</a>
+<a href="#contact" class="btn btn-ghost" style="text-align: center;">Choisir cette offre</a>
 </div>
 
 <!-- Formule 2 -->
@@ -520,7 +677,7 @@ font-size: 0.9rem;
 <li>Formation pour modifier vos textes/photos</li>
 <li>Support prioritaire 7j/7</li>
 </ul>
-<a href="#contact" class="btn" style="background: rgba(255,255,255,0.08); text-align: center;">Choisir cette offre</a>
+<a href="#contact" class="btn btn-ghost" style="text-align: center;">Choisir cette offre</a>
 </div>
 </div>
 </section>
@@ -534,8 +691,9 @@ font-size: 0.9rem;
 <details><summary>Combien coûte un site vitrine ?</summary><p>Trois offres : Pack Fiche Google à 290 € HT, Pack Vitrine + Maps à 790 € HT et Pack Premium & Sur-mesure à 1290 € HT. Le devis est gratuit.</p></details>
 <details><summary>Mon site sera-t-il visible sur Google Maps ?</summary><p>Oui. La création et l'optimisation de votre fiche Google Business Profile font partie de nos services, pour apparaître quand les clients cherchent un commerce près de chez eux.</p></details>
 <details><summary>Mon site fonctionnera-t-il sur smartphone ?</summary><p>Oui. Chaque site est conçu d'abord pour le mobile et s'affiche sur tous les écrans.</p></details>
-<details><summary>Comment demander un devis ?</summary><p>Remplissez le formulaire de contact de cette page, écrivez à ozvitrine@gmail.com ou appelez le 06 03 80 93 23.</p></details>
-<details><summary>Où intervenez-vous ?</summary><p>OzVitrine est basé à Paris 14e et accompagne les commerces et artisans de Paris.</p></details>
+<details><summary>Mon site sera-t-il sécurisé ?</summary><p>Oui. Oz-Vitrine est dirigé par un responsable de la sécurité des systèmes d'information (RSSI) : chaque site est servi en HTTPS, sans extension superflue, et vos données et celles de vos clients sont traitées avec soin.</p></details>
+<details><summary>Comment demander un devis ?</summary><p>Remplissez le <a class="lien" href="#contact">formulaire de contact</a> de cette page, écrivez à <a class="lien" href="mailto:ozvitrine@gmail.com">ozvitrine@gmail.com</a> ou appelez le <a class="lien" href="tel:+33603809323">06 03 80 93 23</a>.</p></details>
+<details><summary>Où intervenez-vous ?</summary><p>Oz-Vitrine est basé à Paris 14e et accompagne les commerces et artisans de Paris.</p></details>
 </div>
 </section>
 
@@ -543,34 +701,44 @@ font-size: 0.9rem;
 <section id="contact">
 <div class="section-title">
 <h2>Discutons de votre projet</h2>
-<p>Remplissez ce formulaire pour recevoir un devis et une analyse gratuite de votre visibilité actuelle.</p>
+<p>Appelez, écrivez ou remplissez ce formulaire pour recevoir un devis et une analyse gratuite de votre visibilité actuelle.</p>
+</div>
+<div class="contact-direct">
+<a href="tel:+33603809323">📞 06 03 80 93 23</a>
+<a href="mailto:ozvitrine@gmail.com?subject=Demande%20de%20devis%20Oz-Vitrine">✉️ ozvitrine@gmail.com</a>
 </div>
 <div class="contact-container">
-<!-- Remplacez le lien Formspree par le vôtre -->
 <form action="https://formspree.io/f/xwlelbll" method="POST">
-<div class="form-grid">
-<div class="form-group">
-<label>Nom & Prénom *</label>
-<input type="text" name="nom" placeholder="Ex: Jean Dupont" required>
-</div>
-<div class="form-group">
-<label>Nom de votre commerce *</label>
-<input type="text" name="commerce" placeholder="Ex: Boulangerie du Centre" required>
-</div>
+<!-- Objet du message reçu par Formspree -->
+<input type="hidden" name="_subject" value="Nouvelle demande de devis Oz-Vitrine">
+<!-- Anti-spam : champ piège Formspree. Un humain ne le voit pas ; s'il est rempli, Formspree rejette l'envoi. -->
+<div class="oz-piege" aria-hidden="true">
+<label for="champ-gotcha">Ne pas remplir ce champ</label>
+<input type="text" id="champ-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
 </div>
 <div class="form-grid">
 <div class="form-group">
-<label>Téléphone *</label>
-<input type="tel" name="phone" placeholder="06 12 34 56 78" required>
+<label for="champ-nom">Nom & Prénom *</label>
+<input type="text" id="champ-nom" name="nom" placeholder="Ex: Jean Dupont" autocomplete="name" required>
 </div>
 <div class="form-group">
-<label>Ville de votre commerce *</label>
-<input type="text" name="ville" placeholder="Ex: Lyon 3ème" required>
+<label for="champ-commerce">Nom de votre commerce *</label>
+<input type="text" id="champ-commerce" name="commerce" placeholder="Ex: Boulangerie du Centre" autocomplete="organization" required>
+</div>
+</div>
+<div class="form-grid">
+<div class="form-group">
+<label for="champ-tel">Téléphone *</label>
+<input type="tel" id="champ-tel" name="phone" placeholder="06 12 34 56 78" autocomplete="tel" required>
+</div>
+<div class="form-group">
+<label for="champ-ville">Ville de votre commerce *</label>
+<input type="text" id="champ-ville" name="ville" placeholder="Ex: Paris 14e" autocomplete="address-level2" required>
 </div>
 </div>
 <div class="form-group" style="margin-bottom: 1.2rem;">
-<label>Offre souhaitée</label>
-<select name="offre">
+<label for="champ-offre">Offre souhaitée</label>
+<select id="champ-offre" name="offre">
 <option value="Pack Fiche Google">Pack Fiche Google (290 €)</option>
 <option value="Pack Vitrine + Maps" selected>Pack Vitrine + Maps (790 €)</option>
 <option value="Pack Premium">Pack Premium (1290 €)</option>
@@ -578,17 +746,19 @@ font-size: 0.9rem;
 </select>
 </div>
 <div class="form-group" style="margin-bottom: 1.5rem;">
-<label>Message ou lien vers votre Fiche Google (si vous en avez une)</label>
-<textarea name="message" rows="4" placeholder="Expliquez brièvement votre activité et vos besoins..."></textarea>
+<label for="champ-message">Message ou lien vers votre Fiche Google (si vous en avez une)</label>
+<textarea id="champ-message" name="message" rows="4" placeholder="Expliquez brièvement votre activité et vos besoins..."></textarea>
 </div>
 <button type="submit" class="submit-btn">Recevoir mon devis gratuit</button>
+<p class="form-note">Les champs marqués * sont obligatoires. Vos informations servent uniquement à répondre à votre demande.</p>
 </form>
 </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-<p>&copy; 2026 OzVitrine. Création de sites web et référencement local. | <a href="mentions-legales.html" style="color: var(--text-muted);">Mentions Légales</a> | <a href="../" style="color: var(--text-muted);">Applications mobiles</a> | <a href="../Oz-Vitrine-Pro/" style="color: var(--text-muted);">Applications pro</a></p>
+<p>&copy; 2026 Oz-Vitrine. Création de sites web et référencement local. | <a href="tel:+33603809323">06 03 80 93 23</a> | <a href="mailto:ozvitrine@gmail.com">ozvitrine@gmail.com</a></p>
+<p><a href="mentions-legales.html">Mentions Légales</a> | <a href="../">Applications mobiles</a> | <a href="../Oz-Vitrine-Pro/">Applications pro</a></p>
 <!-- Bouton chaîne YouTube Oz-Vitrine -->
 <div class="oz-yt" style="display:block;width:100%;flex-basis:100%;text-align:center;margin:16px 0 6px"><a href="https://www.youtube.com/@OzVitrine" target="_blank" rel="noopener" title="Démonstrations, tutoriels et nouveautés des applis Oz-Vitrine" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:700 15px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:9px 16px;border-radius:10px;background:#FF0033;color:#fff;border:0"><svg viewBox="0 0 28 20" width="22" height="16" aria-hidden="true" style="flex:none"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11 5.5v9l8-4.5z" fill="#FF0033"/></svg>Notre chaîne YouTube <span style="font-weight:500;opacity:.85">@OzVitrine</span></a></div>
 </footer>
