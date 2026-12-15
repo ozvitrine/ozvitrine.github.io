@@ -1,0 +1,24 @@
+# Oz-Vitrine
+
+> Oz-Vitrine est une micro-entreprise basée à Paris 14e, fondée par Christophe Vidal, RSSI (responsable de la sécurité des systèmes d'information) avec près de 30 ans d'expérience en systèmes d'information. Oz-Vitrine propose trois offres : des sites vitrines avec référencement local Google Maps pour les commerces et artisans, des applications mobiles Android, et des logiciels professionnels sécurisés installés chez les entreprises.
+
+Contact : ozvitrine@gmail.com, 06 03 80 93 23 (+33 6 03 80 93 23). Zone d'intervention : Paris. Devis gratuit.
+
+## Sites web pour commerces et artisans
+
+- [Oz-Vitrine, sites vitrines et référencement local](https://ozvitrine.github.io/Oz-Vitrine/) : création de sites rapides et adaptés au mobile, création et optimisation de fiches Google Business Profile.
+- Tarifs (HT) : Pack Fiche Google 290 € ; Pack Vitrine + Maps 790 € (site de 1 à 3 pages, fiche Google Maps, SEO local, formulaire de contact) ; Pack Premium & Sur-mesure 1290 € (réservation ou Click & Collect, menu ou catalogue, formation, support prioritaire).
+- [Mentions légales](https://ozvitrine.github.io/Oz-Vitrine/mentions-legales.html)
+
+## Applications mobiles
+
+- [Les applications Oz-Vitrine](https://ozvitrine.github.io/) : applications Android utiles au quotidien (podcasts, cartes de visite, filigrane de documents, bouton d'alerte, etc.).
+
+## Applications professionnelles
+
+- [Oz-Vitrine Pro](https://ozvitrine.github.io/Oz-Vitrine-Pro/) : logiciels sécurisés installés chez les entreprises pour protéger les données qui leur sont confiées.
+
+## Optional
+
+- [Chaîne YouTube Oz-Vitrine](https://www.youtube.com/@OzVitrine) : démonstrations et tutoriels des applications.
+- [Page Facebook Oz-Vitrine](https://www.facebook.com/profile.php?id=61597072895518)
