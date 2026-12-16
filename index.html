@@ -85,12 +85,10 @@ footer .wrap{padding:24px 18px}
    emoji  : affiché si pas d'icône (ou si l'image ne se charge pas)
    cat    : catégorie (sert aux filtres)
    play   : (facultatif) identifiant Google Play, ex. "fr.oz_vitrine.ozcarte2visite"
-   statut : selon l'état de l'appli dans la Google Play Console :
-  "prod"   = en test ouvert ou en production (Sur Google Play)
-  "test"   = en test fermé
-  "dev"    = en test interne ou fiche en brouillon (En développement)
-  "projet" = pas encore de fiche Google Play
-  ("prep" = bientôt en test, n'est plus utilisé)
+   statut (selon la fiche Google Play) :
+            "projet" = pas de fiche ou fiche en brouillon,
+            "dev" = en test interne, "test" = en test fermé,
+            "prod" = en test ouvert ou en production
    ================================================================ */
 const PROJETS = [
   { nom: "Oz Carte2Visite", repo: "oz_carte2visite", site: true, emoji: "💳",
@@ -115,7 +113,7 @@ const PROJETS = [
     desc: "Capture d'écran photo et vidéo avec son, annotations, raccourcis et suivi de l'espace de stockage restant." },
 
   { nom: "Oz Audit Wifi Bluetooth", repo: "Oz_Audit_Wifi_Bluetooth", site: true, emoji: "📡",
-    cat: "Applications Android", tags: ["Android", "Flutter", "Sécurité"], statut: "dev",
+    cat: "Applications Android", tags: ["Android", "Flutter", "Sécurité"], statut: "projet",
     desc: "Scanner Wi-Fi et Bluetooth : détection des trackers et caméras, radar des distances, suivi au son et rapports par e-mail." },
 
   { nom: "Oz Loup-Garou", repo: "Oz_Loup_Garou", site: true, icone: "icone.png", emoji: "🐺",
@@ -127,7 +125,7 @@ const PROJETS = [
     desc: "Jeu de cartes façon « Défis Nature » sur l'univers des Space Invaders et du street art, avec un mode rétro façon arcade. Proposé en test." },
 
   { nom: "Oz Les Défis des Héros", repo: "oz_defis_des_heros", site: true, icone: "icon-192.png", emoji: "🦸",
-    cat: "Jeux", tags: ["Éducatif", "Enfants"], statut: "dev",
+    cat: "Jeux", tags: ["Éducatif", "Enfants"], statut: "projet",
     desc: "Un jeu pour apprendre en s'amusant : calculs croisés, mots mêlés et dictée lue à voix haute sur 10 niveaux, pour dévoiler pièce par pièce l'image de son héros. Bientôt proposé en test." },
 ];
 
