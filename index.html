@@ -85,9 +85,12 @@ footer .wrap{padding:24px 18px}
    emoji  : affiché si pas d'icône (ou si l'image ne se charge pas)
    cat    : catégorie (sert aux filtres)
    play   : (facultatif) identifiant Google Play, ex. "fr.oz_vitrine.ozcarte2visite"
-   statut : "prod" = sur Google Play, "test" = en test,
-            "prep" = bientôt en test, "dev" = en développement,
-            "projet" = en projet (pas encore de site)
+   statut : selon l'état de l'appli dans la Google Play Console :
+  "prod"   = en test ouvert ou en production (Sur Google Play)
+  "test"   = en test fermé
+  "dev"    = en test interne ou fiche en brouillon (En développement)
+  "projet" = pas encore de fiche Google Play
+  ("prep" = bientôt en test, n'est plus utilisé)
    ================================================================ */
 const PROJETS = [
   { nom: "Oz Carte2Visite", repo: "oz_carte2visite", site: true, emoji: "💳",
@@ -97,7 +100,7 @@ const PROJETS = [
 
   { nom: "Oz Filigrane", repo: "oz_filigrane", site: true, emoji: "🔏",
     cat: "Applications Android", tags: ["Android", "PC", "Serveur PHP"], statut: "test",
-    desc: "Filigranez vos documents avant de les envoyer, pour qu'ils ne servent qu'à l'usage prévu. En test jusqu'au 3 décembre, publication peu après." },
+    desc: "Filigranez vos documents avant de les envoyer, pour qu'ils ne servent qu'à l'usage prévu. Proposée en test." },
 
   { nom: "Oz Podcast", repo: "oz_podcast", site: true, emoji: "🎧",
     cat: "Applications Android", tags: ["Android", "Flutter"], statut: "test",
@@ -108,7 +111,7 @@ const PROJETS = [
     desc: "Un bouton d'alerte pour prévenir un proche en cas de chute ou de danger, avec votre position et votre batterie. Une version pour montre connectée est prévue dans un futur projet." },
 
   { nom: "Oz Capture", repo: "oz_capture", site: true, emoji: "🎬",
-    cat: "Applications Android", tags: ["Android", "Flutter"], statut: "dev",
+    cat: "Applications Android", tags: ["Android", "Flutter"], statut: "projet",
     desc: "Capture d'écran photo et vidéo avec son, annotations, raccourcis et suivi de l'espace de stockage restant." },
 
   { nom: "Oz Audit Wifi Bluetooth", repo: "Oz_Audit_Wifi_Bluetooth", site: true, emoji: "📡",
@@ -116,12 +119,12 @@ const PROJETS = [
     desc: "Scanner Wi-Fi et Bluetooth : détection des trackers et caméras, radar des distances, suivi au son et rapports par e-mail." },
 
   { nom: "Oz Loup-Garou", repo: "Oz_Loup_Garou", site: true, icone: "icone.png", emoji: "🐺",
-    cat: "Jeux", tags: ["Android", "Flutter", "Web"], statut: "dev",
+    cat: "Jeux", tags: ["Android", "Flutter", "Web"], statut: "test",
     desc: "Le meneur de jeu du Loup-Garou : distribution des rôles, appels de nuit à voix haute, ambiances sonores et narration avec les prénoms des joueurs." },
 
   { nom: "Oz Invasion Invaders Pixel", repo: "oz_invasion_invader_pixel", site: true, emoji: "👾",
-    cat: "Jeux", tags: ["Web", "Android"], statut: "prep",
-    desc: "Jeu de cartes façon « Défis Nature » sur l'univers des Space Invaders et du street art, avec un mode rétro façon arcade. Bientôt proposé en test." },
+    cat: "Jeux", tags: ["Web", "Android"], statut: "test",
+    desc: "Jeu de cartes façon « Défis Nature » sur l'univers des Space Invaders et du street art, avec un mode rétro façon arcade. Proposé en test." },
 
   { nom: "Oz Les Défis des Héros", repo: "oz_defis_des_heros", site: true, icone: "icon-192.png", emoji: "🦸",
     cat: "Jeux", tags: ["Éducatif", "Enfants"], statut: "dev",
