@@ -1,0 +1,360 @@
+{
+ "version": 1,
+ "maj": "2026-12-17",
+ "actif": true,
+ "section": true,
+ "fetes": {
+  "nouvel-an": {
+   "actif": true,
+   "eyebrow": "Nouvel An",
+   "h2": "Une nouvelle année, <em>un nouveau site</em>",
+   "lead": "Commencez l'année avec une vitrine en ligne qui donne envie de pousser votre porte.",
+   "cartes": [
+    [
+     "🥂",
+     "Bonne année !",
+     "Toute l'équipe Oz-Vitrine vous souhaite une belle année."
+    ],
+    [
+     "🌐",
+     "Votre site en janvier",
+     "Site vitrine rapide et fiche Google Maps optimisée pour bien démarrer l'année."
+    ],
+    [
+     "📱",
+     "De nouvelles applis",
+     "Suivez nos applications Android tout au long de l'année."
+    ]
+   ],
+   "lien": {
+    "texte": "Demander mon étude gratuite",
+    "url": "https://ozvitrine.github.io/Oz-Vitrine/#contact"
+   }
+  },
+  "carnaval": {
+   "actif": true,
+   "eyebrow": "Mardi gras",
+   "h2": "Osez <em>vous faire remarquer</em>",
+   "lead": "Un site qui vous ressemble, à l'image de votre commerce.",
+   "cartes": [
+    [
+     "🎭",
+     "Votre style",
+     "Des sites sur mesure, jamais des modèles génériques."
+    ],
+    [
+     "🎨",
+     "Des maquettes au choix",
+     "On vous propose plusieurs ambiances avant de choisir."
+    ],
+    [
+     "📍",
+     "Visible sur Google Maps",
+     "Fiche Google optimisée pour les recherches de proximité."
+    ]
+   ],
+   "lien": {
+    "texte": "Demander mon étude gratuite",
+    "url": "https://ozvitrine.github.io/Oz-Vitrine/#contact"
+   }
+  },
+  "rois": {
+   "actif": true,
+   "eyebrow": "Galette &amp; Chandeleur",
+   "h2": "Janvier, <em>on fait le point</em>",
+   "lead": "Horaires, carte, photos : c'est le bon moment pour remettre votre présence en ligne à jour.",
+   "cartes": [
+    [
+     "👑",
+     "Fiche Google à jour",
+     "Horaires d'hiver, photos récentes, services : on vérifie tout."
+    ],
+    [
+     "🥞",
+     "Une page qui se met à jour",
+     "Vos menus et tarifs modifiables facilement."
+    ],
+    [
+     "🛡️",
+     "Un site sécurisé",
+     "HTTPS, formulaires protégés, données respectées."
+    ]
+   ],
+   "lien": {
+    "texte": "Demander mon étude gratuite",
+    "url": "https://ozvitrine.github.io/Oz-Vitrine/#contact"
+   }
+  },
+  "valentin": {
+   "actif": true,
+   "eyebrow": "Saint-Valentin",
+   "h2": "Faites-vous <em>aimer de Google</em>",
+   "lead": "Être trouvé facilement par les clients du quartier, c'est le début d'une belle histoire.",
+   "cartes": [
+    [
+     "💘",
+     "Référencement local",
+     "Apparaître quand on cherche un commerce près de chez soi."
+    ],
+    [
+     "⭐",
+     "Avis clients",
+     "Mettre en valeur les avis de vos clients fidèles."
+    ],
+    [
+     "📅",
+     "Réservation en ligne",
+     "Pour les dîners en amoureux et les rendez-vous."
+    ]
+   ],
+   "lien": {
+    "texte": "Demander mon étude gratuite",
+    "url": "https://ozvitrine.github.io/Oz-Vitrine/#contact"
+   }
+  },
+  "paques": {
+   "actif": true,
+   "eyebrow": "Printemps",
+   "h2": "Le printemps, <em>on rafraîchit la vitrine</em>",
+   "lead": "Nouvelle saison, nouvelles photos, nouvelle carte : votre site se met au printemps.",
+   "cartes": [
+    [
+     "🌷",
+     "Un site qui respire",
+     "Un design clair, rapide sur téléphone."
+    ],
+    [
+     "🐣",
+     "Des animations de saison",
+     "Votre site peut changer de décor à chaque fête."
+    ],
+    [
+     "📍",
+     "Google Maps",
+     "Vos horaires de jours fériés à jour."
+    ]
+   ],
+   "lien": {
+    "texte": "Demander mon étude gratuite",
+    "url": "https://ozvitrine.github.io/Oz-Vitrine/#contact"
+   }
+  },
+  "meres": {
+   "actif": true,
+   "eyebrow": "Fête des mères",
+   "h2": "Les commerces de quartier <em>à l'honneur</em>",
+   "lead": "Fleuristes, coiffeurs, restaurants : la fête des mères se prépare aussi en ligne.",
+   "cartes": [
+    [
+     "💐",
+     "Mettez vos offres en avant",
+     "Une section de saison sur votre site, programmée à l'avance."
+    ],
+    [
+     "📅",
+     "Prise de rendez-vous",
+     "Simple, depuis le téléphone."
+    ],
+    [
+     "📱",
+     "Applis du quotidien",
+     "Découvrez nos applications Android."
+    ]
+   ],
+   "lien": {
+    "texte": "Demander mon étude gratuite",
+    "url": "https://ozvitrine.github.io/Oz-Vitrine/#contact"
+   }
+  },
+  "musique": {
+   "actif": true,
+   "eyebrow": "Fête de la musique",
+   "h2": "Le 21 juin, <em>votre site donne le ton</em>",
+   "lead": "Concerts, terrasses, soirées : annoncez vos événements sur votre site.",
+   "cartes": [
+    [
+     "🎶",
+     "Vos événements",
+     "Une page ou une section dédiée à vos soirées."
+    ],
+    [
+     "📍",
+     "Être trouvé le soir même",
+     "Fiche Google à jour avec vos horaires."
+    ],
+    [
+     "🎬",
+     "Nos vidéos",
+     "Démonstrations sur la chaîne YouTube Oz-Vitrine."
+    ]
+   ],
+   "lien": {
+    "texte": "Voir la chaîne YouTube",
+    "url": "https://www.youtube.com/@OzVitrine"
+   }
+  },
+  "peres": {
+   "actif": true,
+   "eyebrow": "Fête des pères",
+   "h2": "Des applis <em>utiles au quotidien</em>",
+   "lead": "Cartes de visite, podcasts, documents : des applications Android simples, conçues à Paris.",
+   "cartes": [
+    [
+     "📇",
+     "Oz Carte2Visite",
+     "Vos cartes de visite et de fidélité dans votre poche."
+    ],
+    [
+     "🎧",
+     "Oz Podcast",
+     "Vos podcasts et radios bien rangés."
+    ],
+    [
+     "🛡️",
+     "Oz Filigrane",
+     "Filigranez vos documents avant de les envoyer."
+    ]
+   ],
+   "lien": {
+    "texte": "Voir les applications",
+    "url": "https://ozvitrine.github.io/"
+   }
+  },
+  "juillet": {
+   "actif": true,
+   "eyebrow": "14 juillet",
+   "h2": "Un site <em>prêt pour l'été</em>",
+   "lead": "Horaires d'été, fermetures, terrasse : prévenez vos clients avant les vacances.",
+   "cartes": [
+    [
+     "🎆",
+     "Horaires d'été",
+     "Mis à jour sur votre site et sur Google Maps."
+    ],
+    [
+     "☀️",
+     "Terrasse &amp; saison",
+     "Mettez en avant ce qui fait votre été."
+    ],
+    [
+     "📞",
+     "Un seul interlocuteur",
+     "Basé à Paris 14e, du devis à la mise en ligne."
+    ]
+   ],
+   "lien": {
+    "texte": "Demander mon étude gratuite",
+    "url": "https://ozvitrine.github.io/Oz-Vitrine/#contact"
+   }
+  },
+  "ete": {
+   "actif": true,
+   "eyebrow": "L'été",
+   "h2": "Pendant que vous profitez, <em>votre site travaille</em>",
+   "lead": "Un site rapide et bien référencé continue d'attirer des clients, même pendant les vacances.",
+   "cartes": [
+    [
+     "☀️",
+     "Visible 24 h/24",
+     "Votre vitrine reste ouverte en ligne."
+    ],
+    [
+     "📍",
+     "Touristes &amp; voisins",
+     "Apparaître dans les recherches de proximité."
+    ],
+    [
+     "🛠️",
+     "Préparer la rentrée",
+     "C'est le bon moment pour lancer votre site."
+    ]
+   ],
+   "lien": {
+    "texte": "Demander mon étude gratuite",
+    "url": "https://ozvitrine.github.io/Oz-Vitrine/#contact"
+   }
+  },
+  "rentree": {
+   "actif": true,
+   "eyebrow": "La rentrée",
+   "h2": "La rentrée, <em>on lance votre site</em>",
+   "lead": "Septembre, c'est le moment idéal pour se faire connaître dans le quartier.",
+   "cartes": [
+    [
+     "🎒",
+     "Étude gratuite",
+     "On regarde ensemble votre présence en ligne actuelle."
+    ],
+    [
+     "🌐",
+     "Site vitrine",
+     "Rapide, sécurisé, pensé pour le téléphone."
+    ],
+    [
+     "📱",
+     "Nos applications",
+     "Des nouveautés sur nos applis Android."
+    ]
+   ],
+   "lien": {
+    "texte": "Demander mon étude gratuite",
+    "url": "https://ozvitrine.github.io/Oz-Vitrine/#contact"
+   }
+  },
+  "halloween": {
+   "actif": true,
+   "eyebrow": "Halloween",
+   "h2": "Pas de frayeur <em>pour vos données</em>",
+   "lead": "Un site propre et à jour, conçu par un professionnel de la sécurité informatique.",
+   "cartes": [
+    [
+     "🎃",
+     "Sécurité",
+     "HTTPS, pas d'extensions inutiles ni de failles connues."
+    ],
+    [
+     "🕸️",
+     "Anti-spam",
+     "Formulaires protégés contre les robots."
+    ],
+    [
+     "🛡️",
+     "RGPD",
+     "Les données de vos clients respectées."
+    ]
+   ],
+   "lien": {
+    "texte": "Demander mon étude gratuite",
+    "url": "https://ozvitrine.github.io/Oz-Vitrine/#contact"
+   }
+  },
+  "noel": {
+   "actif": true,
+   "eyebrow": "Noël",
+   "h2": "Les fêtes, <em>vitrine allumée</em>",
+   "lead": "Horaires des fêtes, idées cadeaux, réservations : votre site se met aux couleurs de Noël.",
+   "cartes": [
+    [
+     "🎄",
+     "Horaires des fêtes",
+     "Sur votre site et sur Google Maps, à jour pour les 24 et 31."
+    ],
+    [
+     "🎁",
+     "Vos idées cadeaux",
+     "Une section de saison qui change toute seule."
+    ],
+    [
+     "✨",
+     "Joyeuses fêtes !",
+     "Toute l'équipe Oz-Vitrine vous souhaite de belles fêtes."
+    ]
+   ],
+   "lien": {
+    "texte": "Demander mon étude gratuite",
+    "url": "https://ozvitrine.github.io/Oz-Vitrine/#contact"
+   }
+  }
+ },
+ "evenements": []
+}
