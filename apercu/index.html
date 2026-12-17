@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oz-Vitrine — applications de Christophe VIDAL</title>
+<meta name="description" content="Les applications et développements Oz-Vitrine : Oz Podcast, Oz Carte2Visite, Oz Filigrane, Oz-Alerte, Oz Capture, Oz Audit Wifi Bluetooth, Oz Loup-Garou, Oz Invasion Invaders Pixel et Oz Les Défis des Héros.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<script src="/assets/oz-fetes.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<style>
+:root{--bg:#0a0f1c;--bg2:#0f172a;--surface:#141d31;--line:#23314f;--green:#00ff66;--text:#e6ecf6;--muted:#94a3b8;--blue:#60a5fa;--orange:#ffb020;--violet:#c084fc;--disp:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--green)}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+/* en-tête */
+#hdr{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+#hdr.solid{background:rgba(10,15,28,.88);backdrop-filter:blur(10px);border-color:var(--line)}
+#hdr .in{display:flex;align-items:center;gap:20px;height:68px}
+.logo{font-family:var(--disp);font-weight:700;font-size:1.35rem;text-decoration:none;color:var(--text);letter-spacing:.01em}
+.logo span{color:var(--green);text-shadow:0 0 14px rgba(0,255,102,.5)}
+#hdr nav{margin-left:auto;display:flex;gap:22px}
+#hdr nav a{color:var(--text);text-decoration:none;font-size:.9rem;font-weight:600;opacity:.85}
+#hdr nav a:hover{opacity:1;color:var(--green)}
+@media(max-width:700px){#hdr nav a:not(.cta){display:none}}
+#hdr .cta{padding:8px 14px;border:1px solid var(--green);border-radius:999px;color:var(--green)!important}
+/* accueil animé */
+.bloom{height:380vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,15,28,.88),rgba(10,15,28,.25) 52%,transparent 70%),linear-gradient(180deg,rgba(10,15,28,.3),transparent 30%,transparent 72%,rgba(10,15,28,.95))}
+.beat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;will-change:opacity,transform}
+.beat.on{pointer-events:auto}
+.beat .k{font:700 .78rem/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:12px}
+.beat .k::before{content:"";width:34px;height:1px;background:currentColor}
+.beat h1,.beat .t{font-family:var(--disp);font-weight:700;font-size:clamp(2.4rem,6vw,5rem);line-height:1.02;margin:18px 0 0;max-width:14ch;letter-spacing:-.02em}
+.beat h1 em,.beat .t em{font-style:normal;color:var(--green);text-shadow:0 0 22px rgba(0,255,102,.35)}
+.beat p.s{color:var(--muted);font-size:1.12rem;max-width:44ch;margin:18px 0 0}
+.beat1{align-items:center;text-align:center}
+.neon{font-family:var(--disp);font-weight:700;font-size:clamp(3.2rem,12vw,10rem);line-height:1;letter-spacing:-.02em;color:#eafff2;text-shadow:0 0 6px #fff,0 0 18px var(--green),0 0 42px var(--green),0 0 90px rgba(0,255,102,.6);animation:flick 6s infinite}
+.neon b{color:#fff;font-weight:700;text-shadow:0 0 6px #fff,0 0 18px var(--blue),0 0 42px var(--blue),0 0 90px rgba(96,165,250,.6)}
+@keyframes flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
+.beat1 .sub{margin-top:22px;font:600 .9rem/1 Inter,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--muted)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:.95rem}
+.btn.g{background:var(--green);color:#04140a}.btn.l{border:1px solid var(--line);color:var(--text);background:rgba(20,29,49,.6)}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font:600 .72rem/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+.cue span{width:1px;height:38px;background:linear-gradient(var(--green),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* catalogue */
+.cat{position:relative;padding:110px 0 70px;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(0,255,102,.07),transparent 70%)}
+.eyebrow{font:700 .78rem/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--green)}
+.cat h2{font-family:var(--disp);font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.05;margin:14px 0 10px;letter-spacing:-.02em}
+.cat h2 em{font-style:normal;color:var(--green)}
+.cat .lead{color:var(--muted);max-width:62ch;font-size:1.05rem}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:30px 0 10px}
+.chip{background:var(--surface);border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer;font:600 .92rem Inter,sans-serif}
+.chip.on{background:var(--green);color:#04140a;border-color:var(--green)}
+#q{margin-left:auto;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:12px;min-width:240px;font:inherit}
+.count{color:var(--muted);font-size:.9rem;margin:6px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{position:relative;background:linear-gradient(160deg,rgba(20,29,49,.95),rgba(12,18,32,.95));border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s,transform .2s;opacity:0;transform:translateY(24px)}
+.card.in{opacity:1;transform:none;transition:opacity .6s,transform .6s,border-color .2s}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:20px;padding:1px;background:linear-gradient(140deg,rgba(0,255,102,.5),transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s}
+.card:hover{transform:translateY(-4px)}.card:hover::before{opacity:1}
+.head{display:flex;gap:14px;align-items:center}
+.ico{width:60px;height:60px;border-radius:16px;background:#0d1a2e;display:flex;align-items:center;justify-content:center;font-size:1.9rem;flex:none;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.ico img{width:100%;height:100%;object-fit:cover}
+.card h2{font-family:var(--disp);font-size:1.22rem;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:.74rem;padding:2px 8px;border-radius:6px;background:#0d1a2e;color:var(--blue);border:1px solid #1d3a5c}
+.status{font-size:.74rem;padding:2px 8px;border-radius:6px;font-weight:700}
+.s-prod{background:rgba(0,255,102,.15);color:var(--green)}.s-test{background:rgba(96,165,250,.15);color:var(--blue)}
+.s-dev{background:rgba(255,176,32,.15);color:var(--orange)}.s-prep{background:rgba(192,132,252,.15);color:var(--violet)}.s-projet{background:rgba(148,163,184,.15);color:var(--muted)}
+.card p{color:var(--muted);margin:14px 0 18px;flex:1}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:700;font-size:.9rem;padding:9px 15px;border-radius:10px}
+.links a.site{background:var(--green);color:#04140a}.links a.play{border:1px solid var(--green);color:var(--green)}
+.links a.play:hover{background:rgba(0,255,102,.1)}
+.empty{color:var(--muted);text-align:center;padding:40px 0;display:none}
+/* bande marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:18px 0}
+.marq .r{display:flex;gap:48px;width:max-content;animation:mq 34s linear infinite;font-family:var(--disp);font-size:1.4rem;color:var(--muted)}
+.marq .r span{display:flex;gap:48px;align-items:center}.marq .r span::after{content:"✦";color:var(--green)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* qui */
+.who{padding:90px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.who h2{font-family:var(--disp);font-size:clamp(1.8rem,3.8vw,2.8rem);line-height:1.08;margin:12px 0 14px}.who h2 em{font-style:normal;color:var(--green)}
+.who p{color:var(--muted)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.fact b{display:block;font-family:var(--disp);font-size:2rem;color:var(--green)}.fact span{color:var(--muted);font-size:.9rem}
+@media(max-width:800px){.who{grid-template-columns:1fr}#q{margin-left:0;width:100%}}
+/* pied */
+footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--muted);font-size:.92rem}
+footer .wrap{padding:30px 0 90px}
+.bigfoot{font-family:var(--disp);font-weight:700;text-align:center;font-size:clamp(3rem,14vw,11rem);line-height:1;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(0,255,102,.35);margin:0 0 26px;white-space:nowrap}
+@media(max-width:900px){.beat{justify-content:flex-start;padding-top:104px}.beat1{padding-top:120px}.veil{background:linear-gradient(180deg,rgba(10,15,28,.85),rgba(10,15,28,.55) 45%,transparent 62%,rgba(10,15,28,.9))}.beat h1,.beat .t{font-size:clamp(2rem,9vw,3rem)}.cue{display:none}}
+@media (prefers-reduced-motion:reduce){.neon,.marq .r,.cue span{animation:none}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr" data-oz-lights><div class="wrap in">
+  <a class="logo" href="/">Oz-<span>Vitrine</span></a>
+  <nav><a href="#applications">Applications</a><a href="#qui">Qui suis-je</a><a class="cta" href="https://ozvitrine.github.io/Oz-Vitrine/">Sites web pour commerces</a></nav>
+</div></header>
+
+<section class="bloom" id="bloom" aria-label="Une vitrine s'allume dans la nuit et ses étagères se remplissent d'applications">
+  <div class="stage">
+    <canvas id="cv" aria-hidden="true"></canvas><div class="veil"></div>
+    <div class="beat beat1"><p class="neon">Oz-<b>Vitrine</b></p><p class="sub">Applications · Paris 14e</p></div>
+    <div class="beat wrap" style="left:0;right:0"><p class="k">La vitrine s'allume</p><h1>Des applis <em>simples et utiles</em></h1><p class="s">Des applications Android et quelques jeux, conçus à Paris par Christophe VIDAL.</p></div>
+    <div class="beat wrap" style="left:0;right:0"><p class="k">Chaque projet a son site</p><p class="t">Présentation, notice, <em>confidentialité.</em></p>
+      <div class="row"><a class="btn g" href="#applications">Voir les applications</a><a class="btn l" href="https://www.youtube.com/@OzVitrine" target="_blank" rel="noopener">▶ Les démos vidéo</a></div></div>
+    <div class="cue" id="cue">Faites défiler<span></span></div>
+  </div>
+</section>
+
+<div data-oz-fetes data-bg="#0a0f1c"></div>
+
+<section class="cat" id="applications"><div class="wrap">
+  <p class="eyebrow">Le catalogue</p>
+  <h2>Toutes les applis <em>Oz-Vitrine</em></h2>
+  <p class="lead">Des applications Android simples et utiles, et quelques jeux. Chaque projet a son site : présentation, notice et confidentialité.</p>
+  <div class="tools" id="filters"></div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">Aucun projet ne correspond à votre recherche.</div>
+</div></section>
+
+<div class="marq" aria-hidden="true"><div class="r"><span>Android</span><span>Flutter</span><span>Jeux</span><span>Confidentialité</span><span>Conçu à Paris</span><span>Sécurité</span><span>Android</span><span>Flutter</span><span>Jeux</span><span>Confidentialité</span><span>Conçu à Paris</span><span>Sécurité</span></div></div>
+
+<section class="wrap who" id="qui">
+  <div><p class="eyebrow">Qui suis-je</p><h2>Des applis conçues par un <em>spécialiste de la sécurité</em></h2>
+  <p>Je m'appelle Christophe Vidal. Près de 30 ans dans les systèmes d'information, RSSI dans le secteur public : chaque application est pensée pour être simple, utile, et respectueuse de vos données.</p>
+  <div class="row"><a class="btn l" href="https://ozvitrine.github.io/Oz-Vitrine/">Découvrir Oz-Vitrine</a><a class="btn l" href="mailto:ozvitrine@gmail.com">ozvitrine@gmail.com</a></div></div>
+  <div class="facts"><div class="fact"><b id="nb">9</b><span>projets</span></div><div class="fact"><b>~30</b><span>ans en systèmes d'information</span></div><div class="fact"><b>Paris</b><span>14e arrondissement</span></div><div class="fact"><b>RGPD</b><span>vos données respectées</span></div></div>
+</section>
+
+<footer><div class="wrap">
+  <p class="bigfoot" aria-hidden="true">OZ-VITRINE</p>
+  © <span id="year">2026</span> Oz-Vitrine — Christophe VIDAL ·
+  <a href="mailto:ozvitrine@gmail.com">ozvitrine@gmail.com</a> ·
+  <a href="https://ozvitrine.github.io/Oz-Vitrine/">Site Oz-Vitrine</a>
+  <a href="/don/">☕ Offrir un café</a>
+</div><!-- Bouton chaîne YouTube Oz-Vitrine -->
+<div class="oz-yt" style="display:block;width:100%;flex-basis:100%;text-align:center;margin:16px 0 6px"><a href="https://www.youtube.com/@OzVitrine" target="_blank" rel="noopener" title="Démonstrations, tutoriels et nouveautés des applis Oz-Vitrine" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:700 15px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:9px 16px;border-radius:10px;background:#FF0033;color:#fff;border:0"><svg viewBox="0 0 28 20" width="22" height="16" aria-hidden="true" style="flex:none"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11 5.5v9l8-4.5z" fill="#FF0033"/></svg>Notre chaîne YouTube <span style="font-weight:500;opacity:.85">@OzVitrine</span></a></div>
+</footer>
+
+<script>
+/* ================================================================
+   LISTE DES PROJETS — pour en ajouter un, copiez un bloc { ... },
+   et modifiez-le. Le reste de la page se met à jour tout seul.
+
+   repo   : nom du dossier du site (= nom du dépôt GitHub)
+   site   : true si le dépôt a un site GitHub Pages
+            (https://ozvitrine.github.io/<repo>/), false sinon
+   icone  : (facultatif) chemin d'une image dans le dépôt, ex. "icone.png"
+   emoji  : affiché si pas d'icône (ou si l'image ne se charge pas)
+   cat    : catégorie (sert aux filtres)
+   play   : (facultatif) identifiant Google Play, ex. "fr.oz_vitrine.ozcarte2visite"
+   statut (selon la fiche Google Play) :
+            "projet" = pas de fiche ou fiche en brouillon,
+            "dev" = en test interne, "test" = en test fermé,
+            "prod" = en test ouvert ou en production
+   ================================================================ */
+const PROJETS = [
+  { nom: "Oz Carte2Visite", repo: "oz_carte2visite", site: true, emoji: "💳",
+    play: "fr.oz_vitrine.ozcarte2visite",
+    cat: "Applications Android", tags: ["Android", "Flutter"], statut: "prod",
+    desc: "Vos cartes de visite, d'abonnement et de fidélité, toujours dans votre poche. Disponible sur Google Play." },
+
+  { nom: "Oz Filigrane", repo: "oz_filigrane", site: true, emoji: "🔏",
+    cat: "Applications Android", tags: ["Android", "PC", "Serveur PHP"], statut: "test",
+    desc: "Filigranez vos documents avant de les envoyer, pour qu'ils ne servent qu'à l'usage prévu. Proposée en test." },
+
+  { nom: "Oz Podcast", repo: "oz_podcast", site: true, emoji: "🎧",
+    cat: "Applications Android", tags: ["Android", "Flutter"], statut: "test",
+    desc: "Vos podcasts et vos radios, rangés en classeurs, écoute hors ligne et file « À suivre ». Proposée en test." },
+
+  { nom: "Oz-Alerte", repo: "Oz-Alerte", site: true, emoji: "🚨",
+    cat: "Applications Android", tags: ["Android"], statut: "dev",
+    desc: "Un bouton d'alerte pour prévenir un proche en cas de chute ou de danger, avec votre position et votre batterie. Une version pour montre connectée est prévue dans un futur projet." },
+
+  { nom: "Oz Capture", repo: "oz_capture", site: true, emoji: "🎬",
+    cat: "Applications Android", tags: ["Android", "Flutter"], statut: "projet",
+    desc: "Capture d'écran photo et vidéo avec son, annotations, raccourcis et suivi de l'espace de stockage restant." },
+
+  { nom: "Oz Audit Wifi Bluetooth", repo: "Oz_Audit_Wifi_Bluetooth", site: true, emoji: "📡",
+    cat: "Applications Android", tags: ["Android", "Flutter", "Sécurité"], statut: "projet",
+    desc: "Scanner Wi-Fi et Bluetooth : détection des trackers et caméras, radar des distances, suivi au son et rapports par e-mail." },
+
+  { nom: "Oz Loup-Garou", repo: "Oz_Loup_Garou", site: true, icone: "icone.png", emoji: "🐺",
+    cat: "Jeux", tags: ["Android", "Flutter", "Web"], statut: "test",
+    desc: "Le meneur de jeu du Loup-Garou : distribution des rôles, appels de nuit à voix haute, ambiances sonores et narration avec les prénoms des joueurs." },
+
+  { nom: "Oz Invasion Invaders Pixel", repo: "oz_invasion_invader_pixel", site: true, emoji: "👾",
+    cat: "Jeux", tags: ["Web", "Android"], statut: "test",
+    desc: "Jeu de cartes façon « Défis Nature » sur l'univers des Space Invaders et du street art, avec un mode rétro façon arcade. Proposé en test." },
+
+  { nom: "Oz Les Défis des Héros", repo: "oz_defis_des_heros", site: true, icone: "icon-192.png", emoji: "🦸",
+    cat: "Jeux", tags: ["Éducatif", "Enfants"], statut: "projet",
+    desc: "Un jeu pour apprendre en s'amusant : calculs croisés, mots mêlés et dictée lue à voix haute sur 10 niveaux, pour dévoiler pièce par pièce l'image de son héros. Bientôt proposé en test." },
+];
+
+
+const LIB_STATUT = { prod: "Sur Google Play", test: "En test", prep: "Bientôt en test", dev: "En développement", projet: "En projet" };
+let filtre = "Tous", recherche = "";
+function urlSite(p) { return `/${p.repo}/`; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }) : null;
+function dessinerFiltres() {
+  const cats = ["Tous", ...new Set(PROJETS.map(p => p.cat))];
+  document.getElementById("filters").innerHTML =
+    cats.map(c => `<button class="chip${c === filtre ? " on" : ""}" data-c="${esc(c)}">${esc(c)}</button>`).join("") +
+    `<input id="q" type="search" placeholder="Rechercher…" aria-label="Rechercher une application" value="${esc(recherche)}">`;
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { filtre = b.dataset.c; dessiner(); });
+  const q = document.getElementById("q"); q.oninput = () => { recherche = q.value; dessinerCartes(); };
+}
+function dessinerCartes() {
+  const r = recherche.trim().toLowerCase();
+  const liste = PROJETS.filter(p => (filtre === "Tous" || p.cat === filtre) && (!r || (p.nom + " " + p.desc + " " + p.tags.join(" ")).toLowerCase().includes(r)));
+  document.getElementById("grid").innerHTML = liste.map(p => `
+    <article class="card">
+      <div class="head">
+        <div class="ico">${p.icone ? `<img src="${esc(urlSite(p) + p.icone)}" alt="" onerror="this.parentNode.textContent='${p.emoji}'">` : p.emoji}</div>
+        <div><h2>${esc(p.nom)}</h2><div class="tags"><span class="status s-${p.statut}">${LIB_STATUT[p.statut] || ""}</span>${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div>
+      </div>
+      <p>${esc(p.desc)}</p>
+      <div class="links">${p.site ? `<a class="site" href="${urlSite(p)}">Voir le site</a>` : ""}${p.play ? `<a class="play" href="https://play.google.com/store/apps/details?id=${esc(p.play)}" target="_blank" rel="noopener">Google Play</a>` : ""}</div>
+    </article>`).join("");
+  document.getElementById("count").textContent = `${liste.length} projet${liste.length > 1 ? "s" : ""}`;
+  document.getElementById("empty").style.display = liste.length ? "none" : "block";
+  document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay = (i % 3) * 80 + "ms"; io ? io.observe(c) : c.classList.add("in"); });
+}
+function dessiner() { dessinerFiltres(); dessinerCartes(); }
+document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("nb").textContent = PROJETS.length;
+dessiner();
+
+/* ===== Accueil animé : la vitrine s'allume ===== */
+(() => {
+  const $ = s => document.querySelector(s), clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  addEventListener("load", () => { if (!RM && window.Lenis) { window.lenis = new Lenis({ duration: 1.15 }); const f = t => { window.lenis.raf(t); requestAnimationFrame(f); }; requestAnimationFrame(f); } });
+  const cv = $("#cv"), cx = cv.getContext("2d"); let W, H, last = -1;
+  const ICONS = PROJETS.map(p => p.emoji);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const STARS = Array.from({ length: 120 }, () => ({ x: rnd(), y: rnd() * .55, a: rnd() }));
+  let slots = [];
+  function size() { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); last = -1;
+    seed = 7; slots = []; const n = ICONS.length; for (let i = 0; i < n; i++) slots.push({ e: ICONS[i], t: .32 + rnd() * .38, row: i % 3, col: Math.floor(i / 3) }); }
+  addEventListener("resize", size); size();
+  function rr(x, y, w, h, r) { cx.beginPath(); cx.roundRect ? cx.roundRect(x, y, w, h, r) : cx.rect(x, y, w, h); }
+  function draw(p, t) {
+    const mob = W < 900, lit = clamp((p - .08) / .3);
+    // nuit
+    const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#050914"); g.addColorStop(1, "#0b1324"); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    STARS.forEach(s => { cx.fillStyle = `rgba(230,236,246,${.15 + .5 * s.a * (.6 + .4 * Math.sin(t / 900 + s.a * 9))})`; cx.fillRect(s.x * W, s.y * H, 1.3, 1.3); });
+    // façade
+    const fx = mob ? W * .06 : W * .46, fw = mob ? W * .88 : W * .48, fy = mob ? H * .5 : H * .14, fh = mob ? H * .46 : H * .78;
+    cx.fillStyle = "#121a2c"; cx.fillRect(fx, fy, fw, fh);
+    for (let r = 0; r < 18; r++) for (let c = 0; c < 12; c++) { cx.fillStyle = (r + c) % 2 ? "rgba(255,255,255,.018)" : "rgba(0,0,0,.08)"; cx.fillRect(fx + c * fw / 12, fy + r * fh / 18, fw / 12 - 1, fh / 18 - 1); }
+    // enseigne néon
+    const sy = fy + fh * .07, on = clamp((p - .02) / .08) * (p < .1 ? (Math.sin(t / 60) > -.3 ? 1 : .3) : 1);
+    cx.font = `700 ${Math.min(fw * .11, 64)}px "Space Grotesk",system-ui,sans-serif`; cx.textAlign = "center"; cx.textBaseline = "middle";
+    cx.shadowColor = "#00ff66"; cx.shadowBlur = 30 * on; cx.fillStyle = on > .5 ? "#eafff2" : "rgba(80,100,90,.6)"; cx.fillText("Oz-Vitrine", fx + fw / 2, sy); cx.shadowBlur = 0;
+    // store
+    const ay = fy + fh * .15, ah = fh * .07; for (let i = 0; i < 10; i++) { cx.fillStyle = i % 2 ? "#0f5132" : "#e6ecf6"; cx.globalAlpha = .55 + .4 * lit; cx.beginPath(); const x0 = fx + fw * .04 + i * fw * .092; cx.moveTo(x0, ay); cx.lineTo(x0 + fw * .092, ay); cx.lineTo(x0 + fw * .092 + 4, ay + ah); cx.quadraticCurveTo(x0 + fw * .046, ay + ah * 1.5, x0 - 4, ay + ah); cx.closePath(); cx.fill(); } cx.globalAlpha = 1;
+    // vitrine
+    const vx = fx + fw * .07, vy = ay + ah * 1.4, vw = fw * .86, vh = fh * .62;
+    const vg = cx.createLinearGradient(0, vy, 0, vy + vh); vg.addColorStop(0, `rgba(${20 + 220 * lit},${30 + 190 * lit},${40 + 120 * lit},${.25 + .55 * lit})`); vg.addColorStop(1, `rgba(${10 + 120 * lit},${20 + 110 * lit},${30 + 60 * lit},${.35 + .5 * lit})`);
+    cx.fillStyle = vg; cx.fillRect(vx, vy, vw, vh);
+    if (lit > 0) { const hl = cx.createRadialGradient(vx + vw / 2, vy, 0, vx + vw / 2, vy, vh * 1.2); hl.addColorStop(0, `rgba(255,236,180,${.35 * lit})`); hl.addColorStop(1, "rgba(255,236,180,0)"); cx.fillStyle = hl; cx.fillRect(vx, vy, vw, vh); }
+    // étagères + applis
+    for (let r = 0; r < 3; r++) { const shy = vy + vh * (.3 + r * .28); cx.fillStyle = `rgba(30,22,14,${.5 + .4 * lit})`; cx.fillRect(vx + vw * .05, shy, vw * .9, 6); }
+    slots.forEach(s => { const a = clamp((p - s.t) / .08); if (a <= 0) return; const cols = Math.ceil(slots.length / 3), cw = vw * .9 / cols, sz = Math.min(cw * .62, vh * .19);
+      const x = vx + vw * .05 + cw * (s.col + .5), y = vy + vh * (.3 + s.row * .28) - sz / 2 - 4 - (1 - a) * 30;
+      cx.globalAlpha = a; cx.fillStyle = "#0d1a2e"; rr(x - sz / 2, y - sz / 2, sz, sz, sz * .24); cx.fill(); cx.strokeStyle = "rgba(0,255,102,.55)"; cx.lineWidth = 1.5; cx.stroke();
+      cx.font = `${sz * .55}px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif`; cx.fillText(s.e, x, y + 2); cx.globalAlpha = 1; });
+    // reflet de la vitre + cadre
+    cx.save(); cx.beginPath(); cx.rect(vx, vy, vw, vh); cx.clip(); cx.fillStyle = "rgba(255,255,255,.06)"; cx.beginPath(); cx.moveTo(vx + vw * .15, vy); cx.lineTo(vx + vw * .35, vy); cx.lineTo(vx + vw * .1, vy + vh); cx.lineTo(vx - vw * .1, vy + vh); cx.fill(); cx.restore();
+    cx.strokeStyle = "#0a0f1c"; cx.lineWidth = Math.max(6, fw * .012); cx.strokeRect(vx, vy, vw, vh); cx.beginPath(); cx.moveTo(vx + vw / 2, vy); cx.lineTo(vx + vw / 2, vy + vh); cx.stroke();
+    // trottoir et halo
+    cx.fillStyle = "#070b15"; cx.fillRect(0, fy + fh, W, H - fy - fh);
+    if (lit > 0) { const sh = cx.createRadialGradient(vx + vw / 2, fy + fh, 0, vx + vw / 2, fy + fh, vw * .7); sh.addColorStop(0, `rgba(255,220,150,${.22 * lit})`); sh.addColorStop(1, "rgba(255,220,150,0)"); cx.fillStyle = sh; cx.fillRect(0, fy + fh - 4, W, H); }
+    // réverbère
+    const lx = mob ? W * .02 : W * .4; cx.fillStyle = "#1b2438"; cx.fillRect(lx, H * .3, 5, H * .64); cx.fillRect(lx - 14, H * .3, 34, 6);
+    const lg = cx.createRadialGradient(lx + 2, H * .32, 0, lx + 2, H * .32, H * .3); lg.addColorStop(0, "rgba(140,200,255,.25)"); lg.addColorStop(1, "rgba(140,200,255,0)"); cx.fillStyle = lg; cx.fillRect(lx - H * .3, 0, H * .6, H * .7);
+  }
+  const bloom = $("#bloom"), beats = [...document.querySelectorAll(".beat")], WIN = [[-.1, 0, .16, .26], [.3, .4, .54, .64], [.7, .8, 1.1, 1.2]];
+  (function loop(t) {
+    const r = bloom.getBoundingClientRect(), p = clamp(-r.top / (bloom.offsetHeight - innerHeight)), live = !RM && r.bottom > 0;
+    if (live || Math.abs(p - last) > .0005) { last = p; draw(p, t || 0);
+      beats.forEach((b, i) => { const [a, s, e, z] = WIN[i]; const o = p < s ? clamp((p - a) / (s - a)) : p > e ? 1 - clamp((p - e) / (z - e)) : 1; b.style.opacity = o; b.style.transform = `translateY(${p < s ? (1 - o) * 40 : p > e ? -(1 - o) * 40 : 0}px)`; b.classList.toggle("on", o > .6); });
+      $("#cue").style.opacity = 1 - clamp(p * 8); }
+    $("#hdr").classList.toggle("solid", scrollY > innerHeight * .5);
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
