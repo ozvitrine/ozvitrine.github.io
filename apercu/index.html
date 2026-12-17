@@ -32,13 +32,13 @@ a{color:var(--green)}
 .bloom{height:380vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,15,28,.88),rgba(10,15,28,.25) 52%,transparent 70%),linear-gradient(180deg,rgba(10,15,28,.3),transparent 30%,transparent 72%,rgba(10,15,28,.95))}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(3,6,13,.9),rgba(3,6,13,.45) 52%,rgba(3,6,13,.1) 75%),linear-gradient(180deg,rgba(10,15,28,.3),transparent 30%,transparent 72%,rgba(10,15,28,.95))}
 .beat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;will-change:opacity,transform}
 .beat.on{pointer-events:auto}
-.beat .k{font:700 .78rem/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:12px}
+.beat .k{font:700 .78rem/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#5aa8ff;display:flex;align-items:center;gap:12px}
 .beat .k::before{content:"";width:34px;height:1px;background:currentColor}
 .beat h1,.beat .t{font-family:var(--disp);font-weight:700;font-size:clamp(2.4rem,6vw,5rem);line-height:1.02;margin:18px 0 0;max-width:14ch;letter-spacing:-.02em}
-.beat h1 em,.beat .t em{font-style:normal;color:var(--green);text-shadow:0 0 22px rgba(0,255,102,.35)}
+.beat h1 em,.beat .t em{font-style:normal;color:#5aa8ff;text-shadow:0 0 22px rgba(90,168,255,.45)}
 .beat p.s{color:var(--muted);font-size:1.12rem;max-width:44ch;margin:18px 0 0}
 .beat1{align-items:center;text-align:center}
 .neon{font-family:var(--disp);font-weight:700;font-size:clamp(3.2rem,12vw,10rem);line-height:1;letter-spacing:-.02em;color:#eafff2;text-shadow:0 0 6px #fff,0 0 18px var(--green),0 0 42px var(--green),0 0 90px rgba(0,255,102,.6);animation:flick 6s infinite}
@@ -109,11 +109,11 @@ footer .wrap{padding:30px 0 90px}
   <nav><a href="#applications">Applications</a><a href="#qui">Qui suis-je</a><a class="cta" href="https://ozvitrine.github.io/Oz-Vitrine/">Sites web pour commerces</a></nav>
 </div></header>
 
-<section class="bloom" id="bloom" aria-label="Une vitrine s'allume dans la nuit et ses étagères se remplissent d'applications">
+<section class="bloom" id="bloom" aria-label="Des lignes de code bleues défilent dans tous les sens et deviennent rouges là où elles se croisent">
   <div class="stage">
     <canvas id="cv" aria-hidden="true"></canvas><div class="veil"></div>
     <div class="beat beat1"><p class="neon">Oz-<b>Vitrine</b></p><p class="sub">Applications · Paris 14e</p></div>
-    <div class="beat wrap" style="left:0;right:0"><p class="k">La vitrine s'allume</p><h1>Des applis <em>simples et utiles</em></h1><p class="s">Des applications Android et quelques jeux, conçus à Paris par Christophe VIDAL.</p></div>
+    <div class="beat wrap" style="left:0;right:0"><p class="k">Du code, des idées</p><h1>Des applis <em>simples et utiles</em></h1><p class="s">Des applications Android et quelques jeux, conçus à Paris par Christophe VIDAL.</p></div>
     <div class="beat wrap" style="left:0;right:0"><p class="k">Chaque projet a son site</p><p class="t">Présentation, notice, <em>confidentialité.</em></p>
       <div class="row"><a class="btn g" href="#applications">Voir les applications</a><a class="btn l" href="https://www.youtube.com/@OzVitrine" target="_blank" rel="noopener">▶ Les démos vidéo</a></div></div>
     <div class="cue" id="cue">Faites défiler<span></span></div>
@@ -248,49 +248,47 @@ dessiner();
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   addEventListener("load", () => { if (!RM && window.Lenis) { window.lenis = new Lenis({ duration: 1.15 }); const f = t => { window.lenis.raf(t); requestAnimationFrame(f); }; requestAnimationFrame(f); } });
   const cv = $("#cv"), cx = cv.getContext("2d"); let W, H, last = -1;
-  const ICONS = PROJETS.map(p => p.emoji);
+  // Pluie de code bleue dans plusieurs sens ; là où deux flux se croisent, le code devient rouge
+  const GL = "01{}[]()<>=/;:+-*#$%&|!?~^ABCDEFabcdef0123456789アイウエオカキクケコサシスセソ";
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const STARS = Array.from({ length: 120 }, () => ({ x: rnd(), y: rnd() * .55, a: rnd() }));
-  let slots = [];
+  let CS, COLS, ROWS, CH, OCC, HEAD, streams = [];
+  const DIRS = [[0, 1], [0, 1], [0, -1], [1, 0], [-1, 0]];
+  function mkStream(i) { const d = DIRS[i % DIRS.length], vert = d[0] === 0;
+    return { dx: d[0], dy: d[1], lane: Math.floor(rnd() * (vert ? COLS : ROWS)), pos: rnd() * (vert ? ROWS : COLS), len: 8 + Math.floor(rnd() * 22), sp: 6 + rnd() * 16, on: rnd() }; }
   function size() { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); last = -1;
-    seed = 7; slots = []; const n = ICONS.length; for (let i = 0; i < n; i++) slots.push({ e: ICONS[i], t: .32 + rnd() * .38, row: i % 3, col: Math.floor(i / 3) }); }
+    CS = W < 700 ? 14 : 17; COLS = Math.ceil(W / CS); ROWS = Math.ceil(H / CS);
+    CH = new Uint8Array(COLS * ROWS).map(() => Math.floor(Math.random() * GL.length)); OCC = new Uint8Array(COLS * ROWS); HEAD = new Float32Array(COLS * ROWS);
+    seed = 7; streams = Array.from({ length: W < 700 ? 55 : 110 }, (_, i) => mkStream(i)); }
   addEventListener("resize", size); size();
-  function rr(x, y, w, h, r) { cx.beginPath(); cx.roundRect ? cx.roundRect(x, y, w, h, r) : cx.rect(x, y, w, h); }
+  let prevT = 0;
   function draw(p, t) {
-    const mob = W < 900, lit = clamp((p - .08) / .3);
-    // nuit
-    const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#050914"); g.addColorStop(1, "#0b1324"); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
-    STARS.forEach(s => { cx.fillStyle = `rgba(230,236,246,${.15 + .5 * s.a * (.6 + .4 * Math.sin(t / 900 + s.a * 9))})`; cx.fillRect(s.x * W, s.y * H, 1.3, 1.3); });
-    // façade
-    const fx = mob ? W * .06 : W * .46, fw = mob ? W * .88 : W * .48, fy = mob ? H * .5 : H * .14, fh = mob ? H * .46 : H * .78;
-    cx.fillStyle = "#121a2c"; cx.fillRect(fx, fy, fw, fh);
-    for (let r = 0; r < 18; r++) for (let c = 0; c < 12; c++) { cx.fillStyle = (r + c) % 2 ? "rgba(255,255,255,.018)" : "rgba(0,0,0,.08)"; cx.fillRect(fx + c * fw / 12, fy + r * fh / 18, fw / 12 - 1, fh / 18 - 1); }
-    // enseigne néon
-    const sy = fy + fh * .07, on = clamp((p - .02) / .08) * (p < .1 ? (Math.sin(t / 60) > -.3 ? 1 : .3) : 1);
-    cx.font = `700 ${Math.min(fw * .11, 64)}px "Space Grotesk",system-ui,sans-serif`; cx.textAlign = "center"; cx.textBaseline = "middle";
-    cx.shadowColor = "#00ff66"; cx.shadowBlur = 30 * on; cx.fillStyle = on > .5 ? "#eafff2" : "rgba(80,100,90,.6)"; cx.fillText("Oz-Vitrine", fx + fw / 2, sy); cx.shadowBlur = 0;
-    // store
-    const ay = fy + fh * .15, ah = fh * .07; for (let i = 0; i < 10; i++) { cx.fillStyle = i % 2 ? "#0f5132" : "#e6ecf6"; cx.globalAlpha = .55 + .4 * lit; cx.beginPath(); const x0 = fx + fw * .04 + i * fw * .092; cx.moveTo(x0, ay); cx.lineTo(x0 + fw * .092, ay); cx.lineTo(x0 + fw * .092 + 4, ay + ah); cx.quadraticCurveTo(x0 + fw * .046, ay + ah * 1.5, x0 - 4, ay + ah); cx.closePath(); cx.fill(); } cx.globalAlpha = 1;
-    // vitrine
-    const vx = fx + fw * .07, vy = ay + ah * 1.4, vw = fw * .86, vh = fh * .62;
-    const vg = cx.createLinearGradient(0, vy, 0, vy + vh); vg.addColorStop(0, `rgba(${20 + 220 * lit},${30 + 190 * lit},${40 + 120 * lit},${.25 + .55 * lit})`); vg.addColorStop(1, `rgba(${10 + 120 * lit},${20 + 110 * lit},${30 + 60 * lit},${.35 + .5 * lit})`);
-    cx.fillStyle = vg; cx.fillRect(vx, vy, vw, vh);
-    if (lit > 0) { const hl = cx.createRadialGradient(vx + vw / 2, vy, 0, vx + vw / 2, vy, vh * 1.2); hl.addColorStop(0, `rgba(255,236,180,${.35 * lit})`); hl.addColorStop(1, "rgba(255,236,180,0)"); cx.fillStyle = hl; cx.fillRect(vx, vy, vw, vh); }
-    // étagères + applis
-    for (let r = 0; r < 3; r++) { const shy = vy + vh * (.3 + r * .28); cx.fillStyle = `rgba(30,22,14,${.5 + .4 * lit})`; cx.fillRect(vx + vw * .05, shy, vw * .9, 6); }
-    slots.forEach(s => { const a = clamp((p - s.t) / .08); if (a <= 0) return; const cols = Math.ceil(slots.length / 3), cw = vw * .9 / cols, sz = Math.min(cw * .62, vh * .19);
-      const x = vx + vw * .05 + cw * (s.col + .5), y = vy + vh * (.3 + s.row * .28) - sz / 2 - 4 - (1 - a) * 30;
-      cx.globalAlpha = a; cx.fillStyle = "#0d1a2e"; rr(x - sz / 2, y - sz / 2, sz, sz, sz * .24); cx.fill(); cx.strokeStyle = "rgba(0,255,102,.55)"; cx.lineWidth = 1.5; cx.stroke();
-      cx.font = `${sz * .55}px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif`; cx.fillText(s.e, x, y + 2); cx.globalAlpha = 1; });
-    // reflet de la vitre + cadre
-    cx.save(); cx.beginPath(); cx.rect(vx, vy, vw, vh); cx.clip(); cx.fillStyle = "rgba(255,255,255,.06)"; cx.beginPath(); cx.moveTo(vx + vw * .15, vy); cx.lineTo(vx + vw * .35, vy); cx.lineTo(vx + vw * .1, vy + vh); cx.lineTo(vx - vw * .1, vy + vh); cx.fill(); cx.restore();
-    cx.strokeStyle = "#0a0f1c"; cx.lineWidth = Math.max(6, fw * .012); cx.strokeRect(vx, vy, vw, vh); cx.beginPath(); cx.moveTo(vx + vw / 2, vy); cx.lineTo(vx + vw / 2, vy + vh); cx.stroke();
-    // trottoir et halo
-    cx.fillStyle = "#070b15"; cx.fillRect(0, fy + fh, W, H - fy - fh);
-    if (lit > 0) { const sh = cx.createRadialGradient(vx + vw / 2, fy + fh, 0, vx + vw / 2, fy + fh, vw * .7); sh.addColorStop(0, `rgba(255,220,150,${.22 * lit})`); sh.addColorStop(1, "rgba(255,220,150,0)"); cx.fillStyle = sh; cx.fillRect(0, fy + fh - 4, W, H); }
-    // réverbère
-    const lx = mob ? W * .02 : W * .4; cx.fillStyle = "#1b2438"; cx.fillRect(lx, H * .3, 5, H * .64); cx.fillRect(lx - 14, H * .3, 34, 6);
-    const lg = cx.createRadialGradient(lx + 2, H * .32, 0, lx + 2, H * .32, H * .3); lg.addColorStop(0, "rgba(140,200,255,.25)"); lg.addColorStop(1, "rgba(140,200,255,0)"); cx.fillStyle = lg; cx.fillRect(lx - H * .3, 0, H * .6, H * .7);
+    const dt = Math.min(.05, (t - prevT) / 1000 || 0); prevT = t;
+    cx.fillStyle = "#03060d"; cx.fillRect(0, 0, W, H);
+    const bg = cx.createRadialGradient(W * .68, H * .45, 0, W * .68, H * .45, Math.max(W, H) * .7); bg.addColorStop(0, "rgba(20,60,140,.22)"); bg.addColorStop(1, "rgba(0,0,0,0)"); cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
+    // plus on défile, plus il y a de flux et plus ils vont vite
+    const active = .25 + .75 * clamp(p * 1.4), speed = .7 + p * 1.6;
+    OCC.fill(0); HEAD.fill(0);
+    for (let k = 0; k < 24; k++) CH[Math.floor(Math.random() * CH.length)] = Math.floor(Math.random() * GL.length);
+    streams.forEach(s => { if (s.on > active) return; const vert = s.dx === 0, span = vert ? ROWS : COLS;
+      s.pos += s.sp * speed * dt; if (s.pos - s.len > span) { Object.assign(s, mkStream(Math.floor(rnd() * 5))); s.pos = -2; }
+      const hp = Math.floor(s.pos);
+      for (let j = 0; j < s.len; j++) { const q = hp - j; if (q < 0 || q >= span) continue;
+        const along = s.dy === -1 || s.dx === -1 ? span - 1 - q : q;
+        const c = vert ? s.lane : along, r = vert ? along : s.lane; if (c < 0 || c >= COLS || r < 0 || r >= ROWS) continue;
+        const i = r * COLS + c; OCC[i] |= vert ? 1 : 2; HEAD[i] = Math.max(HEAD[i], 1 - j / s.len); } });
+    cx.font = `${CS - 2}px ui-monospace,"Cascadia Code",Consolas,monospace`; cx.textAlign = "center"; cx.textBaseline = "middle";
+    const reds = [];
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const i = r * COLS + c, o = OCC[i]; if (!o) continue;
+      const x = c * CS + CS / 2, y = r * CS + CS / 2, h = HEAD[i];
+      if (o === 3) { reds.push(i); continue; }
+      cx.fillStyle = h > .93 ? `rgba(220,240,255,${.95})` : `rgba(${40 + 60 * h},${120 + 90 * h},255,${.15 + .75 * h})`;
+      cx.fillText(GL[CH[i]], x, y); }
+    // croisements : le code passe au rouge
+    reds.forEach(i => { const c = i % COLS, r = (i - c) / COLS, x = c * CS + CS / 2, y = r * CS + CS / 2, hg = cx.createRadialGradient(x, y, 0, x, y, CS * 2.2);
+      hg.addColorStop(0, "rgba(255,40,60,.45)"); hg.addColorStop(1, "rgba(255,40,60,0)"); cx.fillStyle = hg; cx.fillRect(x - CS * 2.2, y - CS * 2.2, CS * 4.4, CS * 4.4); });
+    cx.shadowColor = "#ff2a3d"; cx.shadowBlur = 14;
+    reds.forEach(i => { const c = i % COLS, r = (i - c) / COLS; cx.fillStyle = "#ff4d5e"; cx.font = `700 ${CS}px ui-monospace,"Cascadia Code",Consolas,monospace`; cx.fillText(GL[CH[i]], c * CS + CS / 2, r * CS + CS / 2); });
+    cx.shadowBlur = 0;
   }
   const bloom = $("#bloom"), beats = [...document.querySelectorAll(".beat")], WIN = [[-.1, 0, .16, .26], [.3, .4, .54, .64], [.7, .8, 1.1, 1.2]];
   (function loop(t) {
