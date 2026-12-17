@@ -17,6 +17,9 @@
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
 a{color:var(--green)}
 .wrap{width:min(1140px,92vw);margin:0 auto}
+/* canvas fixe sur tout le site */
+#cv{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.bloom,.cat,.marq,.who,footer,[data-oz-fetes]{position:relative;z-index:1}
 /* en-tête */
 #hdr{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
 #hdr.solid{background:rgba(10,15,28,.88);backdrop-filter:blur(10px);border-color:var(--line)}
@@ -31,8 +34,7 @@ a{color:var(--green)}
 /* accueil animé */
 .bloom{height:380vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(3,6,13,.9),rgba(3,6,13,.45) 52%,rgba(3,6,13,.1) 75%),linear-gradient(180deg,rgba(10,15,28,.3),transparent 30%,transparent 72%,rgba(10,15,28,.95))}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(3,6,13,.82),rgba(3,6,13,.38) 52%,rgba(3,6,13,.08) 75%),linear-gradient(180deg,rgba(10,15,28,.25),transparent 30%,transparent 72%,rgba(10,15,28,.2))}
 .beat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;will-change:opacity,transform}
 .beat.on{pointer-events:auto}
 .beat .k{font:700 .78rem/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#5aa8ff;display:flex;align-items:center;gap:12px}
@@ -52,7 +54,7 @@ a{color:var(--green)}
 .cue span{width:1px;height:38px;background:linear-gradient(var(--green),transparent);animation:cue 1.8s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 /* catalogue */
-.cat{position:relative;padding:110px 0 70px;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(0,255,102,.07),transparent 70%)}
+.cat{position:relative;padding:110px 0 70px;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(0,255,102,.07),transparent 70%),rgba(10,15,28,.45)}
 .eyebrow{font:700 .78rem/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--green)}
 .cat h2{font-family:var(--disp);font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.05;margin:14px 0 10px;letter-spacing:-.02em}
 .cat h2 em{font-style:normal;color:var(--green)}
@@ -63,7 +65,7 @@ a{color:var(--green)}
 #q{margin-left:auto;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:12px;min-width:240px;font:inherit}
 .count{color:var(--muted);font-size:.9rem;margin:6px 0 22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
-.card{position:relative;background:linear-gradient(160deg,rgba(20,29,49,.95),rgba(12,18,32,.95));border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s,transform .2s;opacity:0;transform:translateY(24px)}
+.card{position:relative;background:linear-gradient(160deg,rgba(20,29,49,.88),rgba(12,18,32,.88));backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s,transform .2s;opacity:0;transform:translateY(24px)}
 .card.in{opacity:1;transform:none;transition:opacity .6s,transform .6s,border-color .2s}
 .card::before{content:"";position:absolute;inset:-1px;border-radius:20px;padding:1px;background:linear-gradient(140deg,rgba(0,255,102,.5),transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s}
 .card:hover{transform:translateY(-4px)}.card:hover::before{opacity:1}
@@ -83,223 +85,9 @@ a{color:var(--green)}
 .links a.play:hover{background:rgba(0,255,102,.1)}
 .empty{color:var(--muted);text-align:center;padding:40px 0;display:none}
 /* bande marquee */
-.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:18px 0}
+.marq{overflow:hidden;border-block:1px solid var(--line);background:rgba(15,23,42,.72);backdrop-filter:blur(4px);padding:18px 0}
 .marq .r{display:flex;gap:48px;width:max-content;animation:mq 34s linear infinite;font-family:var(--disp);font-size:1.4rem;color:var(--muted)}
 .marq .r span{display:flex;gap:48px;align-items:center}.marq .r span::after{content:"✦";color:var(--green)}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* qui */
-.who{padding:90px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.who h2{font-family:var(--disp);font-size:clamp(1.8rem,3.8vw,2.8rem);line-height:1.08;margin:12px 0 14px}.who h2 em{font-style:normal;color:var(--green)}
-.who p{color:var(--muted)}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.fact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
-.fact b{display:block;font-family:var(--disp);font-size:2rem;color:var(--green)}.fact span{color:var(--muted);font-size:.9rem}
-@media(max-width:800px){.who{grid-template-columns:1fr}#q{margin-left:0;width:100%}}
-/* pied */
-footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--muted);font-size:.92rem}
-footer .wrap{padding:30px 0 90px}
-.bigfoot{font-family:var(--disp);font-weight:700;text-align:center;font-size:clamp(3rem,14vw,11rem);line-height:1;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(0,255,102,.35);margin:0 0 26px;white-space:nowrap}
-@media(max-width:900px){.beat{justify-content:flex-start;padding-top:104px}.beat1{padding-top:120px}.veil{background:linear-gradient(180deg,rgba(10,15,28,.85),rgba(10,15,28,.55) 45%,transparent 62%,rgba(10,15,28,.9))}.beat h1,.beat .t{font-size:clamp(2rem,9vw,3rem)}.cue{display:none}}
-@media (prefers-reduced-motion:reduce){.neon,.marq .r,.cue span{animation:none}.card{opacity:1;transform:none}}
-</style>
-</head>
-<body>
-<header id="hdr" data-oz-lights><div class="wrap in">
-  <a class="logo" href="/">Oz-<span>Vitrine</span></a>
-  <nav><a href="#applications">Applications</a><a href="#qui">Qui suis-je</a><a class="cta" href="https://ozvitrine.github.io/Oz-Vitrine/">Sites web pour commerces</a></nav>
-</div></header>
-
-<section class="bloom" id="bloom" aria-label="Des lignes de code bleues défilent dans tous les sens et deviennent rouges là où elles se croisent">
-  <div class="stage">
-    <canvas id="cv" aria-hidden="true"></canvas><div class="veil"></div>
-    <div class="beat beat1"><p class="neon">Oz-<b>Vitrine</b></p><p class="sub">Applications · Paris 14e</p></div>
-    <div class="beat wrap" style="left:0;right:0"><p class="k">Du code, des idées</p><h1>Des applis <em>simples et utiles</em></h1><p class="s">Des applications Android et quelques jeux, conçus à Paris par Christophe VIDAL.</p></div>
-    <div class="beat wrap" style="left:0;right:0"><p class="k">Chaque projet a son site</p><p class="t">Présentation, notice, <em>confidentialité.</em></p>
-      <div class="row"><a class="btn g" href="#applications">Voir les applications</a><a class="btn l" href="https://www.youtube.com/@OzVitrine" target="_blank" rel="noopener">▶ Les démos vidéo</a></div></div>
-    <div class="cue" id="cue">Faites défiler<span></span></div>
-  </div>
-</section>
-
-<div data-oz-fetes data-bg="#0a0f1c"></div>
-
-<section class="cat" id="applications"><div class="wrap">
-  <p class="eyebrow">Le catalogue</p>
-  <h2>Toutes les applis <em>Oz-Vitrine</em></h2>
-  <p class="lead">Des applications Android simples et utiles, et quelques jeux. Chaque projet a son site : présentation, notice et confidentialité.</p>
-  <div class="tools" id="filters"></div>
-  <div class="count" id="count"></div>
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty">Aucun projet ne correspond à votre recherche.</div>
-</div></section>
-
-<div class="marq" aria-hidden="true"><div class="r"><span>Android</span><span>Flutter</span><span>Jeux</span><span>Confidentialité</span><span>Conçu à Paris</span><span>Sécurité</span><span>Android</span><span>Flutter</span><span>Jeux</span><span>Confidentialité</span><span>Conçu à Paris</span><span>Sécurité</span></div></div>
-
-<section class="wrap who" id="qui">
-  <div><p class="eyebrow">Qui suis-je</p><h2>Des applis conçues par un <em>spécialiste de la sécurité</em></h2>
-  <p>Je m'appelle Christophe Vidal. Près de 30 ans dans les systèmes d'information, RSSI dans le secteur public : chaque application est pensée pour être simple, utile, et respectueuse de vos données.</p>
-  <div class="row"><a class="btn l" href="https://ozvitrine.github.io/Oz-Vitrine/">Découvrir Oz-Vitrine</a><a class="btn l" href="mailto:ozvitrine@gmail.com">ozvitrine@gmail.com</a></div></div>
-  <div class="facts"><div class="fact"><b id="nb">9</b><span>projets</span></div><div class="fact"><b>~30</b><span>ans en systèmes d'information</span></div><div class="fact"><b>Paris</b><span>14e arrondissement</span></div><div class="fact"><b>RGPD</b><span>vos données respectées</span></div></div>
-</section>
-
-<footer><div class="wrap">
-  <p class="bigfoot" aria-hidden="true">OZ-VITRINE</p>
-  © <span id="year">2026</span> Oz-Vitrine — Christophe VIDAL ·
-  <a href="mailto:ozvitrine@gmail.com">ozvitrine@gmail.com</a> ·
-  <a href="https://ozvitrine.github.io/Oz-Vitrine/">Site Oz-Vitrine</a>
-  <a href="/don/">☕ Offrir un café</a>
-</div><!-- Bouton chaîne YouTube Oz-Vitrine -->
-<div class="oz-yt" style="display:block;width:100%;flex-basis:100%;text-align:center;margin:16px 0 6px"><a href="https://www.youtube.com/@OzVitrine" target="_blank" rel="noopener" title="Démonstrations, tutoriels et nouveautés des applis Oz-Vitrine" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:700 15px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:9px 16px;border-radius:10px;background:#FF0033;color:#fff;border:0"><svg viewBox="0 0 28 20" width="22" height="16" aria-hidden="true" style="flex:none"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11 5.5v9l8-4.5z" fill="#FF0033"/></svg>Notre chaîne YouTube <span style="font-weight:500;opacity:.85">@OzVitrine</span></a></div>
-</footer>
-
-<script>
-/* ================================================================
-   LISTE DES PROJETS — pour en ajouter un, copiez un bloc { ... },
-   et modifiez-le. Le reste de la page se met à jour tout seul.
-
-   repo   : nom du dossier du site (= nom du dépôt GitHub)
-   site   : true si le dépôt a un site GitHub Pages
-            (https://ozvitrine.github.io/<repo>/), false sinon
-   icone  : (facultatif) chemin d'une image dans le dépôt, ex. "icone.png"
-   emoji  : affiché si pas d'icône (ou si l'image ne se charge pas)
-   cat    : catégorie (sert aux filtres)
-   play   : (facultatif) identifiant Google Play, ex. "fr.oz_vitrine.ozcarte2visite"
-   statut (selon la fiche Google Play) :
-            "projet" = pas de fiche ou fiche en brouillon,
-            "dev" = en test interne, "test" = en test fermé,
-            "prod" = en test ouvert ou en production
-   ================================================================ */
-const PROJETS = [
-  { nom: "Oz Carte2Visite", repo: "oz_carte2visite", site: true, emoji: "💳",
-    play: "fr.oz_vitrine.ozcarte2visite",
-    cat: "Applications Android", tags: ["Android", "Flutter"], statut: "prod",
-    desc: "Vos cartes de visite, d'abonnement et de fidélité, toujours dans votre poche. Disponible sur Google Play." },
-
-  { nom: "Oz Filigrane", repo: "oz_filigrane", site: true, emoji: "🔏",
-    cat: "Applications Android", tags: ["Android", "PC", "Serveur PHP"], statut: "test",
-    desc: "Filigranez vos documents avant de les envoyer, pour qu'ils ne servent qu'à l'usage prévu. Proposée en test." },
-
-  { nom: "Oz Podcast", repo: "oz_podcast", site: true, emoji: "🎧",
-    cat: "Applications Android", tags: ["Android", "Flutter"], statut: "test",
-    desc: "Vos podcasts et vos radios, rangés en classeurs, écoute hors ligne et file « À suivre ». Proposée en test." },
-
-  { nom: "Oz-Alerte", repo: "Oz-Alerte", site: true, emoji: "🚨",
-    cat: "Applications Android", tags: ["Android"], statut: "dev",
-    desc: "Un bouton d'alerte pour prévenir un proche en cas de chute ou de danger, avec votre position et votre batterie. Une version pour montre connectée est prévue dans un futur projet." },
-
-  { nom: "Oz Capture", repo: "oz_capture", site: true, emoji: "🎬",
-    cat: "Applications Android", tags: ["Android", "Flutter"], statut: "projet",
-    desc: "Capture d'écran photo et vidéo avec son, annotations, raccourcis et suivi de l'espace de stockage restant." },
-
-  { nom: "Oz Audit Wifi Bluetooth", repo: "Oz_Audit_Wifi_Bluetooth", site: true, emoji: "📡",
-    cat: "Applications Android", tags: ["Android", "Flutter", "Sécurité"], statut: "projet",
-    desc: "Scanner Wi-Fi et Bluetooth : détection des trackers et caméras, radar des distances, suivi au son et rapports par e-mail." },
-
-  { nom: "Oz Loup-Garou", repo: "Oz_Loup_Garou", site: true, icone: "icone.png", emoji: "🐺",
-    cat: "Jeux", tags: ["Android", "Flutter", "Web"], statut: "test",
-    desc: "Le meneur de jeu du Loup-Garou : distribution des rôles, appels de nuit à voix haute, ambiances sonores et narration avec les prénoms des joueurs." },
-
-  { nom: "Oz Invasion Invaders Pixel", repo: "oz_invasion_invader_pixel", site: true, emoji: "👾",
-    cat: "Jeux", tags: ["Web", "Android"], statut: "test",
-    desc: "Jeu de cartes façon « Défis Nature » sur l'univers des Space Invaders et du street art, avec un mode rétro façon arcade. Proposé en test." },
-
-  { nom: "Oz Les Défis des Héros", repo: "oz_defis_des_heros", site: true, icone: "icon-192.png", emoji: "🦸",
-    cat: "Jeux", tags: ["Éducatif", "Enfants"], statut: "projet",
-    desc: "Un jeu pour apprendre en s'amusant : calculs croisés, mots mêlés et dictée lue à voix haute sur 10 niveaux, pour dévoiler pièce par pièce l'image de son héros. Bientôt proposé en test." },
-];
-
-
-const LIB_STATUT = { prod: "Sur Google Play", test: "En test", prep: "Bientôt en test", dev: "En développement", projet: "En projet" };
-let filtre = "Tous", recherche = "";
-function urlSite(p) { return `/${p.repo}/`; }
-function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
-const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }) : null;
-function dessinerFiltres() {
-  const cats = ["Tous", ...new Set(PROJETS.map(p => p.cat))];
-  document.getElementById("filters").innerHTML =
-    cats.map(c => `<button class="chip${c === filtre ? " on" : ""}" data-c="${esc(c)}">${esc(c)}</button>`).join("") +
-    `<input id="q" type="search" placeholder="Rechercher…" aria-label="Rechercher une application" value="${esc(recherche)}">`;
-  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { filtre = b.dataset.c; dessiner(); });
-  const q = document.getElementById("q"); q.oninput = () => { recherche = q.value; dessinerCartes(); };
-}
-function dessinerCartes() {
-  const r = recherche.trim().toLowerCase();
-  const liste = PROJETS.filter(p => (filtre === "Tous" || p.cat === filtre) && (!r || (p.nom + " " + p.desc + " " + p.tags.join(" ")).toLowerCase().includes(r)));
-  document.getElementById("grid").innerHTML = liste.map(p => `
-    <article class="card">
-      <div class="head">
-        <div class="ico">${p.icone ? `<img src="${esc(urlSite(p) + p.icone)}" alt="" onerror="this.parentNode.textContent='${p.emoji}'">` : p.emoji}</div>
-        <div><h2>${esc(p.nom)}</h2><div class="tags"><span class="status s-${p.statut}">${LIB_STATUT[p.statut] || ""}</span>${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div>
-      </div>
-      <p>${esc(p.desc)}</p>
-      <div class="links">${p.site ? `<a class="site" href="${urlSite(p)}">Voir le site</a>` : ""}${p.play ? `<a class="play" href="https://play.google.com/store/apps/details?id=${esc(p.play)}" target="_blank" rel="noopener">Google Play</a>` : ""}</div>
-    </article>`).join("");
-  document.getElementById("count").textContent = `${liste.length} projet${liste.length > 1 ? "s" : ""}`;
-  document.getElementById("empty").style.display = liste.length ? "none" : "block";
-  document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay = (i % 3) * 80 + "ms"; io ? io.observe(c) : c.classList.add("in"); });
-}
-function dessiner() { dessinerFiltres(); dessinerCartes(); }
-document.getElementById("year").textContent = new Date().getFullYear();
-document.getElementById("nb").textContent = PROJETS.length;
-dessiner();
-
-/* ===== Accueil animé : la vitrine s'allume ===== */
-(() => {
-  const $ = s => document.querySelector(s), clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  addEventListener("load", () => { if (!RM && window.Lenis) { window.lenis = new Lenis({ duration: 1.15 }); const f = t => { window.lenis.raf(t); requestAnimationFrame(f); }; requestAnimationFrame(f); } });
-  const cv = $("#cv"), cx = cv.getContext("2d"); let W, H, last = -1;
-  // Pluie de code bleue dans plusieurs sens ; là où deux flux se croisent, le code devient rouge
-  const GL = "01{}[]()<>=/;:+-*#$%&|!?~^ABCDEFabcdef0123456789アイウエオカキクケコサシスセソ";
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  let CS, COLS, ROWS, CH, OCC, HEAD, streams = [];
-  const DIRS = [[0, 1], [0, 1], [0, -1], [1, 0], [-1, 0]];
-  function mkStream(i) { const d = DIRS[i % DIRS.length], vert = d[0] === 0;
-    return { dx: d[0], dy: d[1], lane: Math.floor(rnd() * (vert ? COLS : ROWS)), pos: rnd() * (vert ? ROWS : COLS), len: 8 + Math.floor(rnd() * 22), sp: 6 + rnd() * 16, on: rnd() }; }
-  function size() { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); last = -1;
-    CS = W < 700 ? 14 : 17; COLS = Math.ceil(W / CS); ROWS = Math.ceil(H / CS);
-    CH = new Uint8Array(COLS * ROWS).map(() => Math.floor(Math.random() * GL.length)); OCC = new Uint8Array(COLS * ROWS); HEAD = new Float32Array(COLS * ROWS);
-    seed = 7; streams = Array.from({ length: W < 700 ? 55 : 110 }, (_, i) => mkStream(i)); }
-  addEventListener("resize", size); size();
-  let prevT = 0;
-  function draw(p, t) {
-    const dt = Math.min(.05, (t - prevT) / 1000 || 0); prevT = t;
-    cx.fillStyle = "#03060d"; cx.fillRect(0, 0, W, H);
-    const bg = cx.createRadialGradient(W * .68, H * .45, 0, W * .68, H * .45, Math.max(W, H) * .7); bg.addColorStop(0, "rgba(20,60,140,.22)"); bg.addColorStop(1, "rgba(0,0,0,0)"); cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
-    // plus on défile, plus il y a de flux et plus ils vont vite
-    const active = .25 + .6 * clamp(p * 1.4), speed = .7 + p * 1.6;
-    OCC.fill(0); HEAD.fill(0);
-    for (let k = 0; k < 24; k++) CH[Math.floor(Math.random() * CH.length)] = Math.floor(Math.random() * GL.length);
-    streams.forEach(s => { if (s.on > active) return; const vert = s.dx === 0, span = vert ? ROWS : COLS;
-      s.pos += s.sp * speed * dt; if (s.pos - s.len > span) { Object.assign(s, mkStream(Math.floor(rnd() * 5))); s.pos = -2; }
-      const hp = Math.floor(s.pos);
-      for (let j = 0; j < s.len; j++) { const q = hp - j; if (q < 0 || q >= span) continue;
-        const along = s.dy === -1 || s.dx === -1 ? span - 1 - q : q;
-        const c = vert ? s.lane : along, r = vert ? along : s.lane; if (c < 0 || c >= COLS || r < 0 || r >= ROWS) continue;
-        const i = r * COLS + c; OCC[i] |= vert ? 1 : 2; HEAD[i] = Math.max(HEAD[i], 1 - j / s.len); } });
-    cx.font = `${CS - 2}px ui-monospace,"Cascadia Code",Consolas,monospace`; cx.textAlign = "center"; cx.textBaseline = "middle";
-    const reds = [];
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const i = r * COLS + c, o = OCC[i]; if (!o) continue;
-      const x = c * CS + CS / 2, y = r * CS + CS / 2, h = HEAD[i];
-      if (o === 3) { reds.push(i); continue; }
-      cx.fillStyle = h > .93 ? `rgba(220,240,255,${.95})` : `rgba(${40 + 60 * h},${120 + 90 * h},255,${.15 + .75 * h})`;
-      cx.fillText(GL[CH[i]], x, y); }
-    // croisements : le code passe au rouge
-    reds.forEach(i => { const c = i % COLS, r = (i - c) / COLS, x = c * CS + CS / 2, y = r * CS + CS / 2, hg = cx.createRadialGradient(x, y, 0, x, y, CS * 1.5);
-      hg.addColorStop(0, "rgba(255,40,60,.26)"); hg.addColorStop(1, "rgba(255,40,60,0)"); cx.fillStyle = hg; cx.fillRect(x - CS * 1.5, y - CS * 1.5, CS * 3, CS * 3); });
-    cx.shadowColor = "#ff2a3d"; cx.shadowBlur = 14;
-    reds.forEach(i => { const c = i % COLS, r = (i - c) / COLS; cx.fillStyle = "#ff4d5e"; cx.font = `700 ${CS}px ui-monospace,"Cascadia Code",Consolas,monospace`; cx.fillText(GL[CH[i]], c * CS + CS / 2, r * CS + CS / 2); });
-    cx.shadowBlur = 0;
-  }
-  const bloom = $("#bloom"), beats = [...document.querySelectorAll(".beat")], WIN = [[-.1, 0, .16, .26], [.3, .4, .54, .64], [.7, .8, 1.1, 1.2]];
-  (function loop(t) {
-    const r = bloom.getBoundingClientRect(), p = clamp(-r.top / (bloom.offsetHeight - innerHeight)), live = !RM && r.bottom > 0;
-    if (live || Math.abs(p - last) > .0005) { last = p; draw(p, t || 0);
-      beats.forEach((b, i) => { const [a, s, e, z] = WIN[i]; const o = p < s ? clamp((p - a) / (s - a)) : p > e ? 1 - clamp((p - e) / (z - e)) : 1; b.style.opacity = o; b.style.transform = `translateY(${p < s ? (1 - o) * 40 : p > e ? -(1 - o) * 40 : 0}px)`; b.classList.toggle("on", o > .6); });
-      $("#cue").style.opacity = 1 - clamp(p * 8); }
-    $("#hdr").classList.toggle("solid", scrollY > innerHeight * .5);
-    requestAnimationFrame(loop);
-  })();
-})();
-</script>
-</body>
-</html>
+.
