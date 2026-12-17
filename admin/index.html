@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Fêtes des sites Oz-Vitrine</title>
+<link rel="icon" href="/favicon.png">
+<script>document.documentElement.setAttribute("data-oz-no-toggle","")</script>
+<script src="/assets/oz-fetes.js"></script>
+<style>
+:root{--bg:#0b1220;--card:#131c2e;--line:#24314d;--ink:#e8eef9;--mute:#93a1bd;--acc:#18ff6d;--acc2:#4aa8ff;--red:#ff5a6a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc2)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .in{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 22px;max-width:1240px;margin:0 auto}
+header.top h1{font-size:1.1rem;margin:0 auto 0 0}header.top h1 b{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 .85rem/1 inherit;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--acc2)}.btn.main{background:var(--acc);border-color:var(--acc);color:#05200f}.btn.warn{color:var(--red)}
+main{max-width:1240px;margin:0 auto;padding:22px}
+.status{font-size:.85rem;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+.panel h2{font-size:1rem;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.sw{display:flex;gap:10px;align-items:center;margin:6px 0}
+.tl{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:8px}
+.tl div{border-radius:8px;padding:8px 4px;text-align:center;font-size:.72rem;background:#0e1626;border:1px solid var(--line);min-height:64px}
+.tl b{display:block;font-size:.7rem;color:var(--mute);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+.list{display:grid;gap:12px}
+details.f{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+details.f[open]{border-color:var(--acc2)}
+details.f summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+details.f summary::-webkit-details-marker{display:none}
+.chip{width:14px;height:14px;border-radius:50%;flex:none}
+.when{color:var(--mute);font-size:.82rem;margin-left:auto;text-align:right}
+.off .name{opacity:.45;text-decoration:line-through}
+.body{padding:4px 16px 16px;display:grid;gap:12px}
+label.f{display:grid;gap:4px;font-size:.8rem;color:var(--mute)}
+input,textarea,select{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:#0e1626;color:var(--ink);font:inherit}
+textarea{min-height:58px;resize:vertical}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+input[type=color]{padding:2px;height:38px}
+.row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cards{display:grid;gap:8px}
+.cardrow{display:grid;grid-template-columns:70px 1fr 2fr 36px;gap:8px}
+.mini{font-size:.78rem;color:var(--mute)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.pub ol{margin:8px 0 0 18px;padding:0}.pub li{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--acc);color:#05200f;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}.tl{grid-template-columns:repeat(6,1fr)}.cardrow{grid-template-columns:56px 1fr 36px}.cardrow textarea{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>Oz-<b>Vitrine</b> · programmation des fêtes</h1>
+  <span class="status" id="status">Chargement…</span>
+  <button class="btn" id="b-apercu" title="Voir le brouillon sur la page d'accueil">👁 Aperçu</button>
+  <button class="btn main" id="b-publier">⬆ Publier</button>
+</div></header>
+<main>
+  <div class="grid2">
+    <section class="panel">
+      <h2>⚙️ Réglages généraux</h2>
+      <label class="sw"><input type="checkbox" id="g-actif"> Décors de fêtes actifs sur tous les sites</label>
+      <label class="sw"><input type="checkbox" id="g-section"> Afficher la section « fêtes » (texte + cartes) sur les pages qui l'accueillent</label>
+      <p class="mini">Le bouton « Animations : ON/OFF » reste toujours disponible pour les visiteurs.</p>
+    </section>
+    <section class="panel pub" id="pub">
+      <h2>⬆ Publier les changements</h2>
+      <p class="mini">Cette page ne modifie rien toute seule : la publication passe par votre compte GitHub.</p>
+      <ol>
+        <li><button class="btn" id="b-copier">📋 Copier le fichier</button> <button class="btn" id="b-dl">💾 Télécharger</button></li>
+        <li><a class="btn" target="_blank" rel="noopener" href="https://github.com/ozvitrine/ozvitrine.github.io/edit/main/assets/fetes-config.json">Ouvrir l'éditeur GitHub ↗</a></li>
+        <li>Tout sélectionner, coller, puis « Commit changes ». Les sites suivent en 1 à 2 minutes.</li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>📅 Les 12 prochains mois</h2>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <section class="panel">
+    <h2>🎉 Fêtes de l'année <span class="mini">(décocher pour désactiver · dates vides = calcul automatique)</span></h2>
+    <div class="list" id="fetes"></div>
+  </section>
+
+  <section class="panel">
+    <h2>⭐ Mes événements <button class="btn" id="b-add" style="margin-left:auto">＋ Ajouter un événement</button></h2>
+    <p class="mini">Promotion, lancement d'une appli, salon… Un événement en cours passe devant les fêtes.</p>
+    <div class="list" id="evs"></div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const T=OzFetes.themes, O=OzFetes.order, KEY="oz-fetes-brouillon";
+const $=s=>document.querySelector(s);
+const EFFETS={snow:"Neige",confetti:"Confettis",petal:"Pétales",glyph:"Symboles",rise:"Lumières qui montent",aucun:"Aucun"};
+let cfg=null, dirty=false;
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)};
+const fmt=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}dirty=true;$("#status").textContent="Brouillon enregistré dans ce navigateur · non publié";timeline()}
+function cardsEditor(arr,onch){
+  const box=document.createElement("div");box.className="cards";
+  const draw=()=>{box.innerHTML="";arr.forEach((c,i)=>{const r=document.createElement("div");r.className="cardrow";
+    r.innerHTML=`<input value="${esc(c[0])}" aria-label="Icône"><input value="${esc(c[1])}" aria-label="Titre"><textarea aria-label="Texte">${esc(c[2])}</textarea><button class="btn warn" title="Supprimer">✕</button>`;
+    const [a,b,t,x]=r.children;a.oninput=()=>{c[0]=a.value;onch()};b.oninput=()=>{c[1]=b.value;onch()};t.oninput=()=>{c[2]=t.value;onch()};x.onclick=()=>{arr.splice(i,1);draw();onch()};box.appendChild(r)});
+    const add=document.createElement("button");add.className="btn";add.textContent="＋ Carte";add.onclick=()=>{arr.push(["✨","Titre","Texte"]);draw();onch()};box.appendChild(add)};
+  draw();return box}
+function textFields(o,body,onch){
+  body.insertAdjacentHTML("beforeend",`<div class="row"><label class="f">Petit titre<input data-k="eyebrow"></label><label class="f">Titre (&lt;em&gt;…&lt;/em&gt; = en couleur)<input data-k="h2"></label></div>
+   <label class="f">Texte d'introduction<textarea data-k="lead"></textarea></label>
+   <div class="row"><label class="f">Bouton : texte<input data-l="texte"></label><label class="f">Bouton : lien<input data-l="url" placeholder="https://…"></label></div>
+   <div class="mini">Cartes</div>`);
+  body.querySelectorAll("[data-k]").forEach(el=>{el.value=o[el.dataset.k]||"";el.oninput=()=>{o[el.dataset.k]=el.value;onch()}});
+  body.querySelectorAll("[data-l]").forEach(el=>{o.lien=o.lien||{};el.value=o.lien[el.dataset.l]||"";el.oninput=()=>{o.lien[el.dataset.l]=el.value;onch()}});
+  o.cartes=o.cartes||[];body.appendChild(cardsEditor(o.cartes,onch))}
+function fetes(){
+  const box=$("#fetes");box.innerHTML="";const Y=new Date().getFullYear();
+  O.forEach(k=>{const th=T[k],f=cfg.fetes[k]=cfg.fetes[k]||{actif:true};
+    const d=document.createElement("details");d.className="f"+(f.actif===false?" off":"");
+    const sum=()=>{let r=OzFetes.range(k,Y,cfg);if(r[2]<new Date())r=OzFetes.range(k,Y+1,cfg);return `${fmt(r[0])} → ${fmt(r[2])}`};
+    d.innerHTML=`<summary><input type="checkbox" ${f.actif!==false?"checked":""} title="Activer"><span class="chip" style="background:${f.couleur||th.main}"></span><span class="name">${th.emoji} ${th.name}</span><span class="when">${sum()}</span></summary><div class="body"></div>`;
+    const cb=d.querySelector("summary input");cb.onclick=e=>e.stopPropagation();cb.onchange=()=>{f.actif=cb.checked;d.classList.toggle("off",!cb.checked);save()};
+    const body=d.querySelector(".body"),ch=()=>{d.querySelector(".when").textContent=sum();save()};
+    body.insertAdjacentHTML("beforeend",`<div class="row"><label class="f">Début (MM-JJ)<input data-d="debut" placeholder="auto"></label><label class="f">Fin (MM-JJ)<input data-d="fin" placeholder="auto"></label>
+      <label class="f">Couleur<input type="color" data-c="couleur"></label><label class="f">Accent<input type="color" data-c="accent"></label>
+      <label class="f">Effet<select data-e>${Object.entries(EFFETS).map(([v,n])=>`<option value="${v}">${n}</option>`).join("")}</select></label>
+      <label class="f">Aperçu<a class="btn" target="_blank" href="/?apercu=1&fete=${k}">👁 Voir</a></label></div>`);
+    body.querySelectorAll("[data-d]").forEach(el=>{el.value=f[el.dataset.d]||"";el.oninput=()=>{const v=el.value.trim();if(!v||/^\d\d-\d\d$/.test(v)){if(v)f[el.dataset.d]=v;else delete f[el.dataset.d];ch()}}});
+    body.querySelectorAll("[data-c]").forEach(el=>{el.value=f[el.dataset.c]||(el.dataset.c==="couleur"?th.main:th.acc);el.oninput=()=>{f[el.dataset.c]=el.value;d.querySelector(".chip").style.background=f.couleur||th.main;save()}});
+    const se=body.querySelector("[data-e]");se.value=f.effet||th.fx;se.onchange=()=>{f.effet=se.value;save()};
+    body.insertAdjacentHTML("beforeend",`<a class="mini" href="#" data-reset>Revenir aux dates et couleurs d'origine</a>`);
+    body.querySelector("[data-reset]").onclick=e=>{e.preventDefault();["debut","fin","couleur","accent","effet"].forEach(x=>delete f[x]);save();fetes()};
+    textFields(f,body,save);box.appendChild(d)})}
+function events(){
+  const box=$("#evs");box.innerHTML="";cfg.evenements=cfg.evenements||[];
+  if(!cfg.evenements.length)box.innerHTML='<p class="mini">Aucun événement pour l\'instant.</p>';
+  cfg.evenements.forEach((e,i)=>{const d=document.createElement("details");d.className="f"+(e.actif===false?" off":"");
+    d.innerHTML=`<summary><input type="checkbox" ${e.actif!==false?"checked":""}><span class="chip" style="background:${e.couleur||"#c8202e"}"></span><span class="name">${esc(e.emoji||"⭐")} ${esc(e.nom||"Nouvel événement")}</span><span class="when">${e.debut||"?"} → ${e.fin||"?"}</span></summary><div class="body"></div>`;
+    const cb=d.querySelector("summary input");cb.onclick=x=>x.stopPropagation();cb.onchange=()=>{e.actif=cb.checked;d.classList.toggle("off",!cb.checked);save()};
+    const body=d.querySelector(".body");
+    body.insertAdjacentHTML("beforeend",`<div class="row"><label class="f">Nom<input data-v="nom"></label><label class="f">Emoji<input data-v="emoji"></label><label class="f">Identifiant (aperçu)<input data-v="id"></label>
+      <label class="f">Début<input type="date" data-v="debut"></label><label class="f">Fin<input type="date" data-v="fin"></label><label class="f">Jour J (compte à rebours)<input type="date" data-v="jour"></label></div>
+      <div class="row"><label class="f">Couleur<input type="color" data-v="couleur"></label><label class="f">Accent<input type="color" data-v="accent"></label>
+      <label class="f">Effet<select data-v="effet">${Object.entries(EFFETS).map(([v,n])=>`<option value="${v}">${n}</option>`).join("")}</select></label>
+      <label class="f">Message du jour J<input data-v="message" placeholder="C'est le grand jour !"></label>
+      <label class="f">Aperçu<a class="btn" target="_blank" data-ap>👁 Voir</a></label><label class="f">&nbsp;<button class="btn warn" data-del>Supprimer</button></label></div>`);
+    body.querySelectorAll("[data-v]").forEach(el=>{const k=el.dataset.v;el.value=e[k]||(k==="couleur"?"#c8202e":k==="accent"?"#ffd24a":k==="effet"?"confetti":"");
+      el.oninput=el.onchange=()=>{e[k]=el.value;if(k==="nom"&&!e.idManual){e.id=(el.value||"evenement").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");body.querySelector('[data-v="id"]').value=e.id}
+        if(k==="id")e.idManual=true;d.querySelector(".name").textContent=(e.emoji||"⭐")+" "+(e.nom||"");d.querySelector(".when").textContent=(e.debut||"?")+" → "+(e.fin||"?");d.querySelector(".chip").style.background=e.couleur;save()}});
+    const ap=body.querySelector("[data-ap]");ap.onclick=()=>{ap.href="/?apercu=1&fete="+encodeURIComponent(e.id||"")};
+    body.querySelector("[data-del]").onclick=()=>{if(confirm("Supprimer cet événement ?")){cfg.evenements.splice(i,1);save();events()}};
+    textFields(e,body,save);box.appendChild(d)})}
+function timeline(){
+  const box=$("#tl");box.innerHTML="";const now=new Date();
+  for(let m=0;m<12;m++){const d0=new Date(now.getFullYear(),now.getMonth()+m,1),d1=new Date(d0.getFullYear(),d0.getMonth()+1,0);const items=[];
+    O.forEach(k=>{if(cfg.fetes[k]&&cfg.fetes[k].actif===false)return;[d0.getFullYear()-1,d0.getFullYear()].forEach(y=>{const r=OzFetes.range(k,y,cfg);if(r[0]<=d1&&r[2]>=d0&&!items.includes(T[k].emoji))items.push(T[k].emoji)})});
+    (cfg.evenements||[]).forEach(e=>{if(e.actif===false||!e.debut||!e.fin)return;const s=new Date(e.debut),f=new Date(e.fin);if(s<=d1&&f>=d0)items.push(e.emoji||"⭐")});
+    box.insertAdjacentHTML("beforeend",`<div><b>${d0.toLocaleDateString("fr-FR",{month:"short"})}</b>${items.join(" ")||"·"}</div>`)}}
+function json(){const c=JSON.parse(JSON.stringify(cfg));c.maj=new Date().toISOString().slice(0,10);(c.evenements||[]).forEach(e=>delete e.idManual);return JSON.stringify(c,null,1)}
+$("#b-copier").onclick=async()=>{try{await navigator.clipboard.writeText(json());dirty=false;toast("Fichier copié : collez-le dans l'éditeur GitHub")}catch(e){toast("Copie impossible : utilisez Télécharger")}};
+$("#b-dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([json()],{type:"application/json"}));a.download="fetes-config.json";a.click();dirty=false};
+$("#b-publier").onclick=()=>{$("#pub").scrollIntoView({behavior:"smooth"});$("#b-copier").click()};
+$("#b-apercu").onclick=()=>{save();open("/?apercu=1","_blank")};
+$("#b-add").onclick=()=>{const t=new Date(),iso=d=>d.toISOString().slice(0,10);cfg.evenements=cfg.evenements||[];
+  cfg.evenements.push({actif:true,id:"evenement-"+(cfg.evenements.length+1),nom:"Nouvel événement",emoji:"⭐",debut:iso(t),fin:iso(new Date(t.getTime()+7*864e5)),couleur:"#7b2ff7",accent:"#ffd24a",effet:"confetti",eyebrow:"Événement",h2:"Un titre <em>accrocheur</em>",lead:"",cartes:[]});save();events();
+  const all=document.querySelectorAll("#evs details");all[all.length-1].open=true};
+["actif","section"].forEach(k=>{const el=$("#g-"+k);el.onchange=()=>{cfg[k]=el.checked;save()}});
+async function init(){
+  let online=null;try{online=await (await fetch("/assets/fetes-config.json",{cache:"no-cache"})).json()}catch(e){}
+  let draft=null;try{draft=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(draft&&online&&JSON.stringify(draft)!==JSON.stringify(online)&&confirm("Un brouillon non publié existe dans ce navigateur. Le reprendre ?\n(Annuler = repartir de la version en ligne)"))cfg=draft;else cfg=online||draft||{actif:true,section:true,fetes:{},evenements:[]};
+  cfg.fetes=cfg.fetes||{};$("#g-actif").checked=cfg.actif!==false;$("#g-section").checked=cfg.section!==false;
+  $("#status").textContent=online?`Version en ligne du ${cfg.maj||"?"}`:"Version en ligne introuvable · brouillon local";
+  try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}
+  fetes();events();timeline()}
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+init();
+})();
+</script>
+</body>
+</html>
