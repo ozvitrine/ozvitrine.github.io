@@ -266,7 +266,7 @@ dessiner();
     cx.fillStyle = "#03060d"; cx.fillRect(0, 0, W, H);
     const bg = cx.createRadialGradient(W * .68, H * .45, 0, W * .68, H * .45, Math.max(W, H) * .7); bg.addColorStop(0, "rgba(20,60,140,.22)"); bg.addColorStop(1, "rgba(0,0,0,0)"); cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
     // plus on défile, plus il y a de flux et plus ils vont vite
-    const active = .25 + .75 * clamp(p * 1.4), speed = .7 + p * 1.6;
+    const active = .25 + .6 * clamp(p * 1.4), speed = .7 + p * 1.6;
     OCC.fill(0); HEAD.fill(0);
     for (let k = 0; k < 24; k++) CH[Math.floor(Math.random() * CH.length)] = Math.floor(Math.random() * GL.length);
     streams.forEach(s => { if (s.on > active) return; const vert = s.dx === 0, span = vert ? ROWS : COLS;
@@ -284,8 +284,8 @@ dessiner();
       cx.fillStyle = h > .93 ? `rgba(220,240,255,${.95})` : `rgba(${40 + 60 * h},${120 + 90 * h},255,${.15 + .75 * h})`;
       cx.fillText(GL[CH[i]], x, y); }
     // croisements : le code passe au rouge
-    reds.forEach(i => { const c = i % COLS, r = (i - c) / COLS, x = c * CS + CS / 2, y = r * CS + CS / 2, hg = cx.createRadialGradient(x, y, 0, x, y, CS * 2.2);
-      hg.addColorStop(0, "rgba(255,40,60,.45)"); hg.addColorStop(1, "rgba(255,40,60,0)"); cx.fillStyle = hg; cx.fillRect(x - CS * 2.2, y - CS * 2.2, CS * 4.4, CS * 4.4); });
+    reds.forEach(i => { const c = i % COLS, r = (i - c) / COLS, x = c * CS + CS / 2, y = r * CS + CS / 2, hg = cx.createRadialGradient(x, y, 0, x, y, CS * 1.5);
+      hg.addColorStop(0, "rgba(255,40,60,.26)"); hg.addColorStop(1, "rgba(255,40,60,0)"); cx.fillStyle = hg; cx.fillRect(x - CS * 1.5, y - CS * 1.5, CS * 3, CS * 3); });
     cx.shadowColor = "#ff2a3d"; cx.shadowBlur = 14;
     reds.forEach(i => { const c = i % COLS, r = (i - c) / COLS; cx.fillStyle = "#ff4d5e"; cx.font = `700 ${CS}px ui-monospace,"Cascadia Code",Consolas,monospace`; cx.fillText(GL[CH[i]], c * CS + CS / 2, r * CS + CS / 2); });
     cx.shadowBlur = 0;
