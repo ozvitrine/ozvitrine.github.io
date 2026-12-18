@@ -1,7 +1,7 @@
 /* Oz-Vitrine · moteur des fêtes, commun à tous les sites ozvitrine.github.io
    - décor selon la date (guirlande + particules), réglé par /assets/fetes-config.json
    - section « fêtes » là où la page contient <div data-oz-fetes></div>
-   - bouton « Animations : ON / OFF » (choix mémorisé pour tous les sites)
+   - bouton « Mode fêtes : ON / OFF » (choix mémorisé pour tous les sites)
    Inclure dans le <head>, sans defer :  <script src="/assets/oz-fetes.js"></script>
    Aperçu d'une fête : ?fete=noel   ·   aperçu d'un brouillon de l'admin : ?apercu=1            */
 (function () {
@@ -9,25 +9,14 @@
   var W = window, D = document, ROOT = "https://ozvitrine.github.io";
   var THEMES = {"nouvel-an": {"name": "Nouvel An", "emoji": "🥂", "main": "#b8891c", "acc": "#ffd76a", "lights": ["#ffd24a", "#ffffff", "#e8c26b"], "fx": "confetti", "fxc": ["#ffd76a", "#f5f5f5", "#c9a227", "#e8e8e8"]}, "carnaval": {"name": "Mardi gras & carnaval", "emoji": "🎭", "main": "#7b2ff7", "acc": "#ffd24a", "lights": ["#ff3b8d", "#ffd24a", "#3fd4c8", "#7b2ff7"], "fx": "confetti", "fxc": ["#ff3b8d", "#ffd24a", "#3fd4c8", "#7b2ff7", "#ff8a3d"]}, "rois": {"name": "Galette & Chandeleur", "emoji": "👑", "main": "#a0522d", "acc": "#ffd76a", "lights": ["#ffd24a", "#ffb347"], "fx": "glyph", "fxc": ["#ffd76a", "#ffe9a8"], "glyphs": ["★", "✦"]}, "valentin": {"name": "Saint-Valentin", "emoji": "💘", "main": "#d6245a", "acc": "#ff9cbc", "lights": ["#ff3b6b", "#ff9cbc", "#ffffff"], "fx": "glyph", "fxc": ["#ff3b6b", "#ff7aa2", "#ffc2d4"], "glyphs": ["❤", "♥"]}, "paques": {"name": "Pâques & printemps", "emoji": "🐣", "main": "#3f9e6a", "acc": "#ffe08a", "lights": ["#ffe08a", "#a8e6cf", "#ffb7d5", "#b5c7ff"], "fx": "petal", "fxc": ["#ffd1e0", "#fff3b0", "#c8f0d8", "#d6e0ff"]}, "meres": {"name": "Fête des mères", "emoji": "💐", "main": "#c2416b", "acc": "#ffc2d4", "lights": ["#ff7aa2", "#ffc2d4", "#ffffff"], "fx": "petal", "fxc": ["#ff9cbc", "#ffc2d4", "#ffe1ea"]}, "musique": {"name": "Fête de la musique", "emoji": "🎶", "main": "#e0703f", "acc": "#ffd24a", "lights": ["#ff3b3b", "#ffd24a", "#3fd46b", "#4aa8ff"], "fx": "glyph", "fxc": ["#ffd24a", "#ff8a3d", "#4aa8ff", "#3fd46b"], "glyphs": ["♪", "♫", "♬"]}, "peres": {"name": "Fête des pères", "emoji": "👔", "main": "#2f6fb5", "acc": "#9cc7ff", "lights": ["#4aa8ff", "#ffffff", "#ffd24a"], "fx": "glyph", "fxc": ["#9cc7ff", "#ffd76a"], "glyphs": ["✦", "★"]}, "juillet": {"name": "14 juillet", "emoji": "🎆", "main": "#1f4fb5", "acc": "#ff6b6b", "lights": ["#2f5bff", "#ffffff", "#ff3b3b"], "fx": "confetti", "fxc": ["#2f5bff", "#ffffff", "#ff3b3b"]}, "ete": {"name": "L'été", "emoji": "☀️", "main": "#e8891c", "acc": "#ffd24a", "lights": ["#ffd24a", "#ffb347", "#ff8a3d"], "fx": "rise", "fxc": ["#ffd24a", "#ffb347", "#fff2c4"]}, "rentree": {"name": "La rentrée", "emoji": "🍂", "main": "#b5542a", "acc": "#f2b66d", "lights": ["#e8891c", "#c0562f", "#ffd24a"], "fx": "petal", "fxc": ["#d9772b", "#b5542a", "#e8b04a", "#8a3b26"]}, "halloween": {"name": "Halloween", "emoji": "🎃", "main": "#e2591b", "acc": "#ffa24a", "lights": ["#ff7a1a", "#9b4dff", "#7dff6a"], "fx": "glyph", "fxc": ["#ff8a2a", "#b07cff"], "glyphs": ["🎃", "✦", "🦇"]}, "noel": {"name": "Noël", "emoji": "🎄", "main": "#c8202e", "acc": "#ffd24a", "lights": ["#ff3b3b", "#ffd24a", "#3fd46b", "#4aa8ff", "#ff8a3d"], "fx": "snow", "fxc": ["#ffffff"]}}, ORDER = ["nouvel-an", "carnaval", "rois", "valentin", "paques", "meres", "musique", "peres", "juillet", "ete", "rentree", "halloween", "noel"];
 
-  /* ---------- 1. Réglage animations ON / OFF (avant tout le reste) ---------- */
+  /* ---------- 1. Mode fêtes ON / OFF (ne touche qu'au décor des fêtes) ---------- */
   var off = false;
-  try { off = localStorage.getItem("oz-anim") === "off"; } catch (e) {}
-  W.__ANIM_OFF = off;
-  if (off) {
-    D.documentElement.classList.add("anim-off");
-    var mm = W.matchMedia.bind(W);
-    W.matchMedia = function (q) {
-      return /prefers-reduced-motion\s*:\s*reduce/.test(q)
-        ? { matches: true, media: q, onchange: null, addEventListener: function () {}, removeEventListener: function () {}, addListener: function () {}, removeListener: function () {}, dispatchEvent: function () { return false; } }
-        : mm(q);
-    };
-  }
+  try { off = localStorage.getItem("oz-fetes-mode") === "off"; } catch (e) {}
+  W.__OZ_FETES_OFF = off;
   var RM = W.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- 2. Styles ---------- */
   var css = [
-    ".anim-off *,.anim-off *::before,.anim-off *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}",
-    ".anim-off .oz-fx{display:none!important}",
     ".oz-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9990}",
     ".oz-lights{position:absolute;left:0;right:0;bottom:-16px;height:20px;pointer-events:none;z-index:5}",
     ".oz-lights.fixed{position:fixed;top:-6px;bottom:auto;z-index:9991}",
@@ -38,7 +27,7 @@
     ".oz-anim{position:fixed;right:16px;bottom:18px;z-index:9995;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(15,12,10,.88);color:#fff;font:700 .78rem/1 system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(6px)}",
     ".oz-anim:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}",
     ".oz-anim .dot{width:9px;height:9px;border-radius:50%;background:#3fd46b;box-shadow:0 0 8px #3fd46b}",
-    ".anim-off .oz-anim .dot{background:#888;box-shadow:none}",
+    ".oz-anim.is-off .dot{background:#888;box-shadow:none}",
     "@media(max-width:900px){.oz-anim{right:10px;padding:9px 13px}}",
     ".oz-fetes{--f-main:#c8202e;--f-acc:#ffd24a;--f-bg:#0f1420;--f-ink:#eef1f7;position:relative;padding:clamp(56px,8vw,96px) 0;color:var(--f-ink);overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--f-main) 32%,var(--f-bg)),var(--f-bg) 62%);border-radius:0}",
     ".oz-fetes.round{border-radius:26px;margin:40px auto;width:min(1180px,94vw)}",
@@ -57,8 +46,8 @@
     ".oz-fetes .bt{display:inline-flex;margin-top:28px;padding:13px 22px;border-radius:999px;background:var(--f-main);color:#fff;font:800 .82rem/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}",
     "@media (prefers-reduced-motion:reduce){.oz-b{animation:none}}"
   ].join("\n");
-  var st = D.createElement("style"); st.id = "oz-fetes-css"; st.textContent = css;
-  (D.head || D.documentElement).appendChild(st);
+  try { var sh = new CSSStyleSheet(); sh.replaceSync(css); D.adoptedStyleSheets = D.adoptedStyleSheets.concat([sh]); }
+  catch (e) { var st = D.createElement("style"); st.id = "oz-fetes-css"; st.textContent = css; (D.head || D.documentElement).appendChild(st); }
 
   /* ---------- 3. Calendrier ---------- */
   var DT = function (y, m, d) { return new Date(y, m - 1, d); };
@@ -115,9 +104,18 @@
   }
 
   /* ---------- 4. Guirlande ---------- */
-  var cur = null, CFG = null;
+  // la barre de menu en haut de page : large, peu haute, collée en haut
+  function topBar() {
+    var c = D.querySelectorAll("header,nav,#hdr,.topbar,.navbar,.nav,.header"), seen = [];
+    for (var i = 0; i < c.length; i++) { var el = c[i];
+      while (el && el !== D.body) { if (seen.indexOf(el) < 0) { seen.push(el); var r = el.getBoundingClientRect();
+          if (r.width >= innerWidth * .6 && r.height > 24 && r.height < 170 && r.top < 80 && r.top > -10) return el; }
+        el = el.parentElement; } }
+    return null;
+  }
+  var cur = null, CFG = null, LASTSEL = null, TICKING = false;
   function lights() {
-    var hosts = [], h = D.querySelector("[data-oz-lights]") || D.querySelector("header");
+    var h = D.querySelector("[data-oz-lights]") || topBar();
     var old = D.querySelectorAll(".oz-lights"); for (var i = 0; i < old.length; i++) old[i].remove();
     if (!cur || cur.lights === false) return;
     var el = D.createElement("div"); el.className = "oz-lights"; el.setAttribute("aria-hidden", "true");
@@ -176,7 +174,9 @@
       var day = iso(e.jour || e.fin); r = [iso(e.debut), day, iso(e.fin), e.nom, e.message || ("C'est " + e.nom + " !")]; c = e; }
     else if (sel) { var k = sel.k, f = (CFG.fetes || {})[k] || {}; var th = THEMES[k]; cur = { main: f.couleur || th.main, acc: f.accent || th.acc, lights: f.guirlande === false ? false : th.lights, fx: f.effet || th.fx, fxc: th.fxc, glyphs: th.glyphs }; r = sel.r || range(k, Y, CFG); if (r[2] < today) r = range(k, Y + 1, CFG); c = f; }
     else { cur = null; }
-    lights(); initFx(); section(c, r);
+    var deco = cur; if (off) cur = null;
+    lights(); initFx(); cur = deco; section(c, r);
+    if (off) cur = null;
   }
 
   /* ---------- 7. Démarrage ---------- */
@@ -185,15 +185,23 @@
     var want = qs.get("fete"), sel = null;
     if (want) { if (THEMES[want]) sel = { k: want }; else { var e = (CFG.evenements || []).filter(function (x) { return x.id === want; })[0]; if (e) sel = { ev: e }; } }
     if (!sel) sel = pick(CFG);
-    render(sel);
-    W.addEventListener("resize", function () { clearTimeout(W.__ozft); W.__ozft = setTimeout(function () { lights(); initFx(); }, 150); });
-    if (!RM && cv) requestAnimationFrame(tick);
-    // bouton ON/OFF
+    LASTSEL = sel; render(sel);
+    W.addEventListener("resize", function () { clearTimeout(W.__ozft); W.__ozft = setTimeout(function () { render(LASTSEL); }, 150); });
+    if (!RM && cv && !off) { TICKING = true; requestAnimationFrame(tick); }
+    // bouton Mode fêtes ON/OFF
     if (!D.querySelector(".oz-anim") && !D.documentElement.hasAttribute("data-oz-no-toggle")) {
-      var b = D.createElement("button"); b.type = "button"; b.className = "oz-anim"; b.setAttribute("aria-pressed", String(!off));
-      b.title = off ? "Réactiver les animations" : "Couper les animations (fêtes, défilement animé)";
-      b.innerHTML = '<span class="dot" aria-hidden="true"></span>Animations : ' + (off ? "OFF" : "ON");
-      b.addEventListener("click", function () { try { localStorage.setItem("oz-anim", off ? "on" : "off"); } catch (e) {} location.reload(); });
+      var b = D.createElement("button"); b.type = "button"; b.className = "oz-anim" + (off ? " is-off" : ""); b.setAttribute("aria-pressed", String(!off));
+      b.title = off ? "Réactiver le décor des fêtes" : "Couper le décor des fêtes (guirlande, neige, confettis…)";
+      b.innerHTML = '<span class="dot" aria-hidden="true"></span>Mode fêtes : ' + (off ? "OFF" : "ON");
+      b.addEventListener("click", function () {
+        off = !off; W.__OZ_FETES_OFF = off;
+        try { localStorage.setItem("oz-fetes-mode", off ? "off" : "on"); } catch (e) {}
+        b.classList.toggle("is-off", off); b.setAttribute("aria-pressed", String(!off));
+        b.innerHTML = '<span class="dot" aria-hidden="true"></span>Mode fêtes : ' + (off ? "OFF" : "ON");
+        b.title = off ? "Réactiver le décor des fêtes" : "Couper le décor des fêtes (guirlande, neige, confettis…)";
+        render(LASTSEL);
+        if (!off && !RM && !TICKING && cv) { TICKING = true; requestAnimationFrame(tick); }
+      });
       D.body.appendChild(b);
     }
   }
