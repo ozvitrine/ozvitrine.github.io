@@ -118,9 +118,8 @@ footer .wrap{padding:30px 0 90px}
  68%,80%{color:#fff1d6;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px #ffb020,0 0 48px #ffb020}
  85%,95%{color:#dffcff;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px #22e3ff,0 0 48px #22e3ff}
  100%{color:#eafff2;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px #00ff66,0 0 48px #00ff66}}
-@media (prefers-reduced-motion:reduce){.bigfoot.lit span{animation:none;color:#eafff2;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px #00ff66}}
 @media(max-width:900px){.beat{justify-content:flex-start;padding-top:104px}.beat1{padding-top:120px}.veil{background:linear-gradient(180deg,rgba(10,15,28,.85),rgba(10,15,28,.55) 45%,transparent 62%,rgba(10,15,28,.9))}.beat h1,.beat .t{font-size:clamp(2rem,9vw,3rem)}.cue{display:none}}
-@media (prefers-reduced-motion:reduce){.neon .L{animation:none;opacity:1;color:#00ff66;text-shadow:0 0 6px #fff,0 0 18px #00ff66,0 0 42px #00ff66}.neon,.marq .r,.cue span{animation:none}.card{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.card{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -325,7 +324,7 @@ dessiner();
   }
   const bloom = $("#bloom"), beats = [...document.querySelectorAll(".beat")], WIN = [[-.1, 0, .16, .26], [.3, .4, .54, .64], [.7, .8, 1.1, 1.2]];
   (function loop(t) {
-    const r = bloom.getBoundingClientRect(), p = clamp(-r.top / (bloom.offsetHeight - innerHeight)), live = !RM;
+    const r = bloom.getBoundingClientRect(), p = clamp(-r.top / (bloom.offsetHeight - innerHeight)), live = true; // le code tourne en continu, même si Windows demande moins d'animations
     // sous l'accueil, le code continue de tomber jusqu'en bas de la page, un peu atténué pour la lecture
     cv.style.opacity = (1 - .5 * clamp(-r.bottom / innerHeight + 1)).toFixed(3);
     if (live || Math.abs(p - last) > .0005) { last = p; draw(p, t || 0);
