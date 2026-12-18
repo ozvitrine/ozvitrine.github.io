@@ -42,7 +42,16 @@ a{color:var(--green)}
 .beat p.s{color:var(--muted);font-size:1.12rem;max-width:44ch;margin:18px 0 0}
 .beat1{align-items:center;text-align:center}
 .neon{font-family:var(--disp);font-weight:700;font-size:clamp(3.2rem,12vw,10rem);line-height:1;letter-spacing:-.02em;color:#eafff2;text-shadow:0 0 6px #fff,0 0 18px var(--green),0 0 42px var(--green),0 0 90px rgba(0,255,102,.6);animation:flick 6s infinite}
-.neon b{color:#fff;font-weight:700;text-shadow:0 0 6px #fff,0 0 18px var(--blue),0 0 42px var(--blue),0 0 90px rgba(96,165,250,.6)}
+.neon b{font-weight:700}
+.neon.split{animation:none;color:transparent;text-shadow:none}
+.neon .L{display:inline-block;color:#1a2a22;text-shadow:none;opacity:.18;
+  animation:lit .9s steps(1,end) forwards,neonc 7s linear infinite;animation-delay:var(--d),calc(var(--d) + .95s + var(--w))}
+@keyframes lit{0%{opacity:.18}20%{opacity:1;color:#eafff2;text-shadow:0 0 6px #fff,0 0 18px #00ff66,0 0 42px #00ff66}35%{opacity:.25}50%{opacity:1;color:#eafff2;text-shadow:0 0 6px #fff,0 0 18px #00ff66,0 0 42px #00ff66}62%{opacity:.4}100%{opacity:1;color:#00ff66;text-shadow:0 0 6px #fff,0 0 18px currentColor,0 0 42px currentColor,0 0 90px currentColor}}
+@keyframes neonc{0%,100%{opacity:1;color:#00ff66;text-shadow:0 0 6px #fff,0 0 18px #00ff66,0 0 42px #00ff66,0 0 90px rgba(0,255,102,.6)}
+  20%{opacity:1;color:#60a5fa;text-shadow:0 0 6px #fff,0 0 18px #60a5fa,0 0 42px #60a5fa,0 0 90px rgba(96,165,250,.6)}
+  40%{opacity:1;color:#c084fc;text-shadow:0 0 6px #fff,0 0 18px #c084fc,0 0 42px #c084fc,0 0 90px rgba(192,132,252,.6)}
+  60%{opacity:1;color:#ff4d5e;text-shadow:0 0 6px #fff,0 0 18px #ff2a3d,0 0 42px #ff2a3d,0 0 90px rgba(255,42,61,.6)}
+  80%{opacity:1;color:#ffb020;text-shadow:0 0 6px #fff,0 0 18px #ffb020,0 0 42px #ffb020,0 0 90px rgba(255,176,32,.6)}}
 @keyframes flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
 .beat1 .sub{margin-top:22px;font:600 .9rem/1 Inter,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--muted)}
 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
@@ -99,8 +108,19 @@ a{color:var(--green)}
 footer{border-top:1px solid var(--line);background:rgba(15,23,42,.8);color:var(--muted);font-size:.92rem}
 footer .wrap{padding:30px 0 90px}
 .bigfoot{font-family:var(--disp);font-weight:700;text-align:center;font-size:clamp(3rem,14vw,11rem);line-height:1;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(0,255,102,.35);margin:0 0 26px;white-space:nowrap}
+.bigfoot span{display:inline-block;transition:color .2s}
+.bigfoot.lit span{animation:ozOn .7s var(--d) both,ozCyc 7.2s calc(var(--d) + 2.4s) infinite}
+@keyframes ozOn{0%{color:transparent;text-shadow:none}25%{color:#eafff2;text-shadow:0 0 8px #fff,0 0 26px var(--c0)}35%{color:transparent;text-shadow:none}55%,100%{color:#eafff2;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px var(--c0),0 0 48px var(--c0)}}
+@keyframes ozCyc{0%,12%{color:#eafff2;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px #00ff66,0 0 48px #00ff66}
+ 17%,29%{color:#dbeaff;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px #3b8cff,0 0 48px #3b8cff}
+ 34%,46%{color:#ffe1e4;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px #ff2a3d,0 0 48px #ff2a3d}
+ 51%,63%{color:#f3e6ff;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px #b45cff,0 0 48px #b45cff}
+ 68%,80%{color:#fff1d6;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px #ffb020,0 0 48px #ffb020}
+ 85%,95%{color:#dffcff;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px #22e3ff,0 0 48px #22e3ff}
+ 100%{color:#eafff2;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px #00ff66,0 0 48px #00ff66}}
+@media (prefers-reduced-motion:reduce){.bigfoot.lit span{animation:none;color:#eafff2;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px #00ff66}}
 @media(max-width:900px){.beat{justify-content:flex-start;padding-top:104px}.beat1{padding-top:120px}.veil{background:linear-gradient(180deg,rgba(10,15,28,.85),rgba(10,15,28,.55) 45%,transparent 62%,rgba(10,15,28,.9))}.beat h1,.beat .t{font-size:clamp(2rem,9vw,3rem)}.cue{display:none}}
-@media (prefers-reduced-motion:reduce){.neon,.marq .r,.cue span{animation:none}.card{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.neon .L{animation:none;opacity:1;color:#00ff66;text-shadow:0 0 6px #fff,0 0 18px #00ff66,0 0 42px #00ff66}.neon,.marq .r,.cue span{animation:none}.card{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -113,7 +133,7 @@ footer .wrap{padding:30px 0 90px}
 <section class="bloom" id="bloom" aria-label="Des lignes de code bleues défilent dans tous les sens et deviennent rouges là où elles se croisent">
   <div class="stage">
     <div class="veil"></div>
-    <div class="beat beat1"><p class="neon">Oz-<b>Vitrine</b></p><p class="sub">Applications · Paris 14e</p></div>
+    <div class="beat beat1"><p class="neon" id="neon" aria-label="Oz-Vitrine">Oz-<b>Vitrine</b></p><p class="sub">Applications · Paris 14e</p></div>
     <div class="beat wrap" style="left:0;right:0"><p class="k">Du code, des idées</p><h1>Des applis <em>simples et utiles</em></h1><p class="s">Des applications Android et quelques jeux, conçus à Paris par Christophe VIDAL.</p></div>
     <div class="beat wrap" style="left:0;right:0"><p class="k">Chaque projet a son site</p><p class="t">Présentation, notice, <em>confidentialité.</em></p>
       <div class="row"><a class="btn g" href="#applications">Voir les applications</a><a class="btn l" href="https://www.youtube.com/@OzVitrine" target="_blank" rel="noopener">▶ Les démos vidéo</a></div></div>
@@ -244,10 +264,22 @@ document.getElementById("year").textContent = new Date().getFullYear();
 document.getElementById("nb").textContent = PROJETS.length;
 dessiner();
 
+/* ===== Pied de page : OZ-VITRINE s'allume lettre par lettre puis change de couleur lettre par lettre ===== */
+(() => { const el = document.querySelector(".bigfoot"); if (!el) return;
+  el.innerHTML = [...el.textContent].map((ch, i) => `<span style="--d:${(i * .2).toFixed(2)}s;--c0:#00ff66">${ch}</span>`).join("");
+  // une vague de couleur passe d'une lettre à l'autre (décalage de 0,3 s par lettre)
+  el.querySelectorAll("span").forEach((sp, i) => sp.style.setProperty("--d", (i * .2).toFixed(2) + "s"));
+  const io = new IntersectionObserver(es => es.forEach(e => el.classList.toggle("lit", e.isIntersecting)), { threshold: .4 });
+  io.observe(el);
+})();
 /* ===== Accueil animé : la vitrine s'allume ===== */
 (() => {
   const $ = s => document.querySelector(s), clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // le nom s'allume lettre par lettre, puis change de couleur lettre par lettre
+  { const n = $("#neon"), t = n.textContent; n.textContent = ""; n.classList.add("split");
+    [...t].forEach((ch, i) => { const sp = document.createElement("span"); sp.className = "L"; sp.setAttribute("aria-hidden", "true"); sp.textContent = ch;
+      sp.style.setProperty("--d", (.35 + i * .22) + "s"); sp.style.setProperty("--w", (i * .12) + "s"); n.appendChild(sp); }); }
   const cv = $("#cv"), cx = cv.getContext("2d"); let W, H, last = -1;
   // Pluie de code bleue dans plusieurs sens ; là où deux flux se croisent, le code devient rouge
   const GL = "01{}[]()<>=/;:+-*#$%&|!?~^ABCDEFabcdef0123456789アイウエオカキクケコサシスセソ";
