@@ -90,6 +90,18 @@ a{color:var(--green)}
 .links a{text-decoration:none;font-weight:700;font-size:.9rem;padding:9px 15px;border-radius:10px}
 .links a.site{background:var(--green);color:#04140a}.links a.play{border:1px solid var(--green);color:var(--green)}
 .links a.play:hover{background:rgba(0,255,102,.1)}
+/* défilement horizontal des applis */
+.rail-wrap{position:relative;margin:0 -8px}
+.rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:8px;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;user-select:none}
+.track{display:flex;gap:18px;width:max-content}
+.track .card{width:340px;flex:none;opacity:1;transform:none}
+@media(max-width:600px){.track .card{width:min(300px,80vw)}}
+.rail-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(10,15,28,.85);color:var(--green);font-size:1.8rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rail-btn:hover{border-color:var(--green)}
+.rail-btn.prev{left:-14px}.rail-btn.next{right:-14px}
+@media(max-width:700px){.rail-btn{display:none}}
 .empty{color:var(--muted);text-align:center;padding:40px 0;display:none}
 /* bande marquee */
 .marq{overflow:hidden;border-block:1px solid var(--line);background:rgba(15,23,42,.78);padding:18px 0}
@@ -140,15 +152,17 @@ footer .wrap{padding:30px 0 90px}
   </div>
 </section>
 
-<div data-oz-fetes data-bg="rgba(10,15,28,.82)"></div>
-
 <section class="cat" id="applications"><div class="wrap">
   <p class="eyebrow">Le catalogue</p>
   <h2>Toutes les applis <em>Oz-Vitrine</em></h2>
   <p class="lead">Des applications Android simples et utiles, et quelques jeux. Chaque projet a son site : présentation, notice et confidentialité.</p>
   <div class="tools" id="filters"></div>
   <div class="count" id="count"></div>
-  <div class="grid" id="grid"></div>
+  <div class="rail-wrap">
+    <button class="rail-btn prev" id="rprev" aria-label="Applications précédentes">‹</button>
+    <div class="rail" id="rail"><div class="track" id="grid"></div></div>
+    <button class="rail-btn next" id="rnext" aria-label="Applications suivantes">›</button>
+  </div>
   <div class="empty" id="empty">Aucun projet ne correspond à votre recherche.</div>
 </div></section>
 
@@ -245,7 +259,7 @@ function dessinerFiltres() {
 function dessinerCartes() {
   const r = recherche.trim().toLowerCase();
   const liste = PROJETS.filter(p => (filtre === "Tous" || p.cat === filtre) && (!r || (p.nom + " " + p.desc + " " + p.tags.join(" ")).toLowerCase().includes(r)));
-  document.getElementById("grid").innerHTML = liste.map(p => `
+  const html = liste.map(p => `
     <article class="card">
       <div class="head">
         <div class="ico">${p.icone ? `<img src="${esc(urlSite(p) + p.icone)}" alt="" onerror="this.parentNode.textContent='${p.emoji}'">` : p.emoji}</div>
@@ -254,10 +268,47 @@ function dessinerCartes() {
       <p>${esc(p.desc)}</p>
       <div class="links">${p.site ? `<a class="site" href="${urlSite(p)}">Voir le site</a>` : ""}${p.play ? `<a class="play" href="https://play.google.com/store/apps/details?id=${esc(p.play)}" target="_blank" rel="noopener">Google Play</a>` : ""}</div>
     </article>`).join("");
+  const grid = document.getElementById("grid");
+  grid.innerHTML = html; RAIL.reset(html);
   document.getElementById("count").textContent = `${liste.length} projet${liste.length > 1 ? "s" : ""}`;
   document.getElementById("empty").style.display = liste.length ? "none" : "block";
-  document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay = (i % 3) * 80 + "ms"; io ? io.observe(c) : c.classList.add("in"); });
 }
+/* Les applis défilent toutes seules de droite à gauche ; pause au survol, glisser ou flèches pour naviguer */
+const RAIL = (() => {
+  const rail = document.getElementById("rail"), grid = document.getElementById("grid");
+  let pos = 0, half = 0, loop = false, pauseUntil = 0, hover = false, prevT = 0, mine = false;
+  function reset(html) {
+    grid.querySelectorAll(".card").forEach(c => c.classList.add("in"));
+    pos = 0; rail.scrollLeft = 0; loop = false; half = 0;
+    requestAnimationFrame(() => {
+      if (grid.scrollWidth > rail.clientWidth + 10) {
+        const first = grid.children.length; grid.insertAdjacentHTML("beforeend", html);
+        [...grid.children].slice(first).forEach(c => { c.classList.add("in"); c.setAttribute("aria-hidden", "true"); c.querySelectorAll("a").forEach(a => a.tabIndex = -1); });
+        half = grid.children[first].offsetLeft - grid.children[0].offsetLeft; loop = true;
+      }
+    });
+  }
+  const wrap = () => { if (!loop) return; if (pos >= half) pos -= half; if (pos < 0) pos += half; };
+  rail.addEventListener("scroll", () => { if (Math.abs(rail.scrollLeft - pos) < 2) return; pos = rail.scrollLeft; wrap(); pauseUntil = performance.now() + 2500; });
+  rail.addEventListener("mouseenter", () => hover = true); rail.addEventListener("mouseleave", () => hover = false);
+  rail.addEventListener("focusin", () => pauseUntil = performance.now() + 4000);
+  rail.addEventListener("touchstart", () => pauseUntil = performance.now() + 4000, { passive: true });
+  // glisser à la souris
+  let dx = null, sl = 0, moved = false;
+  rail.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; dx = e.clientX; sl = pos; moved = false; });
+  addEventListener("pointermove", e => { if (dx === null) return; const d = e.clientX - dx; if (Math.abs(d) > 4) { moved = true; rail.classList.add("drag"); } pos = sl - d; wrap(); mine = true; rail.scrollLeft = pos; pauseUntil = performance.now() + 2500; });
+  addEventListener("pointerup", () => { dx = null; rail.classList.remove("drag"); });
+  rail.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  const step = dir => { const w = (grid.children[0]?.offsetWidth || 340) + 18; pauseUntil = performance.now() + 3000;
+    let target = pos + dir * w; const t0 = performance.now(), from = pos;
+    (function anim(t) { const k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3); pos = from + (target - from) * e; wrap(); mine = true; rail.scrollLeft = pos; if (k < 1) requestAnimationFrame(anim); })(t0); };
+  document.getElementById("rprev").onclick = () => step(-1);
+  document.getElementById("rnext").onclick = () => step(1);
+  (function tick(t) { const dt = Math.min(.05, (t - prevT) / 1000 || 0); prevT = t;
+    if (loop && !hover && dx === null && t > pauseUntil) { pos += 45 * dt; wrap(); mine = true; rail.scrollLeft = pos; }
+    requestAnimationFrame(tick); })(0);
+  return { reset };
+})();
 function dessiner() { dessinerFiltres(); dessinerCartes(); }
 document.getElementById("year").textContent = new Date().getFullYear();
 document.getElementById("nb").textContent = PROJETS.length;
