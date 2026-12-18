@@ -117,6 +117,42 @@ footer a:hover{color:var(--green)}
  68%,80%{opacity:1;color:#fff1d6;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px #ffb020,0 0 48px #ffb020}
  85%,95%{opacity:1;color:#dffcff;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px #22e3ff,0 0 48px #22e3ff}
  100%{opacity:1;color:#eafff2;-webkit-text-stroke-color:transparent;text-shadow:0 0 6px #fff,0 0 20px #00ff66,0 0 48px #00ff66}}
+/* démonstration du mode fêtes */
+.fx-demo{display:grid;grid-template-columns:.85fr 1.15fr;gap:26px;align-items:start}
+.fx-explain{display:flex;flex-direction:column;gap:14px}
+.fx-step{display:flex;gap:16px;background:linear-gradient(160deg,rgba(20,29,49,.94),rgba(12,18,32,.94));border:1px solid var(--line);border-radius:18px;padding:20px}
+.fx-step b{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--disp);color:#04140a;background:var(--green);box-shadow:0 0 16px rgba(0,255,102,.5)}
+.fx-step h3{font-family:var(--disp);font-size:1.1rem;margin-bottom:6px}
+.fx-step p{color:var(--muted);font-size:.95rem}
+.fx-label{font-weight:700;margin-bottom:10px}
+.fx-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.fx-btns button{font:600 .9rem Inter,"Segoe UI",system-ui,sans-serif;color:var(--text);background:rgba(20,29,49,.9);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
+.fx-btns button:hover{border-color:var(--green)}
+.fx-btns button.on{background:var(--green);color:#04140a;border-color:var(--green);box-shadow:0 0 18px rgba(0,255,102,.45)}
+.fx-screen{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5);background:#0b1222}
+.fx-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#141d31;border-bottom:1px solid var(--line)}
+.fx-bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.fx-bar i:nth-child(2){background:#febc2e}.fx-bar i:nth-child(3){background:#28c840}
+.fx-bar span{margin-left:10px;flex:1;font-size:.78rem;color:var(--muted);background:#0b1222;border-radius:6px;padding:3px 10px}
+.fx-site{--a:#e2e8f0;--b:#334155;--ink:#f8fafc;--acc:#60a5fa;position:relative;min-height:360px;padding:16px 20px 22px;color:var(--ink);background:linear-gradient(160deg,var(--b),#0b1222);transition:background .6s;overflow:hidden}
+.fx-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.8rem;opacity:.9;position:relative;z-index:2}
+.fx-nav b{font-family:var(--disp);font-size:1rem}
+.fx-banner{position:relative;z-index:2;margin:14px 0 0;padding:9px 14px;border-radius:10px;background:var(--acc);color:#0b1222;font-weight:700;font-size:.88rem;transition:background .4s,opacity .4s,transform .4s}
+.fx-banner:empty{opacity:0;transform:translateY(-6px);padding:0;margin:0;height:0}
+.fx-hero{position:relative;z-index:2;text-align:center;padding:34px 10px 22px}
+.fx-hero h4{font-family:var(--disp);font-size:clamp(1.4rem,3vw,2rem);line-height:1.1;margin-bottom:8px;text-shadow:0 0 18px var(--acc)}
+.fx-hero p{opacity:.85;font-size:.92rem;max-width:36ch;margin:0 auto 16px}
+.fx-cta{display:inline-block;background:var(--acc);color:#0b1222;font-weight:800;font-size:.85rem;padding:8px 18px;border-radius:999px}
+.fx-tiles{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fx-tiles div{height:58px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+#fxCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.fx-garland{position:absolute;left:0;right:0;top:0;height:22px;z-index:4;display:none;justify-content:space-around;border-top:1px solid rgba(255,255,255,.25)}
+.fx-garland i{width:8px;height:12px;border-radius:50% 50% 45% 45%;margin-top:3px;animation:fxbl 1.6s infinite alternate}
+@keyframes fxbl{from{opacity:.35;filter:none}to{opacity:1;filter:drop-shadow(0 0 6px currentColor)}}
+.fx-screen[data-t="noel"] .fx-garland{display:flex}
+.fx-note{font-size:.8rem;color:var(--muted);margin-top:10px}
+@media(max-width:900px){.fx-demo{grid-template-columns:1fr}}
+@media(max-width:500px){.fx-nav span{display:none}}
+
 @media(max-width:980px){.nav-links li:not(:last-child){display:none}}
 @media(max-width:768px){.form-grid,.apropos{grid-template-columns:1fr}.contact-container{padding:22px}.hero{padding-top:100px}}
 </style>
@@ -205,7 +241,44 @@ footer a:hover{color:var(--green)}
 </div>
 </section>
 
-<div data-oz-fetes data-bg="rgba(10,15,28,.82)"></div>
+<!-- OPTION : LE MODE FÊTES (démonstration interactive) -->
+<section id="fetes">
+<div class="section-title">
+<h2>Votre site aux couleurs des fêtes</h2>
+<p>Une option qui fait vivre votre site toute l'année : aux bonnes dates, il se décore tout seul et affiche le message que vous avez choisi.</p>
+</div>
+<div class="fx-demo">
+<div class="fx-explain">
+<div class="fx-step"><b>1</b><div><h3>Il s'active tout seul</h3><p>Noël, Nouvel An, Saint-Valentin, Pâques, fête des mères, fête de la musique, Halloween… Le décor apparaît quelques jours avant la fête et disparaît après. Vous n'avez rien à faire.</p></div></div>
+<div class="fx-step"><b>2</b><div><h3>Avec un message utile</h3><p>Horaires exceptionnels, menu de fête, promotion, lien de réservation : un bandeau met en avant l'information du moment, au bon moment.</p></div></div>
+<div class="fx-step"><b>3</b><div><h3>Vous gardez la main</h3><p>Vous choisissez les fêtes à garder et le texte de chacune. Vos visiteurs peuvent couper les animations d'un clic avec le bouton « Mode fêtes ».</p></div></div>
+</div>
+<div class="fx-try">
+<p class="fx-label">Essayez sur ce site d'exemple :</p>
+<div class="fx-btns" id="fxBtns" role="group" aria-label="Choisir une fête pour l'exemple">
+<button type="button" data-t="noel">🎄 Noël</button>
+<button type="button" data-t="an">🥂 Nouvel An</button>
+<button type="button" data-t="valentin">💝 Saint-Valentin</button>
+<button type="button" data-t="paques">🐣 Pâques</button>
+<button type="button" data-t="musique">🎶 Fête de la musique</button>
+<button type="button" data-t="halloween">🎃 Halloween</button>
+<button type="button" data-t="off">Sans décor</button>
+</div>
+<div class="fx-screen" id="fxScreen" data-t="noel">
+<div class="fx-bar"><i></i><i></i><i></i><span>www.votre-commerce.fr</span></div>
+<div class="fx-site">
+<div class="fx-garland" aria-hidden="true"></div>
+<div class="fx-nav"><b>Votre commerce</b><span>Accueil · Carte · Horaires · Contact</span></div>
+<div class="fx-banner" id="fxBanner" aria-live="polite"></div>
+<div class="fx-hero"><h4 id="fxTitle">Bienvenue chez vous</h4><p id="fxText">Votre boutique de quartier, ouverte du mardi au samedi.</p><span class="fx-cta" id="fxCta">Réserver</span></div>
+<div class="fx-tiles"><div></div><div></div><div></div></div>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+</div>
+</div>
+<p class="fx-note">Exemple fictif : les textes, les couleurs et les fêtes s'adaptent à votre commerce.</p>
+</div>
+</div>
+</section>
 
 <!-- SERVICES -->
 <section id="services">
