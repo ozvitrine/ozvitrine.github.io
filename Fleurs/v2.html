@@ -24,7 +24,7 @@ try{Object.defineProperty(window,"ANIMATED",{get:()=>false,set(){},configurable:
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#f7f1ea;--cream2:#efe5d8;--ink:#1f2a22;--muted:#6b6a5e;--green:#1d3b2a;--green2:#2f5a40;--rose:#c8385a;--rose2:#f2b8c6;--gold:#c9a24a;--line:rgba(31,42,34,.12);
+:root{--cream:#f7f1ea;--cream2:#efe5d8;--ink:#1f2a22;--muted:#6b6a5e;--green:#12375e;--green2:#2d4e70;--tint:#12375e;--tintop:.42;--rose:#c8385a;--rose2:#f2b8c6;--gold:#c9a24a;--line:rgba(31,42,34,.12);
  --serif:Fraunces,Georgia,"Times New Roman",serif;--sans:Inter,"Segoe UI",system-ui,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -35,7 +35,8 @@ a{color:inherit}
 /* en-tête */
 #hdr{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .4s,box-shadow .4s}
 #hdr.solid{background:rgba(247,241,234,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
-#hdr .in{max-width:1280px;margin:0 auto;padding:0 4%;height:72px;display:flex;align-items:center;gap:22px}
+#hdr .in{max-width:1280px;margin:0 auto;padding:0 4%;height:88px;display:flex;align-items:center;gap:22px}
+.brand img{display:block;height:70px;width:auto}
 .brand{font-family:var(--serif);font-size:1.45rem;font-weight:600;text-decoration:none;letter-spacing:-.01em}
 .brand span{color:var(--rose);font-style:italic}
 .nav{margin-left:auto;display:flex;gap:24px;align-items:center}
@@ -50,6 +51,14 @@ a{color:inherit}
 .hph{position:absolute;overflow:hidden;clip-path:url(#fl);-webkit-clip-path:url(#fl);z-index:1}
 .halo{position:absolute;z-index:0;border-radius:50%;background:radial-gradient(circle,rgba(200,56,90,.28),rgba(200,56,90,0) 65%);pointer-events:none}
 .hph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:center}
+.tl,.occ-fix::before,.card .ph::after{content:"";position:absolute;inset:0;background:var(--tint);mix-blend-mode:color;opacity:var(--tintop);pointer-events:none;transition:opacity .6s,background .6s}
+.occ-fix::before{z-index:1}.occ-fix::after{z-index:1}
+.card:hover .ph::after{opacity:0}
+.hph img,.occ-fix img,.card .ph img{filter:saturate(var(--sat,.9)) contrast(1.03)}
+.filt{position:fixed;left:16px;bottom:44px;z-index:81;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px;font:600 .78rem var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.filt button{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.filt button.on{box-shadow:0 0 0 2px var(--ink)}
+@media(max-width:700px){.filt span{display:none}.filt{bottom:84px}}
 .hph .dim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,22,17,.72),rgba(15,22,17,.25) 60%,rgba(15,22,17,.1));opacity:0}
 .beat{z-index:2}.beat.lt{color:#fff}.beat.lt p.s{color:rgba(255,255,255,.85)}.beat.lt .k{color:#ffc2d1}.beat.lt h1 em,.beat.lt .t em{color:#ffc2d1}
 .beat{position:absolute;left:6%;top:50%;transform:translateY(-50%);max-width:560px;opacity:0}
@@ -153,14 +162,14 @@ footer a{color:var(--rose)}
 </style>
 </head>
 <body>
-<header id="hdr"><div class="in"><a class="brand" href="#">Monceau <span>Fleurs</span></a>
+<header id="hdr"><div class="in"><a class="brand" href="#"><img src="logo-monceau.png" alt="Monceau Fleurs" width="79" height="73"></a>
 <nav class="nav"><a href="#occasions">Occasions</a><a href="#bouquets">Bouquets</a><a href="#maison">La maison</a><a href="#services">Services</a><a class="cta" href="https://www.monceaufleurs.com/offrir-fleurs" target="_blank" rel="noopener">Commander</a></nav></div></header>
 <div id="cur" aria-hidden="true"></div>
 
 <section class="bloom" id="bloom" aria-label="Un bouquet qui éclot au défilement">
  <div class="stage">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="fl" clipPathUnits="objectBoundingBox"><ellipse cx=".5" cy=".265" rx=".13" ry=".235" transform="rotate(0 .5 .5)"/><ellipse cx=".5" cy=".265" rx=".13" ry=".235" transform="rotate(45 .5 .5)"/><ellipse cx=".5" cy=".265" rx=".13" ry=".235" transform="rotate(90 .5 .5)"/><ellipse cx=".5" cy=".265" rx=".13" ry=".235" transform="rotate(135 .5 .5)"/><ellipse cx=".5" cy=".265" rx=".13" ry=".235" transform="rotate(180 .5 .5)"/><ellipse cx=".5" cy=".265" rx=".13" ry=".235" transform="rotate(225 .5 .5)"/><ellipse cx=".5" cy=".265" rx=".13" ry=".235" transform="rotate(270 .5 .5)"/><ellipse cx=".5" cy=".265" rx=".13" ry=".235" transform="rotate(315 .5 .5)"/><circle cx=".5" cy=".5" r=".2"/></clipPath></svg><div class="halo" id="halo"></div>
-  <div class="hph" id="hph"><img src="https://images.unsplash.com/photo-1457089328109-e5d9bd499191?w=1800&h=1200&fit=crop&auto=format&q=75" alt="Un bouquet de fleurs fraîches aux couleurs riches" fetchpriority="high"><div class="dim" id="dim"></div></div>
+  <div class="hph" id="hph"><img src="https://images.unsplash.com/photo-1457089328109-e5d9bd499191?w=1800&h=1200&fit=crop&auto=format&q=75" alt="Un bouquet de fleurs fraîches aux couleurs riches" fetchpriority="high"><div class="tl"></div><div class="dim" id="dim"></div></div>
   <div class="beat" id="b0"><p class="k">Fleuriste depuis plus de 60 ans</p><h1>Offrir <em>des fleurs</em></h1><p class="s">Pour chaque occasion, un bouquet composé à la main par un artisan fleuriste.</p></div>
   <div class="beat lt" id="b1"><p class="k">Toutes les occasions</p><p class="t">Un anniversaire, un amour, <em>une naissance…</em></p><p class="s">… ou simplement l'envie de faire plaisir.</p></div>
   <div class="beat lt" id="b2"><p class="k">Livré en 24 h</p><p class="t">Fraîchement coupé, <em>livré demain.</em></p><div class="row"><a class="pill a" href="#bouquets">Choisir un bouquet</a><a class="pill b" href="#occasions">Par occasion</a></div></div>
@@ -211,6 +220,7 @@ footer a{color:var(--rose)}
 </div></div></section>
 
 <footer><p class="big">Offrir <em>des fleurs</em></p><p>Maquette de refonte non officielle réalisée par <a href="https://ozvitrine.github.io/Oz-Vitrine/" target="_blank" rel="noopener">Oz-Vitrine</a>, inspirée de la page « Offrir des fleurs » de monceaufleurs.com. Photos : Unsplash (licence libre).</p></footer>
+<div class="filt" role="group" aria-label="Filtre de couleur des photos"><span>Filtre photos</span><button type="button" data-t="#12375e" data-o=".42" class="on" style="background:#12375e" title="Bleu Monceau"></button><button type="button" data-t="#c8385a" data-o=".3" style="background:#c8385a" title="Rose"></button><button type="button" data-t="#b08a3c" data-o=".35" style="background:#b08a3c" title="Doré"></button><button type="button" data-t="#7a7a7a" data-o="0" style="background:conic-gradient(#e33,#fb3,#3c6,#39f,#c3c,#e33)" title="Couleurs d'origine"></button></div>
 <div class="ribbon">Maquette de refonte non officielle par Oz-Vitrine · Pour commander : <a href="https://www.monceaufleurs.com/offrir-fleurs" target="_blank" rel="noopener">monceaufleurs.com</a></div>
 
 <script>
@@ -308,6 +318,8 @@ $("#deco").innerHTML=`<g transform="translate(100 100) scale(1.6)">${F.pivoine("
 const cur=$("#cur");let mx=0,my=0,cxp=0,cyp=0;addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;cur.style.opacity=.55});
 document.addEventListener("pointerover",e=>cur.classList.toggle("big",!!e.target.closest("a,button,.card")));
 (function loop(){cxp+=(mx-cxp)*.18;cyp+=(my-cyp)*.18;cur.style.transform=`translate(${cxp}px,${cyp}px) rotate(${(mx-cxp)*.6}deg)`;requestAnimationFrame(loop)})();
+/* ---------- filtre de couleur des photos ---------- */
+$$(".filt button").forEach(b=>b.onclick=()=>{document.documentElement.style.setProperty("--tint",b.dataset.t);document.documentElement.style.setProperty("--tintop",b.dataset.o);document.documentElement.style.setProperty("--sat",b.dataset.o==="0"?1:.9);$$(".filt button").forEach(x=>x.classList.toggle("on",x===b))});
 /* ---------- défilement ---------- */
 function onScroll(){hero();occ();track();$("#hdr").classList.toggle("solid",scrollY>40)}
 addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",()=>{sizeTrack();onScroll()});onScroll();
