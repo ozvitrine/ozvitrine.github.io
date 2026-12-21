@@ -30,6 +30,8 @@ try{Object.defineProperty(window,"ANIMATED",{get:()=>false,set(){},configurable:
 html{scroll-behavior:smooth}
 body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
 a{color:inherit}
+/* bouton OFF : plus aucun effet de fête (section, guirlandes, particules, sélecteur) */
+.anim-off .n-lights,.anim-off .f-row-lights,.anim-off .f-fx,.anim-off #fetes,.anim-off .f-pick{display:none!important}
 .oz-anim{bottom:48px!important}.f-pick{bottom:48px!important}
 @media(max-width:900px){.oz-anim,.f-pick{bottom:92px!important}}
 .ribbon{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--green);color:#f7f1ea;font-size:.78rem;text-align:center;padding:7px 12px}
