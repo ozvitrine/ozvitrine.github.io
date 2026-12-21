@@ -47,7 +47,10 @@ a{color:inherit}
 /* accueil : le bouquet éclot au défilement */
 .bloom{height:380vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 62% 58%,#fbf6f0,var(--cream) 55%,var(--cream2))}
-#bq{position:absolute;right:2%;bottom:-4%;height:104%;width:auto;max-width:62%}
+.hph{position:absolute;overflow:hidden;border-radius:50%;box-shadow:0 30px 80px rgba(31,42,34,.25);z-index:1}
+.hph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:center}
+.hph .dim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,22,17,.72),rgba(15,22,17,.25) 60%,rgba(15,22,17,.1));opacity:0}
+.beat{z-index:2}.beat.lt{color:#fff}.beat.lt p.s{color:rgba(255,255,255,.85)}.beat.lt .k{color:#ffc2d1}.beat.lt h1 em,.beat.lt .t em{color:#ffc2d1}
 .beat{position:absolute;left:6%;top:50%;transform:translateY(-50%);max-width:560px;opacity:0}
 .beat .k{font:600 .74rem/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--rose)}
 .beat h1,.beat .t{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6.2vw,5.6rem);line-height:.98;letter-spacing:-.03em;margin-top:16px}
@@ -60,7 +63,7 @@ a{color:inherit}
 .cue{position:absolute;left:6%;bottom:6vh;font:600 .7rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
 .cue span{display:block;width:1px;height:40px;margin-top:10px;background:linear-gradient(var(--rose),transparent);animation:cue 1.8s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(max-width:800px){#bq{right:-18%;max-width:110%;height:78%;bottom:-2%;opacity:.95}.beat{top:16%;transform:none;right:6%}.beat h1,.beat .t{font-size:2.5rem}}
+@media(max-width:800px){.beat{top:16%;transform:none;right:6%}.beat h1,.beat .t{font-size:2.5rem}}
 /* sections */
 section.sec{padding:120px 4%}
 .wrap{max-width:1280px;margin:0 auto}
@@ -76,7 +79,9 @@ section.sec{padding:120px 4%}
 /* occasions : colonne fixe + liste */
 .occ{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}
 .occ-fix{position:sticky;top:14vh;height:72vh;border-radius:28px;overflow:hidden;background:var(--c1,#f2b8c6);transition:background .7s}
-.occ-fix svg{position:absolute;inset:0;width:100%;height:100%}
+.occ-fix img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s,transform 1.4s cubic-bezier(.2,.7,.1,1)}
+.occ-fix img.off{opacity:0;transform:scale(1.08)}
+.occ-fix::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.45))}.occ-fix .lab{z-index:2}
 .occ-fix .lab{position:absolute;left:28px;bottom:26px;right:28px;color:#fff;font-family:var(--serif);font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1;text-shadow:0 2px 20px rgba(0,0,0,.25)}
 .occ-fix .lab small{display:block;font:600 .72rem/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;margin-bottom:10px;opacity:.9}
 .occ-list{display:flex;flex-direction:column}
@@ -105,8 +110,8 @@ section.sec{padding:120px 4%}
 .card{flex:none;width:clamp(260px,24vw,340px);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(31,42,34,.08);transition:transform .4s,box-shadow .4s}
 .card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 30px 60px rgba(31,42,34,.14)}
 .card .ph{aspect-ratio:4/4.6;position:relative;overflow:hidden}
-.card .ph svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.1,1)}
-.card:hover .ph svg{transform:scale(1.07) rotate(2deg)}
+.card .ph{background:var(--cream2)}.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+.card:hover .ph img{transform:scale(1.08)}
 .card .tag{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.9);font:700 .68rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px;color:var(--green)}
 .card .bd{padding:18px 20px 22px}
 .card h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.15}
@@ -153,10 +158,10 @@ footer a{color:var(--rose)}
 
 <section class="bloom" id="bloom" aria-label="Un bouquet qui éclot au défilement">
  <div class="stage">
-  <svg id="bq" viewBox="0 0 600 800" aria-hidden="true"></svg>
+  <div class="hph" id="hph"><img src="https://images.unsplash.com/photo-1457089328109-e5d9bd499191?w=1800&h=1200&fit=crop&auto=format&q=75" alt="Un bouquet de fleurs fraîches aux couleurs riches" fetchpriority="high"><div class="dim" id="dim"></div></div>
   <div class="beat" id="b0"><p class="k">Fleuriste depuis plus de 60 ans</p><h1>Offrir <em>des fleurs</em></h1><p class="s">Pour chaque occasion, un bouquet composé à la main par un artisan fleuriste.</p></div>
-  <div class="beat" id="b1"><p class="k">Toutes les occasions</p><p class="t">Un anniversaire, un amour, <em>une naissance…</em></p><p class="s">… ou simplement l'envie de faire plaisir.</p></div>
-  <div class="beat" id="b2"><p class="k">Livré en 24 h</p><p class="t">Fraîchement coupé, <em>livré demain.</em></p><div class="row"><a class="pill a" href="#bouquets">Choisir un bouquet</a><a class="pill b" href="#occasions">Par occasion</a></div></div>
+  <div class="beat lt" id="b1"><p class="k">Toutes les occasions</p><p class="t">Un anniversaire, un amour, <em>une naissance…</em></p><p class="s">… ou simplement l'envie de faire plaisir.</p></div>
+  <div class="beat lt" id="b2"><p class="k">Livré en 24 h</p><p class="t">Fraîchement coupé, <em>livré demain.</em></p><div class="row"><a class="pill a" href="#bouquets">Choisir un bouquet</a><a class="pill b" href="#occasions">Par occasion</a></div></div>
   <div class="cue" id="cue">Faites défiler<span></span></div>
  </div>
 </section>
@@ -164,7 +169,7 @@ footer a{color:var(--rose)}
 <section class="sec" id="occasions"><div class="wrap">
  <p class="kick rv">Par occasion</p><h2 class="h2 split">Le bon bouquet, <em>au bon moment</em></h2>
  <div class="occ" style="margin-top:50px">
-  <div class="occ-fix" id="occFix"><svg id="occSvg" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="lab" id="occLab"><small>Occasion</small>Anniversaire</div></div>
+  <div class="occ-fix" id="occFix"><img id="occA" alt=""><img id="occB" class="off" alt=""><div class="lab" id="occLab"><small>Occasion</small>Anniversaire</div></div>
   <div class="occ-list" id="occList"></div>
  </div>
 </div></section>
@@ -203,7 +208,7 @@ footer a{color:var(--rose)}
  <ul><li><b>Téléphone</b>01 80 00 20 33</li><li><b>E-mail</b>service.consommateurs@monceaufleurs.com</li><li><b>Commander</b><a href="https://www.monceaufleurs.com/offrir-fleurs" target="_blank" rel="noopener" style="color:#fff">monceaufleurs.com ↗</a></li></ul>
 </div></div></section>
 
-<footer><p class="big">Offrir <em>des fleurs</em></p><p>Maquette de refonte non officielle réalisée par <a href="https://ozvitrine.github.io/Oz-Vitrine/" target="_blank" rel="noopener">Oz-Vitrine</a>, inspirée de la page « Offrir des fleurs » de monceaufleurs.com. Illustrations dessinées pour la maquette.</p></footer>
+<footer><p class="big">Offrir <em>des fleurs</em></p><p>Maquette de refonte non officielle réalisée par <a href="https://ozvitrine.github.io/Oz-Vitrine/" target="_blank" rel="noopener">Oz-Vitrine</a>, inspirée de la page « Offrir des fleurs » de monceaufleurs.com. Photos : Unsplash (licence libre).</p></footer>
 <div class="ribbon">Maquette de refonte non officielle par Oz-Vitrine · Pour commander : <a href="https://www.monceaufleurs.com/offrir-fleurs" target="_blank" rel="noopener">monceaufleurs.com</a></div>
 
 <script>
@@ -230,37 +235,31 @@ function bouquetSVG(pal,kinds,n=7,vb=[400,460],bg){seed=pal.join("").length*97+n
  pos.push([cx,cy-50]);pos.push([cx-50,cy-30]);pos.push([cx+50,cy-30]);
  pos.forEach(([x,y],i)=>{const k=kinds[i%kinds.length],c=pal[i%2],sc=.8+rnd()*.5;s+=`<g transform="translate(${x} ${y}) scale(${sc}) rotate(${(rnd()-.5)*40})">${F[k](c,pal[2])}</g>`});
  return s}
-/* ---------- accueil : bouquet qui pousse et éclot ---------- */
-const BQ=[ // x, y de la fleur, type, couleur, couleur 2, ordre
- [300,250,"pivoine","#e7768f","#f7c3cf",.10],[215,300,"rose","#c8385a","#e9839b",.16],[390,300,"rose","#d24d6a","#f2a6b8",.20],[255,190,"tulipe","#f39c7a","#f8c2a8",.26],
- [350,180,"marguerite","#ffffff","#f3c44e",.30],[160,230,"lys","#fbe3e8","#f0b3c0",.36],[440,230,"orchidee","#c9a0dc","#8e4fa8",.40],[300,130,"rose","#e7768f","#f7c3cf",.46],
- [195,380,"marguerite","#ffffff","#f3c44e",.50],[410,380,"tulipe","#e2566f","#f2a6b8",.54],[300,350,"pivoine","#f2a6b8","#fbe3e8",.58]];
-(function(){const g=$("#bq");let s=`<g id="stems" fill="none" stroke="#4f7d55" stroke-width="7" stroke-linecap="round">`;
- BQ.forEach(([x,y],i)=>{s+=`<path pathLength="1" d="M${290+i*2} 800 Q${(300+x)/2} ${560} ${x} ${y}" style="stroke-dasharray:1;stroke-dashoffset:1"/>`});s+=`</g><g id="leaves">`;
- [[240,560,-150],[330,600,-30],[270,480,-160],[350,500,-20],[220,640,-170],[360,660,-10]].forEach(([x,y,a],i)=>s+=`<g class="lf" data-i="${i}" transform="translate(${x} ${y}) rotate(${a}) scale(0)">${leaf(0,0,0,2.2,i%2?"#3f7a4e":"#5c9a68")}</g>`);
- s+=`</g><g id="heads">`;BQ.forEach(([x,y,k,c,c2])=>{s+=`<g transform="translate(${x} ${y})"><g class="hd" transform="scale(0)">${F[k](c,c2)}</g></g>`});
- s+=`</g><g id="ribbon" opacity="0"><path d="M262 640q38 18 76 0l-8 40q-30 12-60 0z" fill="#c8385a"/><path d="M300 650l-40 70M300 650l36 74" stroke="#c8385a" stroke-width="10" stroke-linecap="round"/></g>`;g.innerHTML=s})();
-const stems=$$("#stems path"),heads=$$("#heads .hd"),lfs=$$("#leaves .lf"),rib=$("#ribbon"),beats=[$("#b0"),$("#b1"),$("#b2")];
-function hero(){const r=$("#bloom").getBoundingClientRect(),p=clamp(-r.top/($("#bloom").offsetHeight-innerHeight));
- stems.forEach((s,i)=>s.style.strokeDashoffset=1-ease(clamp((p+.06-BQ[i][5]*.55)/.28)));
- lfs.forEach((l,i)=>{const t=ease(clamp((p-.04-i*.04)/.2)),[x,y,a]=[[240,560,-150],[330,600,-30],[270,480,-160],[350,500,-20],[220,640,-170],[360,660,-10]][i];l.setAttribute("transform",`translate(${x} ${y}) rotate(${a}) scale(${t})`)});
- heads.forEach((h,i)=>{const t=clamp((p-BQ[i][5]*.9-.08)/.22),e=t<1?1-Math.pow(1-t,3)*Math.cos(t*4):1;h.setAttribute("transform",`scale(${Math.max(0,e)}) rotate(${(1-t)*-60})`)});
- rib.setAttribute("opacity",clamp((p-.72)/.1));
- const W=[[0,.28],[.34,.62],[.68,1.01]];beats.forEach((b,i)=>{const[a,z]=W[i],o=(i===0?1:clamp((p-a)/.06))*(i===2?1:clamp((z-p)/.06));b.style.opacity=o;b.style.transform=(innerWidth>800?"translateY(-50%) ":"")+`translateY(${(1-o)*24}px)`});
+/* ---------- photos libres (Unsplash) ---------- */
+const IMG=(id,w,h)=>`https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format&q=75`;
+/* ---------- accueil : la photo s'ouvre au défilement ---------- */
+const hph=$("#hph"),himg=hph.querySelector("img"),dim=$("#dim"),beats=[$("#b0"),$("#b1"),$("#b2")];
+function hero(){const r=$("#bloom").getBoundingClientRect(),p=clamp(-r.top/($("#bloom").offsetHeight-innerHeight)),W=innerWidth,H=innerHeight,mob=W<=800;
+ const s0=mob?Math.min(W*.78,H*.42):Math.min(W*.36,H*.66),x0=mob?(W-s0)/2:W*.93-s0,y0=mob?H*.5:(H-s0)/2+H*.03,e=ease(clamp((p-.2)/.32));
+ const x=x0*(1-e),y=y0*(1-e),w=s0+(W-s0)*e,h=s0+(H-s0)*e;
+ hph.style.left=x+"px";hph.style.top=y+"px";hph.style.width=w+"px";hph.style.height=h+"px";hph.style.borderRadius=(1-e)*50+"%";
+ himg.style.transform=`scale(${1.25-.25*e+.04*Math.sin(p*3)}) rotate(${(1-e)*-6}deg)`;dim.style.opacity=clamp((p-.36)/.12);
+ const Wn=[[0,.2],[.42,.66],[.72,1.01]];beats.forEach((b,i)=>{const[a,z]=Wn[i],o=(i===0?1:clamp((p-a)/.06))*(i===2?1:clamp((z-p)/.06));b.style.opacity=o;b.style.transform=(W>800?"translateY(-50%) ":"")+`translateY(${(1-o)*24}px)`});
  $("#cue").style.opacity=1-clamp(p*12)}
 /* ---------- occasions ---------- */
 const OCC=[
- ["Anniversaire","Des couleurs vives pour souffler les bougies : bouquets colorés, coffrets gourmands, champagne.",["#f39c7a","#f3c44e","#fff3d6","#f6b48f"],["marguerite","tulipe","rose"]],
- ["Amour","Roses rouges, brassées et bouquets passion : pour dire « je t'aime » sans un mot.",["#c8385a","#e2566f","#f7c3cf","#9e1f3d"],["rose","rose","pivoine"]],
- ["Naissance","Des tons tendres et pastel pour accueillir un nouveau-né.",["#f7c3cf","#c9dff0","#fff","#a9c9e4"],["pivoine","marguerite","gypso"]],
- ["Mariage","Bouquets de mariée, roses blanches et compositions pour le grand jour.",["#ffffff","#f4ece0","#e9d6b5","#c9b08a"],["rose","lys","pivoine"]],
- ["Pour le plaisir","Sans raison, juste pour faire plaisir : le bouquet du fleuriste, de saison.",["#c9a0dc","#f39c7a","#fde7a8","#8e6bb0"],["orchidee","tulipe","marguerite"]],
- ["Deuil","Des compositions sobres et respectueuses pour accompagner un dernier hommage.",["#ffffff","#e8ecef","#b9c6c0","#5d6f66"],["lys","rose","lys"]]
+ ["Anniversaire","Des couleurs vives pour souffler les bougies : bouquets colorés, coffrets gourmands, champagne.","1589100534833-475e31a17b4e",["#f39c7a","#f3c44e","#fff3d6","#f6b48f"],["marguerite","tulipe","rose"]],
+ ["Amour","Roses rouges, brassées et bouquets passion : pour dire « je t'aime » sans un mot.","1730749387748-79e6d50a269c",["#c8385a","#e2566f","#f7c3cf","#9e1f3d"],["rose","rose","pivoine"]],
+ ["Naissance","Des tons tendres et pastel pour accueillir un nouveau-né.","1746309135627-8efcc760d0f8",["#f7c3cf","#c9dff0","#fff","#a9c9e4"],["pivoine","marguerite","gypso"]],
+ ["Mariage","Bouquets de mariée, roses blanches et compositions pour le grand jour.","1521543832500-49e69fb2bea2",["#ffffff","#f4ece0","#e9d6b5","#c9b08a"],["rose","lys","pivoine"]],
+ ["Pour le plaisir","Sans raison, juste pour faire plaisir : le bouquet du fleuriste, de saison.","1575311806535-2e4a77631f41",["#c9a0dc","#f39c7a","#fde7a8","#8e6bb0"],["orchidee","tulipe","marguerite"]],
+ ["Deuil","Des compositions sobres et respectueuses pour accompagner un dernier hommage.","1631407779166-86952be9dbd7",["#ffffff","#e8ecef","#b9c6c0","#5d6f66"],["lys","rose","lys"]]
 ];
 $("#occList").innerHTML=OCC.map(([t,d],i)=>`<div class="oc" data-i="${i}"><span class="n">0${i+1} / 0${OCC.length}</span><h3>${t}</h3><p>${d}</p><a href="${SHOP}" target="_blank" rel="noopener">Voir les bouquets ${t.toLowerCase()==="pour le plaisir"?"plaisir":t.toLowerCase()} →</a></div>`).join("");
-let curOcc=-1;function setOcc(i){if(i===curOcc)return;curOcc=i;const[t,,pal,k]=OCC[i];$("#occFix").style.setProperty("--c1",pal[3]);
- $("#occSvg").innerHTML=bouquetSVG(pal,k,9,[400,520],pal[3]);$("#occLab").innerHTML=`<small>Occasion</small>${t}`;
- $$(".oc").forEach((o,j)=>o.classList.toggle("on",j===i));const hs=$$("#occSvg g[transform*=scale]");hs.forEach((h,j)=>{h.style.transition="none";h.style.opacity=0;h.style.transformBox="fill-box";h.style.transformOrigin="center";h.style.scale="0";requestAnimationFrame(()=>{h.style.transition=`opacity .5s ${j*.05}s, scale .7s cubic-bezier(.3,1.6,.5,1) ${j*.05}s`;h.style.opacity=1;h.style.scale="1"})})}
+let curOcc=-1,front=$("#occA"),back=$("#occB");
+OCC.forEach(o=>{const im=new Image();im.src=IMG(o[2],900,1100)});
+function setOcc(i){if(i===curOcc)return;curOcc=i;const[t,,ph]=OCC[i];back.src=IMG(ph,900,1100);back.alt=t;back.classList.remove("off");front.classList.add("off");[front,back]=[back,front];
+ $("#occLab").innerHTML=`<small>Occasion</small>${t}`;$$(".oc").forEach((o,j)=>o.classList.toggle("on",j===i))}
 function occ(){const m=innerHeight*.5;let best=0,bd=1e9;$$(".oc").forEach((o,i)=>{const r=o.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-m);if(d<bd){bd=d;best=i}});setOcc(best)}
 /* ---------- bandeau ---------- */
 const NOMS=["Vivaldi","Ravel","Debussy","Rossini","Berlioz","Louvre","Montmartre","Opéra","Carrousel","Dalida","Cassini","Massena","Symphonie"];
@@ -268,27 +267,27 @@ $("#marq").innerHTML=[...NOMS,...NOMS].map(n=>`<span>${n}</span>`).join("");
 /* ---------- piste des bouquets ---------- */
 const P={rouge:["#c8385a","#9e1f3d","#f2a6b8","#f6dde2"],rose:["#e7768f","#f7c3cf","#fbe3e8","#fdeef1"],blanc:["#ffffff","#f4ece0","#d9e7d8","#e8efe6"],colore:["#f39c7a","#f3c44e","#c9a0dc","#fdf0dc"],pastel:["#f7c3cf","#c9dff0","#fde7a8","#f3eef7"],orange:["#f39c7a","#f6b48f","#fde0c8","#fff1e4"],orchid:["#c9a0dc","#ffffff","#8e4fa8","#efe6f5"]};
 const PROD=[
- ["Bouquets","Bouquet Symphonie","Une composition généreuse aux tons harmonieux.",P.colore,["pivoine","rose","marguerite"]],
- ["Bouquets","Vivaldi","Bouquet de fleurs de saison, frais et lumineux.",P.colore,["tulipe","marguerite","rose"]],
- ["Bouquets","Ravel","Des fleurs délicates aux couleurs douces.",P.pastel,["pivoine","rose"]],
- ["Bouquets","Debussy","Un bouquet poétique, tout en légèreté.",P.pastel,["marguerite","tulipe","gypso"]],
- ["Bouquets","Berlioz","Un bouquet coloré plein de caractère.",P.orange,["tulipe","rose","marguerite"]],
- ["Bouquets","Bouquet du fleuriste coloré","Composé par votre artisan avec les fleurs du jour.",P.colore,["rose","tulipe","orchidee"]],
- ["Roses","Brassée de roses rouges","La déclaration la plus classique.",P.rouge,["rose"]],
- ["Roses","Brassée de roses roses","Tendre et romantique.",P.rose,["rose"]],
- ["Roses","Brassée de roses blanches","Pure et élégante.",P.blanc,["rose"]],
- ["Roses","Montmartre","Bouquet d'amour, roses et douceur.",P.rouge,["rose","pivoine"]],
- ["Roses","Opéra","Roses rouges et œillets, un grand classique.",P.rouge,["rose","pivoine"]],
- ["Lys & plantes","Brassée de lys blancs","Un parfum intense et une grande élégance.",P.blanc,["lys"]],
- ["Lys & plantes","Brassée de lys orange","Une touche solaire.",P.orange,["lys"]],
- ["Lys & plantes","Orchidée 2 tiges rose","Une plante raffinée qui dure.",P.orchid,["orchidee"]],
- ["Cadeaux","Bouquet & oursons guimauve","Le bouquet du fleuriste et son coffret gourmand.",P.pastel,["rose","marguerite"]],
- ["Cadeaux","L'abonnement de fleurs","Des fleurs fraîches livrées régulièrement.",P.colore,["tulipe","rose","marguerite"]]
+ ["Bouquets","Bouquet Symphonie","1572454591674-2739f30d8c40","Une composition généreuse aux tons harmonieux.",P.colore,["pivoine","rose","marguerite"]],
+ ["Bouquets","Vivaldi","1778101410311-6cca527142d6","Bouquet de fleurs de saison, frais et lumineux.",P.colore,["tulipe","marguerite","rose"]],
+ ["Bouquets","Ravel","1623406795110-99f1c4325084","Des fleurs délicates aux couleurs douces.",P.pastel,["pivoine","rose"]],
+ ["Bouquets","Debussy","1511201173873-c327e63eb6c4","Un bouquet poétique, tout en légèreté.",P.pastel,["marguerite","tulipe","gypso"]],
+ ["Bouquets","Berlioz","1558879787-4c4aea1fbb83","Un bouquet coloré plein de caractère.",P.orange,["tulipe","rose","marguerite"]],
+ ["Bouquets","Bouquet du fleuriste coloré","1523693916903-027d144a2b7d","Composé par votre artisan avec les fleurs du jour.",P.colore,["rose","tulipe","orchidee"]],
+ ["Roses","Brassée de roses rouges","1767824122857-9a1521db58d3","La déclaration la plus classique.",P.rouge,["rose"]],
+ ["Roses","Brassée de roses roses","1680563094046-5d846e2c59d1","Tendre et romantique.",P.rose,["rose"]],
+ ["Roses","Brassée de roses blanches","1717785386175-dfeb8237a4e7","Pure et élégante.",P.blanc,["rose"]],
+ ["Roses","Montmartre","1787235492878-a79359560331","Bouquet d'amour, roses et douceur.",P.rouge,["rose","pivoine"]],
+ ["Roses","Opéra","1589095181425-c038b3871b6a","Roses rouges et œillets, un grand classique.",P.rouge,["rose","pivoine"]],
+ ["Lys & plantes","Brassée de lys blancs","1567428051128-5f09a0200655","Un parfum intense et une grande élégance.",P.blanc,["lys"]],
+ ["Lys & plantes","Brassée de lys orange","1559667238-551905fa2efe","Une touche solaire.",P.orange,["lys"]],
+ ["Lys & plantes","Orchidée 2 tiges rose","1611850916723-9a5f14e9e20e","Une plante raffinée qui dure.",P.orchid,["orchidee"]],
+ ["Cadeaux","Bouquet & oursons guimauve","1584972720792-5477c604d033","Le bouquet du fleuriste et son coffret gourmand.",P.pastel,["rose","marguerite"]],
+ ["Cadeaux","L'abonnement de fleurs","1586968295564-92fd7572718b","Des fleurs fraîches livrées régulièrement.",P.colore,["tulipe","rose","marguerite"]]
 ];
 const CATS=["Tout",...new Set(PROD.map(p=>p[0]))];
 $("#tabs").innerHTML=CATS.map((c,i)=>`<button type="button" class="${i?"":"on"}" data-c="${c}">${c}</button>`).join("");
 function renderTrack(cat){const L=PROD.filter(p=>cat==="Tout"||p[0]===cat);
- $("#track").innerHTML=L.map(([c,t,d,pal,k],i)=>`<article class="card"><div class="ph"><svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice">${bouquetSVG(pal,k,7,[400,460])}</svg><span class="tag">${c}</span></div><div class="bd"><h3>${t}</h3><p>${d}</p><a href="${SHOP}" target="_blank" rel="noopener">Voir le bouquet →</a></div></article>`).join("");
+ $("#track").innerHTML=L.map(([c,t,ph,d],i)=>`<article class="card"><div class="ph"><img src="${IMG(ph,600,700)}" alt="${t}" loading="${i<5?"eager":"lazy"}"><span class="tag">${c}</span></div><div class="bd"><h3>${t}</h3><p>${d}</p><a href="${SHOP}" target="_blank" rel="noopener">Voir le bouquet →</a></div></article>`).join("");
  sizeTrack()}
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("#tabs button").forEach(x=>x.classList.toggle("on",x===b));renderTrack(b.dataset.c);const s=$("#bouquets");scrollTo({top:s.offsetTop,behavior:"smooth"})};
 let maxX=0;function sizeTrack(){const t=$("#track");maxX=Math.max(0,t.scrollWidth-innerWidth);$("#bouquets").style.setProperty("--th",(innerHeight+maxX*1.1)+"px");track()}
@@ -306,7 +305,7 @@ const cur=$("#cur");let mx=0,my=0,cxp=0,cyp=0;addEventListener("pointermove",e=>
 document.addEventListener("pointerover",e=>cur.classList.toggle("big",!!e.target.closest("a,button,.card")));
 (function loop(){cxp+=(mx-cxp)*.18;cyp+=(my-cyp)*.18;cur.style.transform=`translate(${cxp}px,${cyp}px) rotate(${(mx-cxp)*.6}deg)`;requestAnimationFrame(loop)})();
 /* ---------- défilement ---------- */
-function onScroll(){hero();occ();track();$("#hdr").classList.toggle("solid",scrollY>innerHeight*.5)}
+function onScroll(){hero();occ();track();$("#hdr").classList.toggle("solid",scrollY>40)}
 addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",()=>{sizeTrack();onScroll()});onScroll();
 </script>
 <script>(()=>{const off=!!window.__ANIM_OFF,b=document.createElement("button");b.type="button";b.className="oz-anim";
