@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Bus Anglais - Choisis ta ligne</title>
+<meta name="description" content="Jeu gratuit pour apprendre l'anglais du CE2 au CM2 : trois lignes de bus pour 8, 9 et 10 ans, avec les voix.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#58c1f5,#101c4a);--ink:light-dark(#14213d,#f3f5ff);--road:light-dark(#343a4b,#171a26)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--road);color:#fff;font:17px/1.5 Lexend,"Trebuchet MS",sans-serif}
+header{background:var(--sky);color:var(--ink);padding:30px 18px 26px;border-bottom:14px solid light-dark(#dfe4ee,#4a5170)}
+header>div,main{max-width:1080px;margin:auto}
+h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.08;font-weight:800}header p{margin:8px 0 0;max-width:38em}
+main{padding:0 18px 30px}
+.lane{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:18px 40px;align-items:center;color:#fff;text-decoration:none;padding:22px 0;border-bottom:6px dashed #ffffff8c}
+.lane:last-of-type{border:0}.lane svg{width:100%;height:auto;transition:transform .5s}
+.lane:hover svg,.lane:focus-visible svg{transform:translateX(14px)}
+.lane:focus-visible{outline:4px solid #ffd23f;outline-offset:-4px}
+.txt,.txt>*{display:block}.txt strong{font-size:clamp(28px,4.5vw,40px);line-height:1.1;font-weight:800;color:#ffd23f}.txt b{font-weight:600;margin:6px 0 2px}.txt .st{margin-top:8px;font-weight:600}
+footer{max-width:1080px;margin:auto;padding:0 18px 36px;font-size:14px}
+@media(max-width:620px){.lane{grid-template-columns:minmax(0,1fr);gap:8px}.lane svg{max-width:290px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="bus"><ellipse cx="505" cy="358" rx="250" ry="8" fill="#000" opacity=".3"/><g class="body">
+      <path fill="var(--b1)" d="M262 78q0-26 26-26h420q34 0 38 34l10 120v118q0 12-12 12H274q-12 0-12-12z"/>
+      <path fill="var(--b2)" d="M262 290h494v34q0 12-12 12H274q-12 0-12-12z"/>
+      <path fill="var(--b3)" d="M288 52h420q18 0 28 10H270q7-10 18-10z"/>
+      <path fill="#fff4d6" d="M262 172h492l2 14H262z"/>
+      <rect x="280" y="194" width="230" height="30" rx="5" fill="#14161f"/>
+      <g fill="#bfe9ff"><rect x="280" y="234" width="70" height="48" rx="7"/><rect x="360" y="234" width="70" height="48" rx="7"/><rect x="440" y="234" width="70" height="48" rx="7"/><path d="M690 196h56l8 78q0 8-8 8h-56z"/></g>
+      <rect x="530" y="194" width="70" height="136" rx="6" fill="var(--b4)"/><path fill="#bfe9ff" d="M536 200h27v112h-27zM567 200h27v112h-27z"/>
+      <rect x="616" y="196" width="60" height="86" rx="7" fill="#bfe9ff"/>
+      <circle cx="744" cy="306" r="9" fill="#ffe89a"/>
+      <rect x="280" y="86" width="40" height="66" rx="7" fill="#bfe9ff"/><rect x="326" y="86" width="40" height="66" rx="7" fill="#bfe9ff"/><rect x="372" y="86" width="40" height="66" rx="7" fill="#bfe9ff"/><rect x="418" y="86" width="40" height="66" rx="7" fill="#bfe9ff"/><rect x="464" y="86" width="40" height="66" rx="7" fill="#bfe9ff"/><rect x="510" y="86" width="40" height="66" rx="7" fill="#bfe9ff"/><rect x="556" y="86" width="40" height="66" rx="7" fill="#bfe9ff"/><rect x="602" y="86" width="40" height="66" rx="7" fill="#bfe9ff"/><rect x="648" y="86" width="40" height="66" rx="7" fill="#bfe9ff"/><rect x="694" y="86" width="40" height="66" rx="7" fill="#bfe9ff"/>
+    </g>
+    <g class="wheel"><circle cx="350" cy="332" r="30" fill="#14161f"/><circle cx="350" cy="332" r="14" fill="#cfd6e4"/><path d="M350 320v24M338 332h24" stroke="#6b7488" stroke-width="4"/></g>
+    <g class="wheel"><circle cx="680" cy="332" r="30" fill="#14161f"/><circle cx="680" cy="332" r="14" fill="#cfd6e4"/><path d="M680 320v24M668 332h24" stroke="#6b7488" stroke-width="4"/></g>
+  </g></defs></svg>
+<header><div><h1>Le Bus Anglais</h1><p>Choisis ta ligne selon ton âge. Si c'est trop facile ou trop difficile, change de bus quand tu veux : tes étoiles restent sur chaque ligne.</p></div></header>
+<main>
+<a class="lane" href="../8-ans/" style="--b1:#1a5fc7;--b2:#124489;--b3:#4d8df0;--b4:#0c2e60">
+  <svg viewBox="245 45 540 325" aria-hidden="true"><use href="#bus"/><text x="395" y="216" text-anchor="middle" font-size="20" font-weight="800" fill="#ffd23f" font-family="Lexend,sans-serif">Ligne 8</text></svg>
+  <span class="txt"><strong>Ligne 8 Ans</strong><b>CE2 : 80 mots et 40 petites phrases</b><span>Bonjour, les couleurs, les animaux, la famille… On complète des mots courts.</span><span class="st" data-k="bus-anglais-8-v1"></span></span>
+</a>
+<a class="lane" href="../" style="--b1:#d3202b;--b2:#a9121d;--b3:#f5525b;--b4:#7d0c15">
+  <svg viewBox="245 45 540 325" aria-hidden="true"><use href="#bus"/><text x="395" y="216" text-anchor="middle" font-size="20" font-weight="800" fill="#ffd23f" font-family="Lexend,sans-serif">Ligne 9</text></svg>
+  <span class="txt"><strong>Ligne 9 Ans</strong><b>CM1 : 100 mots et 50 phrases</b><span>Le corps, les vêtements, la météo… On écrit les mots lettre par lettre.</span><span class="st" data-k="bus-anglais-v1"></span></span>
+</a>
+<a class="lane" href="../10-ans/" style="--b1:#7a2fb5;--b2:#551c84;--b3:#a45fdc;--b4:#391059">
+  <svg viewBox="245 45 540 325" aria-hidden="true"><use href="#bus"/><text x="395" y="216" text-anchor="middle" font-size="20" font-weight="800" fill="#ffd23f" font-family="Lexend,sans-serif">Ligne 10</text></svg>
+  <span class="txt"><strong>Ligne 10 Ans</strong><b>CM2 : 120 mots et 60 phrases</b><span>L'heure, la ville, les transports… On écrit sous la dictée et on pose des questions.</span><span class="st" data-k="bus-anglais-10-v1"></span></span>
+</a>
+</main>
+<footer>Voix de synthèse : Jenny (Dioco), Kokoro et Alba (Université d'Édimbourg, CC BY 4.0).</footer>
+<script>
+document.querySelectorAll('.st').forEach(e=>{let n=0;try{const d=JSON.parse(localStorage.getItem(e.dataset.k)||'{}');for(const k in d.stars||{})n+=d.stars[k].reduce((a,b)=>a+b,0)}catch(x){}
+e.textContent=n?`★ ${n} étoile${n>1?'s':''} sur 40`:'Pas encore commencé'});
+</script>
+</body>
+</html>
