@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Le Bus Anglais - Choisis ta ligne</title>
-<meta name="description" content="Jeu gratuit pour apprendre l'anglais du CE2 au CM2 : trois lignes de bus pour 8, 9 et 10 ans, avec les voix.">
+<meta name="description" content="Jeu gratuit pour apprendre l'anglais du CP à la 6e : six lignes de bus de 6 à 11 ans, avec les voix.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
 <style>
@@ -42,6 +42,14 @@ footer{max-width:1080px;margin:auto;padding:0 18px 36px;font-size:14px}
   </g></defs></svg>
 <header><div><h1>Le Bus Anglais</h1><p>Choisis ta ligne selon ton âge. Si c'est trop facile ou trop difficile, change de bus quand tu veux : tes étoiles restent sur chaque ligne.</p></div></header>
 <main>
+<a class="lane" href="../6-ans/" style="--b1:#17803f;--b2:#0f5c2c;--b3:#49b06e;--b4:#093a1b">
+  <svg viewBox="245 45 540 325" aria-hidden="true"><use href="#bus"/><text x="395" y="216" text-anchor="middle" font-size="20" font-weight="800" fill="#ffd23f" font-family="Lexend,sans-serif">Ligne 6</text></svg>
+  <span class="txt"><strong>Ligne 6 Ans</strong><b>CP : 50 premiers mots</b><span>Rien à lire ni à écrire : les consignes sont dites en français. On écoute, on touche les images, on cherche les paires.</span><span class="st" data-k="bus-anglais-6-v1"></span></span>
+</a>
+<a class="lane" href="../7-ans/" style="--b1:#c4540a;--b2:#8f3b04;--b3:#f08a3c;--b4:#5c2502">
+  <svg viewBox="245 45 540 325" aria-hidden="true"><use href="#bus"/><text x="395" y="216" text-anchor="middle" font-size="20" font-weight="800" fill="#ffd23f" font-family="Lexend,sans-serif">Ligne 7</text></svg>
+  <span class="txt"><strong>Ligne 7 Ans</strong><b>CE1 : 70 mots et 30 petites phrases</b><span>On écoute, on trouve le mot écrit et on construit des phrases très courtes.</span><span class="st" data-k="bus-anglais-7-v1"></span></span>
+</a>
 <a class="lane" href="../8-ans/" style="--b1:#1a5fc7;--b2:#124489;--b3:#4d8df0;--b4:#0c2e60">
   <svg viewBox="245 45 540 325" aria-hidden="true"><use href="#bus"/><text x="395" y="216" text-anchor="middle" font-size="20" font-weight="800" fill="#ffd23f" font-family="Lexend,sans-serif">Ligne 8</text></svg>
   <span class="txt"><strong>Ligne 8 Ans</strong><b>CE2 : 80 mots et 40 petites phrases</b><span>Bonjour, les couleurs, les animaux, la famille… On complète des mots courts.</span><span class="st" data-k="bus-anglais-8-v1"></span></span>
@@ -54,8 +62,12 @@ footer{max-width:1080px;margin:auto;padding:0 18px 36px;font-size:14px}
   <svg viewBox="245 45 540 325" aria-hidden="true"><use href="#bus"/><text x="395" y="216" text-anchor="middle" font-size="20" font-weight="800" fill="#ffd23f" font-family="Lexend,sans-serif">Ligne 10</text></svg>
   <span class="txt"><strong>Ligne 10 Ans</strong><b>CM2 : 120 mots et 60 phrases</b><span>L'heure, la ville, les transports… On écrit sous la dictée et on pose des questions.</span><span class="st" data-k="bus-anglais-10-v1"></span></span>
 </a>
+<a class="lane" href="../11-ans/" style="--b1:#b81f6e;--b2:#84124d;--b3:#e05c9f;--b4:#540a30">
+  <svg viewBox="245 45 540 325" aria-hidden="true"><use href="#bus"/><text x="395" y="216" text-anchor="middle" font-size="20" font-weight="800" fill="#ffd23f" font-family="Lexend,sans-serif">Ligne 11</text></svg>
+  <span class="txt"><strong>Ligne 11 Ans</strong><b>6e : 140 mots et 10 petits textes</b><span>La journée, les métiers, les voyages, les verbes au passé… On lit et on écoute un texte, puis on répond aux questions.</span><span class="st" data-k="bus-anglais-11-v1"></span></span>
+</a>
 </main>
-<footer>Voix de synthèse : Jenny (Dioco), Kokoro et Alba (Université d'Édimbourg, CC BY 4.0).</footer>
+<footer>Voix de synthèse : Jenny (Dioco), Kokoro, Alba et SIWIS (Université d'Édimbourg, CC BY 4.0).</footer>
 <script>
 document.querySelectorAll('.st').forEach(e=>{let n=0;try{const d=JSON.parse(localStorage.getItem(e.dataset.k)||'{}');for(const k in d.stars||{})n+=d.stars[k].reduce((a,b)=>a+b,0)}catch(x){}
 e.textContent=n?`★ ${n} étoile${n>1?'s':''} sur 40`:'Pas encore commencé'});
