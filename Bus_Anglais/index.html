@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Le Bus Anglais - Ligne 9 Ans</title>
-<meta name="claude:search" content="Jeu en français pour apprendre l'anglais vers 9 ans (CM1). Un bus rouge à étage s'arrête à dix thèmes : à chaque arrêt, l'enfant découvre dix mots avec le son, les reconnaît à l'oreille, les écrit lettre par lettre et remet des phrases en ordre. Il gagne des étoiles et des passagers, et révise ses erreurs. Application de vocabulaire, cartes de mots.">
+<meta name="claude:search" content="Jeu en français pour apprendre l'anglais vers 9 ans (CM1). Un bus rouge à étage s'arrête à dix thèmes : à chaque arrêt, l'enfant découvre les mots avec le son, les reconnaît à l'oreille, les écrit lettre par lettre et remet des phrases en ordre. Il gagne des étoiles et des passagers, et révise ses erreurs. Application de vocabulaire, cartes de mots.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--sky:light-dark(#58c1f5,#101c4a);--sky2:light-dark(#c9efff,#3b3a86);--far:light-dark(#8fcdf0,#26306f);--mid:light-dark(#4a93c9,#1b2458);--road:light-dark(#343a4b,#171a26);--panel:light-dark(#fff,#222841);--ink:light-dark(#14213d,#f3f5ff);--soft:light-dark(#4b5672,#bcc4e0);--line:light-dark(#ccd5e6,#465078);--red:#d3202b;--yel:#ffd23f;--ok:light-dark(#0b7a43,#5fe0a0);--okbg:light-dark(#d8f7e5,#12442f);--no:light-dark(#b3141f,#ff9aa0);--nobg:light-dark(#ffe1e3,#54202a)}
+:root{color-scheme:light dark;--sky:light-dark(#58c1f5,#101c4a);--sky2:light-dark(#c9efff,#3b3a86);--far:light-dark(#8fcdf0,#26306f);--mid:light-dark(#4a93c9,#1b2458);--road:light-dark(#343a4b,#171a26);--panel:light-dark(#fff,#222841);--ink:light-dark(#14213d,#f3f5ff);--soft:light-dark(#4b5672,#bcc4e0);--line:light-dark(#ccd5e6,#465078);--red:#d3202b;--bus2:#a9121d;--bus3:#f5525b;--bus4:#7d0c15;--yel:#ffd23f;--ok:light-dark(#0b7a43,#5fe0a0);--okbg:light-dark(#d8f7e5,#12442f);--no:light-dark(#b3141f,#ff9aa0);--nobg:light-dark(#ffe1e3,#54202a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--road);color:var(--ink);font:17px/1.5 Lexend,"Trebuchet MS",sans-serif;overflow-x:clip}
@@ -26,6 +26,7 @@ button{font:600 17px/1.25 Lexend,"Trebuchet MS",sans-serif;color:inherit;min-hei
 .hero{overflow:hidden;background:linear-gradient(var(--sky),var(--sky2));position:relative}
 .top{max-width:1180px;margin:auto;padding:26px 18px 0;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
 .top h1{font-size:clamp(34px,6vw,52px)}.top p{max-width:36em;margin-top:6px}
+.top a{color:inherit;font-weight:600;display:inline-block;padding:11px 0}
 .scene{display:block;overflow:visible;width:100%;height:auto;max-height:430px;margin:4px 0 -2px}
 .wheel{animation:roll 3s linear infinite;transform-box:fill-box;transform-origin:center}
 .body{animation:bob 1.4s ease-in-out infinite}
@@ -33,7 +34,7 @@ button{font:600 17px/1.25 Lexend,"Trebuchet MS",sans-serif;color:inherit;min-hei
 </style>
 <header class="hero">
   <div class="top">
-    <div><h1>Le Bus Anglais&nbsp;- Ligne 9&nbsp;Ans</h1><p id="score"></p></div>
+    <div><h1>Le Bus Anglais&nbsp;- Ligne 9&nbsp;Ans</h1><p id="score"></p><a href="https://ozvitrine.github.io/Bus_Anglais/lignes/">Changer de ligne</a></div>
     <button class="go" id="next"></button>
   </div>
   <svg class="scene" viewBox="0 0 1000 380" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Un bus rouge à étage roule dans la ville avec ses passagers">
@@ -46,13 +47,13 @@ button{font:600 17px/1.25 Lexend,"Trebuchet MS",sans-serif;color:inherit;min-hei
     <path fill="light-dark(#dfe4ee,#4a5170)" d="M-1000 326h3000v14h-3000z"/><path fill="var(--road)" d="M-1000 340h3000v42h-3000z"/>
     <ellipse cx="505" cy="358" rx="270" ry="10" fill="#000" opacity=".3"/>
     <g class="body">
-      <path fill="#d3202b" d="M262 78q0-26 26-26h420q34 0 38 34l10 120v118q0 12-12 12H274q-12 0-12-12z"/>
-      <path fill="#a9121d" d="M262 290h494v34q0 12-12 12H274q-12 0-12-12z"/>
-      <path fill="#f5525b" d="M288 52h420q18 0 28 10H270q7-10 18-10z"/>
+      <path fill="var(--red)" d="M262 78q0-26 26-26h420q34 0 38 34l10 120v118q0 12-12 12H274q-12 0-12-12z"/>
+      <path fill="var(--bus2)" d="M262 290h494v34q0 12-12 12H274q-12 0-12-12z"/>
+      <path fill="var(--bus3)" d="M288 52h420q18 0 28 10H270q7-10 18-10z"/>
       <path fill="#fff4d6" d="M262 172h492l2 14H262z"/>
       <rect x="280" y="194" width="230" height="30" rx="5" fill="#14161f"/><text id="blind" x="395" y="215" text-anchor="middle" font-size="16" font-weight="600" fill="#ffd23f" font-family="Lexend,sans-serif"></text>
       <g fill="#bfe9ff"><rect x="280" y="234" width="70" height="48" rx="7"/><rect x="360" y="234" width="70" height="48" rx="7"/><rect x="440" y="234" width="70" height="48" rx="7"/><path d="M690 196h56l8 78q0 8-8 8h-56z"/></g>
-      <rect x="530" y="194" width="70" height="136" rx="6" fill="#7d0c15"/><path fill="#bfe9ff" d="M536 200h27v112h-27zM567 200h27v112h-27z"/>
+      <rect x="530" y="194" width="70" height="136" rx="6" fill="var(--bus4)"/><path fill="#bfe9ff" d="M536 200h27v112h-27zM567 200h27v112h-27z"/>
       <rect x="616" y="196" width="60" height="86" rx="7" fill="#bfe9ff"/>
       <circle cx="744" cy="306" r="9" fill="#ffe89a"/>
       <g id="pax"></g>
@@ -310,8 +311,8 @@ const STOPS=[
  w:W("sun|soleil|☀️;rain|pluie|🌧️;snow|neige|❄️;wind|vent|🌬️;cloud|nuage|☁️;hot|chaud|🥵;cold|froid|🥶;Monday|lundi|LUN;Wednesday|mercredi|MER;Sunday|dimanche|DIM"),
  p:S("It is raining today.|Il pleut aujourd'hui.;What is the weather like?|Quel temps fait-il ?;It is very cold.|Il fait très froid.;I play football on Monday.|Je joue au foot le lundi.;Do you like the snow?|Aimes-tu la neige ?")}
 ];
-const ACTS=[['Découvrir','Touche les 10 mots pour les entendre'],['Écouter','Trouve le mot que tu entends'],['Écrire','Remets les lettres en ordre'],['Parler','Construis des phrases']];
-const $=i=>document.getElementById(i),KEY='bus-anglais-v1';
+const ACTS=[['Découvrir','Touche les mots pour les entendre'],['Écouter','Trouve le mot que tu entends'],['Écrire','Remets les lettres en ordre'],['Parler','Construis des phrases']];
+const $=i=>document.getElementById(i),KEY='bus-anglais-v1',CFG={lettres:99,aide:false,dictee:false};
 let D={stars:{},miss:[],slow:false};
 try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
@@ -335,7 +336,7 @@ const SKIN=['#f2b98a','#8a5232','#ffd9b8','#c98350','#f5c6a0'],TOP=['#3b2314','#
 function home(){
   cur=null;$('play').hidden=true;$('home').hidden=false;
   const tot=STOPS.reduce((a,s)=>a+sum(s),0),nx=STOPS.find(s=>sum(s)<4)||STOPS[0],full=STOPS.filter(s=>sum(s)==4).length;
-  $('score').textContent=tot?`${tot} étoile${tot>1?'s':''} sur 40, ${full} passager${full>1?'s':''} à bord.`:'Monte à bord : 10 arrêts, 100 mots et 50 phrases à apprendre.';
+  $('score').textContent=tot?`${tot} étoile${tot>1?'s':''} sur 40, ${full} passager${full>1?'s':''} à bord.`:`Monte à bord : 10 arrêts, ${STOPS.reduce((a,s)=>a+s.w.length,0)} mots et ${STOPS.reduce((a,s)=>a+s.p.length,0)} phrases à apprendre.`;
   $('next').textContent=(tot?'Continuer : ':'Commencer : ')+nx.t;$('next').onclick=()=>stop(nx);
   $('blind').textContent=nx.t;
   $('pax').innerHTML=STOPS.map((s,i)=>{const x=280+i*46,c=x+20;return `<rect x="${x}" y="86" width="40" height="66" rx="7" fill="#bfe9ff"/>`+(sum(s)==4?`<path d="M${c-16} 152v-8q0-12 16-12t16 12v8z" fill="${TOP[(i+2)%5]}"/><circle cx="${c}" cy="118" r="14" fill="${SKIN[i%5]}"/><path d="M${c-15} 116q0-18 15-18t15 18q-14-10-30 0z" fill="${TOP[i%5]}"/><circle cx="${c-5}" cy="119" r="2" fill="#14161f"/><circle cx="${c+5}" cy="119" r="2" fill="#14161f"/><path d="M${c-5} 124q5 5 10 0" stroke="#14161f" stroke-width="2" fill="none"/>`:'')}).join('');
@@ -359,20 +360,20 @@ function stop(s){
 }
 function start(s,a){
   if(a==0)return discover(s);
-  const src=a==3?s.p:s.w;
-  cur={s,a,q:mix(src).slice(0,a==3?5:8).map(w=>({w,s})),i:0,good:0};ask();
+  const src=a==3?s.p:a==2?s.w.filter(w=>w.en.replace(/ /g,"").length<=CFG.lettres):s.w;
+  cur={s,a,q:mix(src).slice(0,a==3?6:8).map(w=>({w,s})),i:0,good:0};ask();
 }
 $('rev').onclick=()=>{const q=mix(D.miss).slice(0,10).map(k=>{const[id,en]=k.split(':'),s=STOPS.find(x=>x.id==id);return s&&{s,w:s.w.find(w=>w.en==en)}}).filter(x=>x&&x.w);if(q.length){cur={s:null,a:1,q,i:0,good:0};ask()}};
 function discover(s){
   const seen=new Set();
   show(`<h2>${s.t}</h2><p id="left"></p><div class="words">${s.w.map((w,i)=>`<button class="alt" data-w="${i}">${pic(w)}<span lang="en">${w.en}</span><small>${w.fr}</small></button>`).join('')}</div><div class="msg" id="msg" aria-live="polite"></div>`,'Retour',()=>stop(s));
-  const left=()=>$('left').textContent=seen.size<10?`Touche un mot, écoute, puis répète à voix haute. Encore ${10-seen.size}.`:'Tu as écouté les 10 mots !';left();
+  const left=()=>$('left').textContent=seen.size<s.w.length?`Touche un mot, écoute, puis répète à voix haute. Encore ${s.w.length-seen.size}.`:`Tu as écouté les ${s.w.length} mots !`;left();
   $('card').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=s.w[b.dataset.w];cur={say:w.en};say(w.en);b.classList.add('on');if(seen.has(w))return;seen.add(w);left();
-    if(seen.size==10){st(s)[0]=1;save();$('msg').innerHTML='★ Étoile gagnée ! <button class="go" id="on">Passer à Écouter</button>';$('on').onclick=()=>start(s,1)}});
+    if(seen.size==s.w.length){st(s)[0]=1;save();$('msg').innerHTML='★ Étoile gagnée ! <button class="go" id="on">Passer à Écouter</button>';$('on').onclick=()=>start(s,1)}});
 }
 function miss(){const c=cur;if(c.bad)return;c.bad=true}
 function ask(){
-  const c=cur,{w,s}=c.q[c.i];c.bad=false;c.done=false;c.err=0;c.say=c.a==1?w.en:null;c.key=null;
+  const c=cur,{w,s}=c.q[c.i];c.bad=false;c.done=false;c.err=0;c.say=c.a==1||(c.a==2&&CFG.dictee)?w.en:null;c.key=null;
   let h=`<div class="prog" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${c.q.length}" aria-valuenow="${c.i}"><i style="width:${c.i/c.q.length*100}%"></i></div>`;
   if(c.a==1){
     const o=mix([w,...mix(s.w.filter(x=>x!=w)).slice(0,3)]);
@@ -383,13 +384,15 @@ function ask(){
   }else{
     const sp=c.a==3,parts=sp?w.en.split(' '):[...w.en],need=parts.filter(x=>x!=' ');let n=0,t=mix(need);
     if(need.length>1&&t.join()==need.join())t=[...t.slice(1),t[0]];
-    h+=`<div class="ask">${sp?'':pic(w)}<strong>${w.fr}</strong></div><div class="slots" lang="en">${parts.map(x=>x==' '?'<span class="gap"></span>':'<span data-l></span>').join('')}</div><div class="tiles" lang="en">${t.map(x=>`<button class="alt">${x}</button>`).join('')}</div>`;
+    const dic=!sp&&CFG.dictee;h+=`${dic?`<div class="ask"><strong>Écris le mot que tu entends</strong><div class="row"><button class="go" id="hear">Écouter encore</button><button class="alt" id="see">Voir un indice</button></div></div>`:`<div class="ask">${sp?'':pic(w)}<strong>${w.fr}</strong></div>`}<div class="slots" lang="en">${parts.map(x=>x==' '?'<span class="gap"></span>':'<span data-l></span>').join('')}</div><div class="tiles" lang="en">${t.map(x=>`<button class="alt">${x}</button>`).join('')}</div>`;
     frame(h);const slots=$('card').querySelectorAll('[data-l]'),tiles=[...$('card').querySelectorAll('.tiles button')];
     const hit=b=>{if(c.done||b.disabled)return;
       if(b.textContent==need[n]){slots[n++].textContent=b.textContent;b.disabled=true;$('msg').textContent='';if(n==need.length)finish(w)}
       else{c.err++;if(c.err>1)miss();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);
         $('msg').textContent=c.err>2?`Un indice : ${sp?'le mot suivant':'la lettre suivante'} est « ${need[n]} ».`:sp?'Pas ce mot, essaie un autre.':'Pas cette lettre, essaie une autre.'}};
     tiles.forEach(b=>b.onclick=()=>hit(b));
+    if(dic){$('hear').onclick=()=>say(w.en);$('see').onclick=e=>{e.currentTarget.outerHTML=`<span class="row" style="align-items:center">${pic(w)}<b>${w.fr}</b></span>`};say(w.en)}
+    if(!sp&&CFG.aide){const t0=tiles.find(x=>x.textContent==need[0]);slots[n++].textContent=need[0];t0.disabled=true}
     if(!sp)c.key=k=>{const b=tiles.find(x=>!x.disabled&&x.textContent.toLowerCase()==k);if(b)hit(b)};
   }
 }
