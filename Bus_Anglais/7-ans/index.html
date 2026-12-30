@@ -274,6 +274,7 @@ try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 const st=s=>D.stars[s.id]||(D.stars[s.id]=[0,0,0,0]),sum=s=>st(s).reduce((a,b)=>a+b,0);
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mot=w=>`« <span lang="en">${w.en}</span> » (${w.fr})`,faux=t=>`<span>${t}, ce n'est pas la bonne réponse.</span>`;
 const starline=n=>`<span class="stars" role="img" aria-label="${n} étoile${n>1?'s':''} sur 4">${'★'.repeat(n)+'☆'.repeat(4-n)}</span>`;
 const pic=w=>`<span class="pic" aria-hidden="true">${w.pic[0]=='#'?`<i style="background:${w.pic}"></i>`:/^[A-Z]{3}$/.test(w.pic)?`<span style="font-size:30px">${w.pic}</span>`:w.pic}</span>`;
 
@@ -333,14 +334,14 @@ function discover(s){
 }
 function miss(){const c=cur;if(c.bad)return;c.bad=true}
 function ask(){
-  const c=cur,{w,s}=c.q[c.i];c.bad=false;c.done=false;c.err=0;c.say=c.a==1||(c.a==2&&CFG.dictee)?w.en:null;c.key=null;
+  const c=cur,{w,s}=c.q[c.i];c.bad=false;c.done=false;c.err=0;c.faux=false;c.say=c.a==1||(c.a==2&&CFG.dictee)?w.en:null;c.key=null;
   const J=c.s&&CFG.jeux&&CFG.jeux[c.a];if(J=='vf')return vraiFaux(c);if(J=='mot')return motEcrit(c);if(c.q[c.i].m)return question(c);
   let h=`<div class="prog" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${c.q.length}" aria-valuenow="${c.i}"><i style="width:${c.i/c.q.length*100}%"></i></div>`;
   if(c.a==1){
     const o=mix([w,...mix(s.w.filter(x=>x!=w)).slice(0,CFG.choix||3)]);
     h+=`<div class="ask"><strong>Quel mot entends-tu ?</strong><div class="row"><button class="go" id="hear">Écouter encore</button>${CFG.consignes?"":`<button class="alt" id="see">Voir le mot</button>`}</div></div><div class="opts ${CFG.choix==2?'trois':''}">${o.map((x,i)=>`<button class="alt" data-o="${i}">${pic(x)}<small>${x.fr}</small></button>`).join('')}</div>`;
     frame(h);$('hear').onclick=()=>say(w.en);if($('see'))$('see').onclick=e=>{e.target.textContent=w.en;e.target.lang='en'};
-    $('card').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(c.done)return;if(o[b.dataset.o]==w){b.classList.add('right');finish(w)}else{b.classList.add('wrong');b.disabled=true;miss();$('msg').textContent='Pas celui-là. Écoute encore !';say(w.en)}});
+    $('card').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(c.done)return;if(o[b.dataset.o]==w){b.classList.add('right');finish(w)}else{b.classList.add('wrong');b.disabled=true;miss();$('msg').innerHTML=faux(mot(o[b.dataset.o]));CFG.consignes?say('fr:'+NON,[w.en]):say(w.en)}});
     dis(c,w.en);
   }else{
     const sp=c.a==3,parts=sp?w.en.split(' '):[...w.en],need=parts.filter(x=>x!=' ');let n=0,t=mix(need);
@@ -350,7 +351,7 @@ function ask(){
     const hit=b=>{if(c.done||b.disabled)return;
       if(b.textContent==need[n]){slots[n++].textContent=b.textContent;b.disabled=true;$('msg').textContent='';if(n==need.length)finish(w)}
       else{c.err++;if(c.err>1)miss();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);
-        $('msg').textContent=c.err>2?`Un indice : ${sp?'le mot suivant':'la lettre suivante'} est « ${need[n]} ».`:sp?'Pas ce mot, essaie un autre.':'Pas cette lettre, essaie une autre.'}};
+        $('msg').innerHTML=faux(`« ${b.textContent} »`)+(c.err>2?`<span>Un indice : ${sp?'le mot suivant':'la lettre suivante'} est « ${need[n]} ».</span>`:'')}};
     tiles.forEach(b=>b.onclick=()=>hit(b));
     if(sp&&CFG.ecoute){c.say=w.en;$('hear').onclick=()=>say(w.en);say(w.en)}
     if(dic){$('hear').onclick=()=>say(w.en);$('see').onclick=e=>{e.currentTarget.outerHTML=`<span class="row" style="align-items:center">${pic(w)}<b>${w.fr}</b></span>`};say(w.en)}
@@ -359,11 +360,12 @@ function ask(){
   }
 }
 
+const OUI="C'est la bonne réponse.",NON="Ce n'est pas la bonne réponse.";
 function vraiFaux(c){
   const{w,s}=c.q[c.i],ok=Math.random()<.5,x=ok?w:mix(s.w.filter(y=>y!=w))[0];c.say=x.en;
   frame(barre(c)+`<div class="ask geant">${pic(w)}<strong>Est-ce le bon mot ?</strong><button class="go" id="hear">Écouter encore</button></div><div class="opts vf"><button class="alt" data-v="1">✓ Oui</button><button class="alt" data-v="0">✗ Non</button></div>`);
   $('hear').onclick=()=>say(x.en);
-  $('card').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(c.done)return;const juste=(b.dataset.v=='1')==ok;b.classList.add(juste?'right':'wrong');if(!juste)miss();finish(w)});
+  $('card').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(c.done)return;const juste=(b.dataset.v=='1')==ok;b.classList.add(juste?'right':'wrong');if(!juste)miss();c.faux=!juste;const v=b.dataset.v=='1'?'Oui':'Non',suite=ok?`C'est bien ${mot(w)}.`:`On entend ${mot(x)}, mais l'image montre ${mot(w)}.`;finish(w,juste?`Bravo ! « ${v} » est la bonne réponse. ${suite}`:`« ${v} », ce n'est pas la bonne réponse. ${suite}`)});
   dis(c,x.en);
 }
 function motEcrit(c){
@@ -372,7 +374,7 @@ function motEcrit(c){
   choix(c,o.map(x=>x==w),()=>finish(w));
 }
 function choix(c,bon,fini){
-  $('card').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(c.done)return;if(bon[b.dataset.o]){b.classList.add('right');fini()}else{b.classList.add('wrong');b.disabled=true;miss();$('msg').textContent='Pas celui-là. Essaie encore !'}});
+  $('card').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(c.done)return;if(bon[b.dataset.o]){b.classList.add('right');fini()}else{b.classList.add('wrong');b.disabled=true;miss();$('msg').innerHTML=faux(`« ${b.textContent} »`)}});
 }
 const barre=c=>`<div class="prog" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${c.q.length}" aria-valuenow="${c.i}"><i style="width:${c.i/c.q.length*100}%"></i></div>`;
 function memoire(s){
@@ -398,7 +400,7 @@ function texte(s){
 function question(c){
   const{m,s}=c.q[c.i],o=mix(m.o);
   frame(barre(c)+`<ol class="lis petit">${lignesTexte(s)}</ol><div class="ask"><strong lang="en">${m.t}</strong></div><div class="opts" lang="en">${o.map((x,i)=>`<button class="alt" data-o="${i}">${x}</button>`).join('')}</div>`);
-  lisible(s);choix(c,o.map(x=>x==m.o[0]),()=>finish({},`<span lang="en">${m.o[0]}</span>`));
+  lisible(s);choix(c,o.map(x=>x==m.o[0]),()=>finish({},`${c.bad?'':'Bravo ! '}« <span lang="en">${m.o[0]}</span> » est la bonne réponse.`));
 }
 function frame(h){const c=cur;show(h+'<div class="msg" id="msg" aria-live="polite"></div>','Arrêter',c.s?()=>stop(c.s):home);$('card').focus({preventScroll:true})}
 addEventListener('keydown',e=>{if(cur&&cur.key&&!cur.done&&e.key.length==1&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key!=' '){cur.key(e.key.toLowerCase())}});
@@ -406,8 +408,8 @@ function finish(w,msg){
   const c=cur;c.done=true;c.say=w.en;const it=c.q[c.i];
   if(!c.bad)c.good++;
   if(c.a!=3){const k=it.s.id+':'+w.en,i=D.miss.indexOf(k);if(c.bad&&i<0)D.miss.push(k);if(!c.bad&&i>=0&&!c.s)D.miss.splice(i,1);save()}
-  if(!msg)say(w.en);
-  $('msg').innerHTML=`<span>${c.bad?'Voilà :':'Bravo !'} ${msg||`<span lang="en">${w.en}</span> = ${w.fr}`}</span><button class="go" id="on">Suivant</button>`;
+  if(CFG.consignes)say(c.faux?'fr:'+NON:'fr:'+OUI,[w.en]);else if(!msg)say(w.en);
+  $('msg').innerHTML=`<span>${msg||`${c.bad?'':'Bravo ! '}${mot(w)} est la bonne réponse.`}</span><button class="go" id="on">Suivant</button>`;
   $('on').onclick=()=>{c.i++;c.i<c.q.length?ask():end()};$('on').focus({preventScroll:true});$('on').scrollIntoView({block:'nearest'});
 }
 function end(){
