@@ -318,6 +318,7 @@ try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 const st=s=>D.stars[s.id]||(D.stars[s.id]=[0,0,0,0]),sum=s=>st(s).reduce((a,b)=>a+b,0);
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mot=w=>`« <span lang="en">${w.en}</span> » (${w.fr})`,faux=t=>`<span>${t}, ce n'est pas la bonne réponse.</span>`;
 const starline=n=>`<span class="stars" role="img" aria-label="${n} étoile${n>1?'s':''} sur 4">${'★'.repeat(n)+'☆'.repeat(4-n)}</span>`;
 const pic=w=>`<span class="pic" aria-hidden="true">${w.pic[0]=='#'?`<i style="background:${w.pic}"></i>`:/^[A-Z]{3}$/.test(w.pic)?`<span style="font-size:30px">${w.pic}</span>`:w.pic}</span>`;
 
@@ -379,7 +380,7 @@ function ask(){
     const o=mix([w,...mix(s.w.filter(x=>x!=w)).slice(0,3)]);
     h+=`<div class="ask"><strong>Quel mot entends-tu ?</strong><div class="row"><button class="go" id="hear">Écouter encore</button><button class="alt" id="see">Voir le mot</button></div></div><div class="opts">${o.map((x,i)=>`<button class="alt" data-o="${i}">${pic(x)}<small>${x.fr}</small></button>`).join('')}</div>`;
     frame(h);$('hear').onclick=()=>say(w.en);$('see').onclick=e=>{e.target.textContent=w.en;e.target.lang='en'};
-    $('card').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(c.done)return;if(o[b.dataset.o]==w){b.classList.add('right');finish(w)}else{b.classList.add('wrong');b.disabled=true;miss();$('msg').textContent='Pas celui-là. Écoute encore !';say(w.en)}});
+    $('card').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(c.done)return;if(o[b.dataset.o]==w){b.classList.add('right');finish(w)}else{b.classList.add('wrong');b.disabled=true;miss();$('msg').innerHTML=faux(mot(o[b.dataset.o]));say(w.en)}});
     say(w.en);
   }else{
     const sp=c.a==3,parts=sp?w.en.split(' '):[...w.en],need=parts.filter(x=>x!=' ');let n=0,t=mix(need);
@@ -389,7 +390,7 @@ function ask(){
     const hit=b=>{if(c.done||b.disabled)return;
       if(b.textContent==need[n]){slots[n++].textContent=b.textContent;b.disabled=true;$('msg').textContent='';if(n==need.length)finish(w)}
       else{c.err++;if(c.err>1)miss();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);
-        $('msg').textContent=c.err>2?`Un indice : ${sp?'le mot suivant':'la lettre suivante'} est « ${need[n]} ».`:sp?'Pas ce mot, essaie un autre.':'Pas cette lettre, essaie une autre.'}};
+        $('msg').innerHTML=faux(`« ${b.textContent} »`)+(c.err>2?`<span>Un indice : ${sp?'le mot suivant':'la lettre suivante'} est « ${need[n]} ».</span>`:'')}};
     tiles.forEach(b=>b.onclick=()=>hit(b));
     if(dic){$('hear').onclick=()=>say(w.en);$('see').onclick=e=>{e.currentTarget.outerHTML=`<span class="row" style="align-items:center">${pic(w)}<b>${w.fr}</b></span>`};say(w.en)}
     if(!sp&&CFG.aide){const t0=tiles.find(x=>x.textContent==need[0]);slots[n++].textContent=need[0];t0.disabled=true}
@@ -403,7 +404,7 @@ function finish(w){
   if(!c.bad)c.good++;
   if(c.a!=3){const k=it.s.id+':'+w.en,i=D.miss.indexOf(k);if(c.bad&&i<0)D.miss.push(k);if(!c.bad&&i>=0&&!c.s)D.miss.splice(i,1);save()}
   say(w.en);
-  $('msg').innerHTML=`<span>${c.bad?'Voilà :':'Bravo !'} <span lang="en">${w.en}</span> = ${w.fr}</span><button class="go" id="on">Suivant</button>`;
+  $('msg').innerHTML=`<span>${c.bad?'':'Bravo ! '}${mot(w)} est la bonne réponse.</span><button class="go" id="on">Suivant</button>`;
   $('on').onclick=()=>{c.i++;c.i<c.q.length?ask():end()};$('on').focus({preventScroll:true});$('on').scrollIntoView({block:'nearest'});
 }
 function end(){
